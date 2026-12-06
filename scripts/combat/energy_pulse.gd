@@ -16,13 +16,13 @@ var effects: Node3D
 var outline: MeshInstance3D
 
 
-func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponConfig, shooter: CollisionObject3D, sweep_offset_y := 0.0) -> void:
+func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponConfig, shooter: CollisionObject3D, sweep_offset_y := 0.0, hit_enemies := false) -> void:
 	direction = heading.normalized()
 	speed = config.projectile_speed
 	damage = config.damage
 	remaining = config.projectile_lifetime
 	source = weakref(shooter)
-	sweep.collision_mask = 5 if faction == &"player" else 3
+	sweep.collision_mask = 5 if faction == &"player" else (7 if hit_enemies else 3)
 	radius = config.collision_radius
 	var sphere := SphereShape3D.new()
 	sphere.radius = radius
@@ -66,7 +66,7 @@ func advance(motion: Vector3) -> void:
 		return
 	var collider := sweep.get_collider(0)
 	var health := collider.get_node_or_null("Health") as HealthComponent if collider is Node else null
-	if health:
+	if health and (faction != &"hazard" or collider is HoverVehicle or collider is EnemyActor):
 		health.hit(damage, faction, source.get_ref(), sweep.get_collision_point(0), before_sample)
 	elif collider is PracticeTarget and faction == &"player":
 		collider.record_hit(damage)

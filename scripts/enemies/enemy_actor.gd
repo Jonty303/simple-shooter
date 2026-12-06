@@ -4,6 +4,9 @@ extends CharacterBody3D
 enum State { ENTERING, PURSUING, CHARGING, FIRING, COOLDOWN, DEAD, CHARGED, DISCHARGING, RECOVERING }
 var state := State.ENTERING
 var debug_spawn := false
+var routes: IndustrialRoutes
+var route_point := Vector3.ZERO
+var route_refresh := 0.0
 var player: HoverVehicle
 var settings: RuntimeSettings
 var waypoint: Vector3
@@ -78,6 +81,12 @@ func pursue(heading: Vector3, speed_factor: float, delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 	var tune := settings.enemy
+	if routes:
+		route_refresh -= delta
+		if route_refresh <= 0 or global_position.distance_squared_to(route_point) < 0.16:
+			route_point = routes.next_point(global_position, player.global_position)
+			route_refresh = 0.2
+		heading = global_position.direction_to(route_point)
 	var desired := (heading + _separation(tune)).limit_length()
 	if get_slide_collision_count() > 0:
 		var obstacle := get_slide_collision(0)

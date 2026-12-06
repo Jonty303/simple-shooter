@@ -53,6 +53,9 @@ func effective_dps() -> float:
 
 func record_damage(event: Dictionary) -> void:
 	match event.faction:
+		&"hazard":
+			if event.target is HoverVehicle:
+				received += event.lost
 		&"player":
 			if not event.before_sample:
 				hits += 1

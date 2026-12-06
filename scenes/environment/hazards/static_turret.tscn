@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://resources/effects/worn_steel.tres" id="wear"]
+
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="health"]
+
+[ext_resource type="Script" path="res://scripts/environment/security_turret.gd" id="logic"]
+
+[sub_resource type="CylinderShape3D" id="collider"]
+radius = 0.81
+height = 1
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.235,0.255,0.245,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh0"]
+material = SubResource("steel")
+top_radius = 0.94
+bottom_radius = 1.05
+height = 0.17
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.045,0.06,0.066,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("black")
+top_radius = 0.71
+bottom_radius = 0.9
+height = 0.24
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="yellow"]
+albedo_color = Color(0.83,0.49,0.075,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="TorusMesh" id="mesh2"]
+material = SubResource("yellow")
+inner_radius = 0.68
+outer_radius = 0.8
+rings = 40
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.095,0.115,0.12,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+material = SubResource("iron")
+top_radius = 0.49
+bottom_radius = 0.58
+height = 0.38
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.32,0.36,0.31,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("paint")
+size = Vector3(1.23,0.37,0.91)
+
+[sub_resource type="BoxMesh" id="mesh5"]
+material = SubResource("steel")
+size = Vector3(0.18,0.44,0.87)
+
+[sub_resource type="BoxMesh" id="mesh6"]
+material = SubResource("iron")
+size = Vector3(0.17,0.17,0.84)
+
+[sub_resource type="BoxMesh" id="mesh7"]
+material = SubResource("yellow")
+size = Vector3(0.22,0.2,0.17)
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(1,0.075,0.027,1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="mesh8"]
+material = SubResource("red")
+size = Vector3(0.24,0.05,0.32)
+
+[node name="StaticTurret" type="StaticBody3D"]
+script = ExtResource("logic")
+collision_mask = 0
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.5,0)
+shape = SubResource("collider")
+
+[node name="Housing" type="Node3D" parent="."]
+
+
+[node name="Foot" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("mesh0")
+position = Vector3(0,0.09,0)
+
+[node name="Plinth" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("mesh1")
+position = Vector3(0,0.235,0)
+
+[node name="CautionBand" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("mesh2")
+position = Vector3(0,0.33,0)
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0,0.6,0)
+
+[node name="VisualModel" type="Node3D" parent="Head"]
+
+
+[node name="Pivot" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(0,-0.1,0)
+
+[node name="Mantlet" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(0,0.2,0)
+
+[node name="CheekL" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh5")
+position = Vector3(-0.51,0.21,0.02)
+
+[node name="BarrelL" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh6")
+position = Vector3(-0.26,0.16,-0.77)
+
+[node name="TipL" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh7")
+position = Vector3(-0.26,0.16,-1.13)
+
+[node name="CheekR" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh5")
+position = Vector3(0.51,0.21,0.02)
+
+[node name="BarrelR" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh6")
+position = Vector3(0.26,0.16,-0.77)
+
+[node name="TipR" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh7")
+position = Vector3(0.26,0.16,-1.13)
+
+[node name="Sensor" type="MeshInstance3D" parent="Head/VisualModel"]
+mesh = SubResource("mesh8")
+position = Vector3(0,0.416,-0.13)

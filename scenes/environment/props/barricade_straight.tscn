@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://resources/effects/worn_steel.tres" id="wear"]
+
+[sub_resource type="BoxShape3D" id="collider"]
+size = Vector3(4.6,1.45,0.94)
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.045,0.06,0.066,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh0"]
+material = SubResource("black")
+size = Vector3(4.6,0.28,0.94)
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.32,0.36,0.31,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("paint")
+size = Vector3(4.48,1.03,0.67)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.235,0.255,0.245,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh2"]
+material = SubResource("steel")
+size = Vector3(4.6,0.16,0.8)
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.095,0.115,0.12,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("iron")
+size = Vector3(0.16,1.13,0.77)
+
+[sub_resource type="StandardMaterial3D" id="yellow"]
+albedo_color = Color(0.83,0.49,0.075,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="BoxMesh" id="mesh4"]
+material = SubResource("yellow")
+size = Vector3(0.35,0.025,0.54)
+
+[node name="BarricadeStraight" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("collider")
+position = Vector3(0,0.725,0)
+
+[node name="VisualModel" type="Node3D" parent="."]
+
+
+[node name="Skirt" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh0")
+position = Vector3(0,0.14,0)
+
+[node name="Armour" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh1")
+position = Vector3(0,0.76,0)
+
+[node name="TopRail" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh2")
+position = Vector3(0,1.36,0)
+
+[node name="Rib0" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(-1.76,0.76,0)
+
+[node name="Marker0" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(-1.76,1.455,0)
+rotation = Vector3(0,-0.27,0)
+
+[node name="Rib1" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(-0.88,0.76,0)
+
+[node name="Marker1" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(-0.88,1.455,0)
+rotation = Vector3(0,-0.27,0)
+
+[node name="Rib2" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(0,0.76,0)
+
+[node name="Marker2" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(0,1.455,0)
+rotation = Vector3(0,-0.27,0)
+
+[node name="Rib3" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(0.88,0.76,0)
+
+[node name="Marker3" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(0.88,1.455,0)
+rotation = Vector3(0,-0.27,0)
+
+[node name="Rib4" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh3")
+position = Vector3(1.76,0.76,0)
+
+[node name="Marker4" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh4")
+position = Vector3(1.76,1.455,0)
+rotation = Vector3(0,-0.27,0)

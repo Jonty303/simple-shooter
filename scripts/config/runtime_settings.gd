@@ -8,6 +8,7 @@ const PRESETS: Array[VehiclePreset] = [preload("res://resources/presets/arcade.t
 	preload("res://resources/presets/heavy.tres"), preload("res://resources/presets/agile.tres")]
 const SESSION_FLAGS := ["god_mode", "freeze_enemies", "disable_attacks", "pause_spawning", "practice_targets"]
 const DEFAULTS := {
+	"hazards": preload("res://resources/defaults/hazards.tres"),
 	"field": preload("res://resources/defaults/field.tres"),
 	"enemy": preload("res://resources/defaults/enemy.tres"),
 	"enemy_weapon": preload("res://resources/defaults/enemy_weapon.tres"),
@@ -20,6 +21,8 @@ const DEFAULTS := {
 	"debug": preload("res://resources/defaults/debug.tres"),
 }
 
+var hazards: HazardConfig:
+	get: return active.hazards
 var preset_index := 0
 var field: FieldConfig:
 	get: return active.field
@@ -77,7 +80,7 @@ func fields(section: String) -> Array[Dictionary]:
 
 
 func save_local(path: String = SAVE_PATH) -> String:
-	var data := {"version": 5, "preset": preset_title()}
+	var data := {"version": 6, "preset": preset_title()}
 	for section: String in DEFAULTS:
 		data[section] = {}
 		for field in fields(section):
@@ -102,12 +105,12 @@ func load_local(path: String = SAVE_PATH) -> String:
 	if not data is Dictionary:
 		return _invalid()
 	var version: Variant = data.get("version")
-	if not (version is int or version is float) or version < 1 or version > 5 or version != floor(version):
+	if not (version is int or version is float) or version < 1 or version > 6 or version != floor(version):
 		return _invalid()
 	var loaded := {}
 	for section: String in DEFAULTS:
 		var legacy: bool = data.version == 1
-		if section == "field" and data.version < 5:
+		if (section == "hazards" and data.version < 6) or (section == "field" and data.version < 5):
 			loaded[section] = DEFAULTS[section].duplicate()
 			continue
 		if (legacy and section in ["enemy", "enemy_weapon", "encounter"]) or (section == "lighting" and data.version < 4):

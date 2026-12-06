@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barricade_straight.tscn" id="beam"]
+
+[node name="BarricadeCorner" type="Node3D"]
+
+[node name="Crosspiece" parent="." instance=ExtResource("beam")]
+
+[node name="Return" parent="." instance=ExtResource("beam")]
+position = Vector3(1.83,0,2.77)
+rotation = Vector3(0,1.570796,0)

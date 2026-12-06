@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/mine_explosion.gd" id="logic"]
+
+[sub_resource type="StandardMaterial3D" id="amber"]
+albedo_color = Color(1,0.49,0.05,1)
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="mesh0"]
+material = SubResource("amber")
+inner_radius = 0.9
+outer_radius = 1
+rings = 40
+ring_segments = 6
+
+[node name="MineExplosion" type="Node3D"]
+script = ExtResource("logic")
+
+[node name="Shockwave" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh0")
+position = Vector3(0,0.14,0)

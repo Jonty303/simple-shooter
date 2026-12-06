@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/environment/hazards/static_turret.tscn" id="turret"]
+
+[sub_resource type="StandardMaterial3D" id="rim"]
+albedo_color = Color(0.21,0.25,0.22,1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="frame"]
+size = Vector3(2.3,0.12,2.0)
+material = SubResource("rim")
+
+[sub_resource type="BoxMesh" id="door"]
+size = Vector3(0.81,0.09,1.61)
+material = SubResource("rim")
+
+[node name="PopupTurret" instance=ExtResource("turret")]
+popup = true
+
+[node name="Head" parent="." index="3"]
+visible = false
+
+[node name="Frame" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("frame")
+position = Vector3(0,0.04,0)
+
+[node name="LeftDoor" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("door")
+position = Vector3(-0.425,0.37,0)
+
+[node name="RightDoor" type="MeshInstance3D" parent="Housing"]
+mesh = SubResource("door")
+position = Vector3(0.425,0.37,0)

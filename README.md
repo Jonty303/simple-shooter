@@ -4,6 +4,8 @@ Simple Shooter is a single-room Godot arena shooter. The M03C player hover tank 
 
 Import `project.godot` in **Godot 4.7.2** on Windows or Linux and press **F5**. The project uses GDScript and the Compatibility renderer.
 
+M05B opens in the industrial arena. The west sentry overlooks straight cover, the east sentry rises from its hatch, and three linked mines guard the west service lane. Open **F1 → Hazards** to tune them. The original practice arena and the M05A asset showroom can each be run with **F6**. [Milestone report and screenshots](docs/m05b/README.md)
+
 ## Play
 
 | Action | Keyboard and mouse | Joypad |
@@ -56,7 +58,7 @@ Use a slider for broad changes or type into the adjacent number box for precisio
 
 ### Saved settings
 
-**Save** writes version 5 JSON to the M01 path, `user://m01-settings.json`. **Load** validates and applies it. Versions 1–4 receive the default Flying Shark and field configuration. Versions 1–3 acquire the default arena and projectile lights. Version 2 files retain their saved interval and fixed batch size. Version 1 files keep their player, weapon, input, camera and display tuning. New fields take project defaults and the migrated vehicle is labelled Custom. Loading an older file leaves the file intact until an explicit Save. An invalid file restores runtime defaults with a status message. **Defaults** restores the factory resources. New sessions start with factory tuning. Restarting an encounter retains current tuning and overrides.
+**Save** writes version 6 JSON to the M01 path, `user://m01-settings.json`. **Load** validates and applies it. Versions 1–5 receive factory hazard tuning. Versions 1–4 receive the default Flying Shark and field configuration. Versions 1–3 acquire the default arena and projectile lights. Version 2 files retain their saved interval and fixed batch size. Version 1 files keep their player, weapon, input, camera and display tuning. New fields take project defaults and the migrated vehicle is labelled Custom. Loading an older file leaves the file intact until an explicit Save. An invalid file restores runtime defaults with a status message. **Defaults** restores the factory resources. New sessions start with factory tuning. Restarting an encounter retains current tuning and overrides.
 
 God Mode, Freeze Enemies, Disable Attacks, Pause Spawning and Practice Targets are session controls. Loading a preset file keeps their current values. Launching a new session starts with them off.
 

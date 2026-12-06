@@ -3,7 +3,7 @@ extends CanvasLayer
 const WINDOW_SIZES: Array[Vector2i] = [
 	Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)
 ]
-const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug", "lighting", "field"]
+const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug", "lighting", "field", "hazards"]
 const LABELS := {"field_angle": "Total field angle", "tick_interval": "Damage tick interval", "sun_energy": "Sun brightness", "sun_colour": "Sun colour", "sun_azimuth": "Sun direction (azimuth)",
 	"ambient_energy": "Ambient fill", "shadows_enabled": "Cast arena shadows", "shadow_opacity": "Shadow strength",
 	"projectile_light_energy": "Projectile light brightness", "projectile_colour": "Projectile and light colour",
@@ -52,6 +52,8 @@ func setup(world: Node) -> void:
 	page_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var titles := {"field": "Flying Shark field", "lighting": "Arena lighting", "presets": "Vehicle presets", "weapon": "Player weapon", "encounter": "Spawning", "statistics": "Combat statistics"}
 	for section: String in SECTIONS:
+		if section == "hazards" and not arena.has_node("Hazards"):
+			continue
 		selector.add_item(titles.get(section, section.capitalize()))
 		var page := VBoxContainer.new()
 		pages.append(page)
@@ -194,7 +196,7 @@ func _set_value(value: Variant, section: String, key: String) -> void:
 	if (section == "player" and key in VehiclePreset.MOVEMENT) or (section == "weapon" and key in VehiclePreset.WEAPON):
 		config.preset_index = -1
 		vehicle_menu.select(RuntimeSettings.PRESETS.size())
-	var gameplay_setting := section in ["player", "weapon", "enemy", "enemy_weapon", "encounter", "input"] and not key.begins_with("projectile_light_")
+	var gameplay_setting := section in ["player", "weapon", "enemy", "enemy_weapon", "encounter", "input", "hazards"] and not key.begins_with("projectile_light_")
 	if section == "field" and key in ["charge_distance", "charge_duration", "hold_charge", "charging_speed", "track_charging", "field_range", "field_angle", "discharge_duration", "discharge_speed", "track_discharge", "damage_per_second", "tick_interval", "recovery_duration", "recovery_speed"]:
 		gameplay_setting = true
 	if gameplay_setting or key in RuntimeSettings.SESSION_FLAGS:
@@ -217,6 +219,8 @@ func _refresh_fields() -> void:
 			var key: String = field.name
 			var value: Variant = config.active[section].get(key)
 			var id := section + "." + key
+			if not inputs.has(id):
+				continue
 			var control: Control = inputs[id]
 			if control is OptionButton:
 				control.select(0 if value else 1)

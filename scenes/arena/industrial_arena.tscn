@@ -1,0 +1,348 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/deck_clean.glb" id="apron"]
+
+[ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="r0"]
+
+[ext_resource type="Script" path="res://scripts/arena/industrial_arena.gd" id="r1"]
+
+[ext_resource type="Script" path="res://scripts/environment/industrial_deck.gd" id="r2"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/bulkhead.glb" id="r3"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/bulkhead_vent.glb" id="r4"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/bulkhead_access.glb" id="r5"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barricade_straight.tscn" id="r6"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barricade_corner.tscn" id="r7"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/cistern.tscn" id="r8"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/cargo.tscn" id="r9"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/supply.tscn" id="r10"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/equipment.tscn" id="r11"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/fuel.tscn" id="r12"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/utility.tscn" id="r13"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/chemical.tscn" id="r14"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/hazards/static_turret.tscn" id="r15"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/hazards/popup_turret.tscn" id="r16"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/hazards/proximity_mine.tscn" id="r17"]
+
+[ext_resource type="Script" path="res://scripts/environment/industrial_routes.gd" id="r18"]
+
+[node name="IndustrialArena" instance=ExtResource("r0")]
+script = ExtResource("r1")
+
+[node name="ApronPlateWest" parent="." instance=ExtResource("apron")]
+position = Vector3(-2,-0.078,-19.3)
+scale = Vector3(1,1,0.65)
+
+[node name="ApronPlateEast" parent="." instance=ExtResource("apron")]
+position = Vector3(2,-0.078,-19.3)
+scale = Vector3(1,1,0.65)
+
+[node name="EntryApron" parent="Geometry"]
+visible = false
+
+[node name="Floor" parent="Geometry"]
+visible = false
+
+[node name="Walls" parent="Geometry"]
+visible = false
+
+[node name="Markings" parent="."]
+visible = false
+
+[node name="Deck" type="Node3D" parent="."]
+script = ExtResource("r2")
+
+[node name="Stencils" type="Node3D" parent="."]
+
+
+[node name="West" type="Label3D" parent="Stencils"]
+text = "SEC  /  01"
+position = Vector3(-14,0.035,-12)
+rotation = Vector3(-1.570796,0,0)
+font_size = 48
+pixel_size = 0.017
+outline_size = 0
+modulate = Color(0.58,0.55,0.40,1)
+
+[node name="East" type="Label3D" parent="Stencils"]
+text = "SEC  /  02"
+position = Vector3(15,0.035,-11)
+rotation = Vector3(-1.570796,0,0)
+font_size = 48
+pixel_size = 0.017
+outline_size = 0
+modulate = Color(0.58,0.55,0.40,1)
+
+[node name="Transit" type="Label3D" parent="Stencils"]
+text = "TRANSIT"
+position = Vector3(0,0.035,-12.3)
+rotation = Vector3(-1.570796,0,0)
+font_size = 48
+pixel_size = 0.014
+outline_size = 0
+modulate = Color(0.58,0.55,0.40,1)
+
+[node name="WestBay" type="Label3D" parent="Stencils"]
+text = "MUNITIONS"
+position = Vector3(-18,0.035,10)
+rotation = Vector3(-1.570796,0,0)
+font_size = 48
+pixel_size = 0.013
+outline_size = 0
+modulate = Color(0.58,0.55,0.40,1)
+
+[node name="EastBay" type="Label3D" parent="Stencils"]
+text = "FREIGHT"
+position = Vector3(18,0.035,13)
+rotation = Vector3(-1.570796,0,0)
+font_size = 48
+pixel_size = 0.015
+outline_size = 0
+modulate = Color(0.58,0.55,0.40,1)
+
+[node name="Bulkheads" type="Node3D" parent="."]
+
+
+[node name="North0" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-26,0,-18.23)
+
+[node name="South0" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-26,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North1" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-22,0,-18.23)
+
+[node name="South1" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-22,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North2" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-18,0,-18.23)
+
+[node name="South2" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-18,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North3" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-14,0,-18.23)
+
+[node name="South3" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-14,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North4" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-10,0,-18.23)
+
+[node name="South4" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-10,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North5" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-6,0,-18.23)
+
+[node name="South5" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-6,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="South6" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-2,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="South7" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(2,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North8" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(6,0,-18.23)
+
+[node name="South8" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(6,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North9" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(10,0,-18.23)
+
+[node name="South9" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(10,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North10" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(14,0,-18.23)
+
+[node name="South10" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(14,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North11" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(18,0,-18.23)
+
+[node name="South11" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(18,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North12" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(22,0,-18.23)
+
+[node name="South12" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(22,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="North13" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(26,0,-18.23)
+
+[node name="South13" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(26,0,18.23)
+rotation = Vector3(0,3.141592653589793,0)
+
+[node name="West0" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-28.23,0,-16)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East0" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(28.23,0,-16)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West1" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-28.23,0,-12)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East1" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(28.23,0,-12)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West2" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-28.23,0,-8)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East2" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(28.23,0,-8)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West3" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-28.23,0,-4)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East3" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(28.23,0,-4)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West4" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-28.23,0,0)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East4" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(28.23,0,0)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West5" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-28.23,0,4)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East5" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(28.23,0,4)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West6" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(-28.23,0,8)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East6" parent="Bulkheads" instance=ExtResource("r3")]
+position = Vector3(28.23,0,8)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West7" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(-28.23,0,12)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East7" parent="Bulkheads" instance=ExtResource("r4")]
+position = Vector3(28.23,0,12)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="West8" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(-28.23,0,16)
+rotation = Vector3(0,1.5707963267948966,0)
+
+[node name="East8" parent="Bulkheads" instance=ExtResource("r5")]
+position = Vector3(28.23,0,16)
+rotation = Vector3(0,-1.5707963267948966,0)
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+
+[node name="WestCover" parent="Obstacles" instance=ExtResource("r6")]
+position = Vector3(-13,0,-3.5)
+
+[node name="EastCorner" parent="Obstacles" instance=ExtResource("r7")]
+position = Vector3(13,0,1)
+
+[node name="SouthCover" parent="Obstacles" instance=ExtResource("r6")]
+position = Vector3(-6,0,10)
+rotation = Vector3(0,-0.4,0)
+
+[node name="Receiver" parent="Obstacles" instance=ExtResource("r8")]
+position = Vector3(-22,0,-12)
+
+[node name="ShippingCase" parent="Obstacles" instance=ExtResource("r9")]
+position = Vector3(20,0,-10)
+rotation = Vector3(0,0.25,0)
+
+[node name="Stack" parent="Obstacles" instance=ExtResource("r10")]
+position = Vector3(21.6,0,-9)
+
+[node name="StackUpper" parent="Obstacles" instance=ExtResource("r10")]
+position = Vector3(21.6,0.8,-9)
+
+[node name="Tools" parent="Obstacles" instance=ExtResource("r11")]
+position = Vector3(-20,0,11)
+rotation = Vector3(0,-0.33,0)
+
+[node name="Drum1" parent="Obstacles" instance=ExtResource("r12")]
+position = Vector3(21,0,10)
+
+[node name="Drum2" parent="Obstacles" instance=ExtResource("r13")]
+position = Vector3(21.8,0,10.6)
+
+[node name="Drum3" parent="Obstacles" instance=ExtResource("r14")]
+position = Vector3(21.9,0,9.6)
+
+[node name="Hazards" type="Node3D" parent="."]
+
+
+[node name="WestSentry" parent="Hazards" instance=ExtResource("r15")]
+position = Vector3(-13,0,-8)
+
+[node name="EastSentry" parent="Hazards" instance=ExtResource("r16")]
+position = Vector3(14,0,-4)
+
+[node name="Mine1" parent="Hazards" instance=ExtResource("r17")]
+position = Vector3(-13,0,4.8)
+
+[node name="Mine2" parent="Hazards" instance=ExtResource("r17")]
+position = Vector3(-15.1,0,5.3)
+
+[node name="Mine3" parent="Hazards" instance=ExtResource("r17")]
+position = Vector3(-17.2,0,5)
+
+[node name="Mine4" parent="Hazards" instance=ExtResource("r17")]
+position = Vector3(8,0,9)
+
+[node name="Mine5" parent="Hazards" instance=ExtResource("r17")]
+position = Vector3(19,0,-5.5)
+
+[node name="Routes" type="Node" parent="."]
+script = ExtResource("r18")

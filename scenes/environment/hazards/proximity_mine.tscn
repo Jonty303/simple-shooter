@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://resources/effects/worn_steel.tres" id="wear"]
+
+[ext_resource type="Script" path="res://scripts/environment/proximity_mine.gd" id="logic"]
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.045,0.06,0.066,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh0"]
+material = SubResource("black")
+top_radius = 0.52
+bottom_radius = 0.57
+height = 0.14
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="yellow"]
+albedo_color = Color(0.83,0.49,0.075,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+material = SubResource("yellow")
+top_radius = 0.37
+bottom_radius = 0.47
+height = 0.17
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.095,0.115,0.12,1)
+albedo_texture = ExtResource("wear")
+roughness = 0.78
+metallic = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+material = SubResource("iron")
+top_radius = 0.29
+bottom_radius = 0.36
+height = 0.08
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(1,0.075,0.027,1)
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="mesh3"]
+material = SubResource("red")
+inner_radius = 0.16
+outer_radius = 0.26
+rings = 40
+ring_segments = 6
+
+[node name="ProximityMine" type="Node3D"]
+script = ExtResource("logic")
+
+[node name="VisualModel" type="Node3D" parent="."]
+
+
+[node name="Foot" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh0")
+position = Vector3(0,0.08,0)
+
+[node name="Shell" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh1")
+position = Vector3(0,0.21,0)
+
+[node name="Crown" type="MeshInstance3D" parent="VisualModel"]
+mesh = SubResource("mesh2")
+position = Vector3(0,0.32,0)
+
+[node name="Indicator" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh3")
+position = Vector3(0,0.375,0)
