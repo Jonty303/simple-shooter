@@ -5,6 +5,7 @@ extends CharacterBody3D
 @onready var hull: Node3D = $HullPivot
 @onready var turret: Node3D = $TurretPivot
 @onready var weapon: PulseCannon = $TurretPivot/Weapon
+@onready var health: HealthComponent = $Health
 var settings: RuntimeSettings
 
 

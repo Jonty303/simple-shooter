@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/arena/drone_spawner.gd" id="spawner"]
+
 [ext_resource type="Script" path="res://scripts/arena/fixed_camera.gd" id="camera_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dev_view.tscn" id="dev_view"]
 
@@ -497,5 +499,13 @@ mesh = SubResource("0p32_0p02_0p11_signal")
 [node name="EnemySpawn" type="Marker3D" parent="."]
 position = Vector3(0, 0, -19.5)
 rotation = Vector3(0, 3.141593, 0)
+
+[node name="EntryWaypoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, -16.8)
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("spawner")
 
 [node name="DevView" parent="." instance=ExtResource("dev_view")]

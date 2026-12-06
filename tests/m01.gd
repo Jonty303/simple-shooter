@@ -67,6 +67,8 @@ func run() -> void:
 	player = arena.player
 	cfg = arena.settings
 	ui = arena.get_node("DevView")
+	cfg.refreshed.connect(_range_mode)
+	_range_mode()
 	await ticks(3)
 	await movement()
 	await aiming()
@@ -75,6 +77,12 @@ func run() -> void:
 	await stress()
 	print("M01: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
+
+
+func _range_mode() -> void:
+	cfg.debug.practice_targets = true
+	cfg.debug.pause_spawning = true
+	arena.apply_settings()
 
 
 func movement() -> void:
@@ -261,13 +269,13 @@ func settings() -> void:
 	var shots := player.weapon.shots
 	await ticks(20)
 	check(paused and ui.panel.visible and player.position==at and player.weapon.shots==shots,"T17 opening panel pauses simulation")
-	ui.inputs.move_speed.value = 12
-	ui.inputs.show_collisions.button_pressed = true
+	ui.inputs["player.move_speed"].value = 12
+	ui.inputs["debug.show_collisions"].button_pressed = true
 	check(arena.collision_overlays.size()>=10 and arena.collision_overlays[0].visible,"runtime collision overlay")
 	check(cfg.player.move_speed==12 and cfg.DEFAULTS.player.move_speed==6,"T18 live edit isolated from defaults")
 	check(cfg.save_local(path)=="Settings saved." and cfg.save_local(path)=="Settings saved.","save and replace local preset")
 	cfg.reset()
-	check(cfg.player.move_speed==6 and ui.inputs.move_speed.value==6,"T20 restore defaults and controls")
+	check(cfg.player.move_speed==6 and ui.inputs["player.move_speed"].value==6,"T20 restore defaults and controls")
 	arena.restart()
 	check(cfg.load_local(path)=="Settings loaded." and cfg.player.move_speed==12,"T19 reload after restart")
 	var fresh := RuntimeSettings.new()

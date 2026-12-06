@@ -5,9 +5,10 @@ extends Node3D
 @onready var surface: MeshInstance3D = $Surface
 var direction: Vector3
 var speed: float
+var before_sample := false
 var damage: int
 var remaining: float
-var source: CollisionObject3D
+var source: WeakRef
 var faction := &"player"
 var radius: float
 var effects: Node3D
@@ -19,7 +20,8 @@ func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponCo
 	speed = config.projectile_speed
 	damage = config.damage
 	remaining = config.projectile_lifetime
-	source = shooter
+	source = weakref(shooter)
+	sweep.collision_mask = 5 if faction == &"player" else 3
 	radius = config.collision_radius
 	var sphere := SphereShape3D.new()
 	sphere.radius = radius
@@ -51,7 +53,10 @@ func advance(motion: Vector3) -> void:
 		global_position += motion
 		return
 	var collider := sweep.get_collider(0)
-	if collider is PracticeTarget:
+	var health := collider.get_node_or_null("Health") as HealthComponent if collider is Node else null
+	if health:
+		health.hit(damage, faction, source.get_ref(), sweep.get_collision_point(0), before_sample)
+	elif collider is PracticeTarget and faction == &"player":
 		collider.record_hit(damage)
 	var effect := MeshInstance3D.new()
 	effect.mesh = surface.mesh

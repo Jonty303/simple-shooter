@@ -1,6 +1,9 @@
 class_name DebugConfig
 extends Resource
 
+@export var disable_attacks := false
+@export var pause_spawning := false
+@export var practice_targets := false
 @export var god_mode: bool = false
 @export var freeze_enemies: bool = false
 @export var show_fps: bool = false

@@ -1,83 +1,95 @@
 # Simple Shooter
 
-M01 is a playable vehicle and pulse-cannon test range. Import `project.godot` in Godot 4.7.2 on Windows or Linux and press **F5**. The player starts at the centre of the M00 arena. Three orange practice targets count hits. Their counters and the white impact flash let you compare weapon settings between runs.
+M02 is a single-room Godot arena shooter. A hover vehicle starts in the centre of a 56 × 36 m arena. Assault Drones enter through the north doorway. Destroy the scheduled wave and any additional debug drones to win. Losing all hull health ends the encounter.
 
-## Controls
+Import `project.godot` in **Godot 4.7.2** on Windows or Linux and press **F5**. The project uses GDScript and the Compatibility renderer.
+
+## Play
 
 | Action | Keyboard and mouse | Joypad |
 | --- | --- | --- |
 | Move | Physical WASD | Left stick |
-| Aim | Move the cursor | Right stick |
-| Fire | Hold left mouse | Deflect the right stick, or use the right trigger |
-| Pause / resume | Escape | Start / Menu |
-| Open / close dev panel | F1 or click **Dev panel** | Back / View |
-| Restart arena | R | **Debug → Restart arena** |
+| Aim | Cursor | Right stick |
+| Fire | Hold left mouse | Deflect right stick or use right trigger |
+| Pause / resume | Esc | Start / Menu |
+| Developer settings | F1 or Dev panel | Back / View |
+| Restart | R, results or Debug → Restart arena | Focus Restart on results, or use Debug |
 
-Movement and aim are independent. Move the mouse or click to take over aiming from a controller. Releasing the right stick holds the turret heading. The trigger fires along that heading. Stick magnitudes are radial, with default movement and aim dead zones of 0.15 and 0.20. The camera projects the cursor onto a horizontal plane at turret height.
+The hull follows movement and the turret tracks aim independently. Releasing the right stick holds its heading. Deliberate mouse movement takes over aiming. Player pulses are cyan and enemy pulses are orange by default. A yellow ring warns that a drone is charging. Keep moving after it commits to dodge the pulse. Damaged vehicles show a camera-facing health bar. The HUD tracks player HP, remaining enemies, active enemies and elapsed simulation time.
 
-## Dev panel
+## Tuning an encounter
 
-Opening the panel pauses the simulation. Select **Player**, **Input**, **Weapon**, **Camera** or **Debug** from the selector. Use the mouse, or navigate with the D-pad and confirm with the primary controller button. Release held gameplay controls before re-engaging them after a pause.
+Opening **Dev panel** pauses movement, attacks, spawning and the encounter clock. Use the section selector to switch pages. The mouse, keyboard and controller D-pad navigate the panel. Scroll long pages or move focus to their lower controls. Close the panel with F1, View or the Dev panel button. Release held gameplay controls before re-engaging them.
 
-| Section | Controls |
-| --- | --- |
-| Player | Maximum speed, acceleration, deceleration and independent hull and turret turn speeds |
-| Input | Movement and aim dead zones, automatic right-stick fire |
-| Weapon | Nominal damage, shots per second, pulse speed, lifetime, collision radius, visual scale, colour, spread and muzzle flash intensity |
-| Camera | Elevation, orthographic view height, camera reset, 3D render scale and standalone window size |
-| Debug | FPS, collision outlines, velocity, active aim device, projectile count, shots fired, total hits, statistics reset, projectile clearing, player repositioning and arena restart |
+| Section | What you can change or inspect | When it takes effect |
+| --- | --- | --- |
+| Vehicle presets | Arcade Shooter, Heavy Gunship, Agile Interceptor or Custom | Loads eight values into the running configuration |
+| Player | Hull movement and turn rates, turret turn rate, maximum HP | Movement on resume, maximum HP at restart |
+| Player weapon | Damage, cadence, speed, lifetime, radius, scale, spread, colour and muzzle flash | Subsequent shots |
+| Input | Movement and aim dead zones, right-stick automatic fire | On resume |
+| Enemy | Health, movement, turn rate, separation, attack range, wind-up and minimum shot interval | New HP on spawn, other changes on subsequent movement or attack decisions |
+| Enemy weapon | Pulse damage, speed, lifetime, radius, scale, spread, colour and muzzle flash | Subsequent shots |
+| Spawning | Scheduled total, initial delay, interval, batch size, active limit and entry speed | Total and initial delay at restart, other settings during subsequent activity |
+| Camera | Elevation, orthographic view height, render scale, supported standalone window sizes and reset | Immediate preview |
+| Combat statistics | Progress, telemetry, effective DPS and theoretical weapon estimates | Live, including while inspecting a paused encounter |
+| Debug | Combat overrides, manual actions, stationary targets, FPS, collision outlines and extra HUD telemetry | On selection or the next physics tick |
 
-A smaller camera view height zooms in. Camera and resolution changes preview while paused. Standalone desktop runs offer window sizes that fit the current screen. The embedded editor controls its own window dimensions.
+### Experimental presets
 
-**Save** writes the current tuning to `user://m01-settings.json`. **Load** restores it, including camera, 3D render scale and debug flags. **Defaults** restores the project resource values. Window dimensions follow the host session. A missing or incompatible file restores defaults and displays a diagnostic. Each new game session starts from the project defaults. Restarting the arena within a session retains the current tuning and clears all shots, impacts and counters.
+| Parameter | Arcade Shooter | Heavy Gunship | Agile Interceptor |
+| --- | ---: | ---: | ---: |
+| Speed (m/s) | 6 | 4 | 9 |
+| Acceleration (m/s²) | 25 | 10 | 45 |
+| Deceleration (m/s²) | 30 | 12 | 50 |
+| Hull turn (°/s) | 540 | 270 | 900 |
+| Turret turn (°/s) | 1,080 | 360 | 1,800 |
+| Damage (HP) | 10 | 25 | 5 |
+| Rate (shots/s) | 4 | 2 | 10 |
+| Pulse speed (m/s) | 18 | 25 | 15 |
+| Theoretical DPS | 40 | 50 | 50 |
 
-To compare weapons, hold the cursor on the nearest target and fire. In **Weapon**, change the rate from 4 to 10 shots/s and resume. Newly fired pulses use the edited values. Use **Debug → Reset target statistics** to start a new sample, or turn on **Show telemetry in arena** for live counts.
+These are starting points for playtesting. Editing one of the eight fields switches the label to **Custom**. A preset preserves unrelated settings such as health, projectile lifetime and camera. The selector operates on runtime copies. Selecting Custom keeps the current values. **Load** explicitly recalls the saved tuning.
 
-## Scenes and simulation
+Use a slider for broad changes or type into the adjacent number box for precision. The presets illustrate the suggested gameplay range. Extended ranges include player speeds up to 150 m/s, hull rotation up to 18,000°/s, turret rotation up to 36,000°/s and pulse speed up to 500 m/s. Technical ceilings include 60 player shots/s (one per default physics tick), 128 active drones, 128 outstanding manual spawn requests, 10,000 scheduled enemies and 1,024 simultaneous pulses. At the pulse cap, weapons skip new emissions until capacity returns. Extremely slow entry, long wind-ups or a frozen occupied entrance can intentionally stall a round.
+
+### Saved settings
+
+**Save** writes version 2 JSON to the M01 path, `user://m01-settings.json`. **Load** validates and applies it. Version 1 files keep their player, weapon, input, camera and display tuning. New fields take project defaults and the migrated vehicle is labelled Custom. Loading an older file leaves the file intact until an explicit Save. An invalid file restores runtime defaults with a status message. **Defaults** restores the factory resources. New sessions start with factory tuning. Restarting an encounter retains current tuning and overrides.
+
+God Mode, Freeze Enemies, Disable Attacks, Pause Spawning and Practice Targets are session controls. Loading a preset file keeps their current values. Launching a new session starts with them off.
+
+### Debug controls and results
+
+- **God Mode** allows enemy pulses to collide while preventing loss of HP. **Freeze Enemies** holds movement and charge/cooldown progression. Pulses already in flight continue. **Disable Attacks** cancels a pending charge.
+- **Pause Spawning** suspends scheduled spawning. **Spawn one/ten** queues additional drones at the same entrance. Debug drones use available lanes, may exceed the scheduled concurrency limit and must also be cleared to win.
+- **Eliminate active enemies** uses the normal death path. It records debug kills. **Restore player health**, **Clear active projectiles** and **Reset player position** operate on the running round.
+- **Practice Targets** enables the three M01 targets. Their hit counters and reset action are independent of combat progress. Leave them off for a normal encounter.
+- **Reset combat statistics** starts a new telemetry sample for shots, hits, damage and effective DPS. Encounter duration, quota, eliminations, live population and developer-assisted status span the whole round. Impacts from earlier player shots can still deal damage but do not enter the new accuracy sample.
+- Using combat overrides, manual actions or mid-round gameplay tuning marks the results **developer-assisted**. Restart takes the current settings as the new starting point. The results screen freezes the completed round's statistics and offers Restart and Developer settings.
+
+## Simulation and assets
 
 | Location | Responsibility |
 | --- | --- |
-| `scenes/arena/arena.tscn`, `scripts/arena/` | M00 geometry and fixed camera, spawn markers, player-only entrance gate, targets and world-space projectile/effect containers |
-| `scenes/player/vehicle.tscn`, `scripts/player/` | Floating CharacterBody3D, input interpretation, acceleration and independently rotating sibling pivots |
-| `scenes/combat/pulse_cannon.tscn` | Reusable weapon, barrel, muzzle marker, flash and elapsed-time fire cadence |
-| `scenes/combat/pulse.tscn`, `scripts/combat/energy_pulse.gd` | Per-shot direction, speed, damage, lifetime, radius, appearance, source and faction |
-| `scenes/combat/practice_target.tscn` | Indestructible target with per-instance flash, hit counter and nominal damage tally |
-| `scripts/config/`, `resources/defaults/` | Typed defaults and runtime copies. The same exported field ranges drive the Inspector, panel and saved-file validation |
-| `scenes/ui/dev_view.tscn`, `scripts/ui/dev_view.gd` | Section selector, live settings, pause handling and telemetry |
+| `scripts/arena/practice_arena.gd` | Encounter lifecycle, actor wiring, terminal results and restart |
+| `scripts/arena/drone_spawner.gd` | Timed scheduling, safe entrance lanes, quotas and pending debug requests |
+| `scripts/arena/combat_statistics.gd` | Actual damage, shot telemetry and persistent encounter counts |
+| `scripts/config/`, `resources/defaults/`, `resources/presets/` | Typed runtime resources, immutable presets, validation and migration |
+| `scenes/player/vehicle.tscn`, `scripts/player/` | Input, velocity and independent hull/turret rotation |
+| `scenes/enemies/assault_drone.tscn`, `scripts/enemies/` | Drone actor, entry, pursuit, steering and attack states |
+| `scripts/combat/`, `scenes/combat/` | Shared health, floating bars, cannon, swept pulses, impacts and destruction feedback |
+| `scenes/ui/dev_view.tscn`, `scripts/ui/dev_view.gd` | Paused developer panel, HUD and results |
 
-The 56 × 36 metre floor is on the X/Z plane. A player-only gate spans the four-metre north entrance. The camera starts at 65° with a 40-metre vertical view. The reference viewport and default game window are 1920 × 1080. Input is resolved relative to the camera. The vehicle accelerates toward its desired velocity in physics time, slides against obstacles, and turns each pivot along the shortest angular path.
+**Damage.** Health records requested and actual damage, attacker faction, source, target and impact point. Per-hit and death signals drive telemetry and feedback. Health clamps at zero and each actor dies once. Player pulses query Environment (1) and Enemies (3). Enemy pulses query Environment (1) and Player (2). Each pulse excludes its shooter, snapshots its settings and sweeps its collision sphere from breech to muzzle and along every subsequent movement segment. The layer 7 entrance gate blocks the player. The layer 4 and 5 projectile names remain reserved for future physical bodies.
 
-Each shot uses the muzzle's actual world transform, then applies a uniform random yaw within the configured spread to either side. The cannon checks elapsed simulation time even between trigger presses. Each pulse sweeps a sphere along the barrel path and each subsequent movement segment, clipping the last segment to its remaining lifetime. This catches a nearby wall even when the barrel projects through it. Projectiles expire on their first impact or at the end of their lifetime.
+**Assault Drone.** Entering follows a lane from EnemySpawn to EntryWaypoint. Pursuing steers towards the player with acceleration-limited movement, a local bounded neighbour query and physical collision. Charging brakes, tracks the player and shows a ring. Firing captures a horizontal direction and uses the shared cannon. Cooldown counts from the shot and overlaps the next wind-up where possible. Drones can pursue during cooldown. Death cancels the state machine. The default drone has 30 HP, moves at 3.5 m/s and fires an 8 HP pulse at 9 m/s from within 4 m. Wind-up is 0.35 s and the minimum shot interval is 1.5 s.
 
-| Collision layer | M01 use |
-| --- | --- |
-| 1 · Environment | Floor, apron and walls |
-| 2 · Player | Vehicle body. Its mask includes Environment, target bodies and the entrance gate |
-| 3 · Enemies | Stationary practice target bodies for projectile queries |
-| 4 · Player projectiles | Reserved layer name. Pulses use swept queries against layers 1 and 3, exclude the shooter, and have no physical body |
-| 7 · Triggers | Player-only entrance barrier. Projectiles can pass through the doorway |
+**Encounter.** Ready initialises the arena and transitions to Running. By default, 30 drones are scheduled in batches of one at 0.8 s intervals after a 2 s initial delay, with 15 active at once. Three candidate lanes share the single doorway. An occupied entrance holds the current batch without consuming its quota. A reduced active limit holds new scheduled spawns. Victory requires the full quota, zero living enemies and a living player. End-of-tick resolution gives Defeat priority over a simultaneous final kill. Both outcomes stop combat and clear pulses. Restart resets positions, orientations, HP, cooldowns, counters, pending spawns, projectiles and effects.
 
-## Replacing placeholder art
+**Statistics.** Remaining enemies equals unspawned scheduled enemies plus living enemies. Actual damage counts HP removed. Accuracy is player pulses that hit enemies divided by player shots. Effective DPS divides actual damage by unpaused sample duration. Theoretical DPS is damage × rate. Shots to kill is enemy maximum HP divided by damage, rounded up. Time to kill is (shots − 1) / rate, with the first shot immediate and travel time excluded.
 
-Import a GLB under `assets/models/`. Use metres, +Y up and −Z forward. Open `scenes/player/vehicle.tscn` and replace the mesh children under `HullPivot/HullModel` or `TurretPivot/TurretModel`. Align the hull to the hover offset and centre the turret on its rotation pivot. For the barrel, open `scenes/combat/pulse_cannon.tscn` and replace the children of `WeaponModel`. Align its attachment at the weapon origin and move the sibling `Muzzle` marker to its tip.
+**Replace visuals.** Import a GLB under `assets/models/` in metres, +Y up and −Z forward. Replace visual children of the player's HullPivot/HullModel or TurretPivot/TurretModel. For a drone, replace HullPivot/HullModel's shell and align the model to its hover height. The weapon is a sibling of HullModel. Replace its WeaponModel geometry and align its independent Muzzle marker to the tip. Keep actor collision, pivots, Health, HealthBarAnchor and AttackTelegraph in place. AI and damage processing continue to use gameplay nodes.
 
-Keep the pivots, muzzle, simplified collision shape and reserved `HealthBarAnchor` as gameplay nodes. The vehicle root stays level. The hull and turret visuals can be swapped independently without changing input, movement or weapon code.
+## Validation and roadmap
 
-## Tests
-
-From the repository root, use the Godot 4.7.2 editor binary on your PATH, or substitute its local path.
-
-```text
-godot --headless --editor --import --path .
-godot --headless --fixed-fps 60 --path . --script res://tests/m01.gd
-```
-
-The regression suite covers work-package scenarios T01–T23 using physics ticks and synthetic input. It writes a temporary, separately named preset under `user://`. In the editor, also drive around a target while holding aim, try low turret speed while strafing, compare camera angles, and pause while holding fire. For a hardware controller check, exercise both sticks near centre and at full deflection and navigate the panel with View and the D-pad.
-
-On Windows, Godot `4.7.2.stable.official.ed1daf0bf` passed 49 automated checks. The default cannon fired 40 shots in ten simulated seconds. At 20 shots/s it fired 1,200 shots in 60 simulated seconds with a two-second lifetime, peaking at 40 live shots in once-per-second samples. A 100 m/s pulse hit a two-centimetre obstacle offset from its centreline. The rendered Compatibility run on an RTX 2070 showed the arena, muzzle, pulses, hit counters and panel. An independent-flash check caught a shared target material during development and passed after the fix. Linux and physical joypad feel remain manual validation items.
-
-## Roadmap
-
-M00 established the arena, input map, typed resources and Compatibility renderer. Its previous Windows and desktop Web export checks are historical. Development and testing now take place directly within Godot on Windows and Linux. Executable exports, Web exports and iPad validation are deferred.
-
-M01 covers player, weapon and test-range tools. M02 is reserved for enemy AI, spawning, health and damage. M03 is reserved for Tripo3D integration.
+See [M02 validation](docs/M02-validation.md) for commands, measured results and remaining hardware checks. M00 established the arena and M01 added the vehicle and test range. M02 implements the single-room combat loop and experimental presets. Gameplay balance remains open. M03 is reserved for Tripo3D asset integration. Development and testing take place in Godot on Windows and Linux.
