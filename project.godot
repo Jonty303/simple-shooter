@@ -92,7 +92,6 @@ restart={
 
 [layer_names]
 
-3d_render/layer_2="Arena floor"
 
 3d_physics/layer_1="Environment"
 3d_physics/layer_2="Player"

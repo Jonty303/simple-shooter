@@ -42,11 +42,12 @@ albedo_color = Color(0.12, 0.74, 0.72, 1)
 roughness = 0.9
 
 [sub_resource type="Environment" id="world"]
+resource_local_to_scene = true
 background_mode = 1
 background_color = Color(0.038, 0.057, 0.073, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.78, 0.87, 0.94, 1)
-ambient_light_energy = 0.75
+ambient_light_energy = 0.4
 
 [sub_resource type="BoxMesh" id="56_0p5_36_floor"]
 material = SubResource("floor")
@@ -150,9 +151,9 @@ position = Vector3(-18, 0, -10)
 environment = SubResource("world")
 
 [node name="KeyLight" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.96, -0.52, 0)
+rotation = Vector3(-0.733038, -2.356194, 0)
 light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 1.12
+light_energy = 1.2
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
 
@@ -170,7 +171,6 @@ script = ExtResource("camera_script")
 position = Vector3(0, -0.25, 0)
 
 [node name="Surface" type="MeshInstance3D" parent="Geometry/Floor"]
-layers = 3
 mesh = SubResource("56_0p5_36_floor")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Floor"]
@@ -180,7 +180,6 @@ shape = SubResource("shape_56_0p5_36")
 position = Vector3(0, -0.25, -19.25)
 
 [node name="Surface" type="MeshInstance3D" parent="Geometry/EntryApron"]
-layers = 3
 mesh = SubResource("8_0p5_2p5_plinth")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/EntryApron"]

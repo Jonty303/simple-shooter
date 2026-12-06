@@ -3,8 +3,11 @@ extends CanvasLayer
 const WINDOW_SIZES: Array[Vector2i] = [
 	Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)
 ]
-const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug"]
-const LABELS := {"batch_size": "Base wave size", "wave_extra": "Maximum extra drones per wave",
+const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug", "lighting"]
+const LABELS := {"sun_energy": "Sun brightness", "sun_colour": "Sun colour", "sun_azimuth": "Sun direction (azimuth)",
+	"ambient_energy": "Ambient fill", "shadows_enabled": "Cast arena shadows", "shadow_opacity": "Shadow strength",
+	"projectile_light_energy": "Projectile light brightness", "projectile_colour": "Projectile and light colour",
+	"batch_size": "Base wave size", "wave_extra": "Maximum extra drones per wave",
 	"spawn_interval": "Time between waves", "charge_time": "Attack wind-up", "attack_cooldown": "Minimum shot interval",
 	"enemy_count": "Scheduled enemies (next encounter)", "initial_delay": "Initial delay (next encounter)","move_speed": "Maximum speed", "shots_per_second": "Fire rate",
 	"spread": "Maximum spread", "orthographic_size": "View height", "elevation_degrees": "Elevation",
@@ -47,7 +50,7 @@ func setup(world: Node) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.add_child(page_stack)
 	page_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var titles := {"presets": "Vehicle presets", "weapon": "Player weapon", "encounter": "Spawning", "statistics": "Combat statistics"}
+	var titles := {"lighting": "Arena lighting", "presets": "Vehicle presets", "weapon": "Player weapon", "encounter": "Spawning", "statistics": "Combat statistics"}
 	for section: String in SECTIONS:
 		selector.add_item(titles.get(section, section.capitalize()))
 		var page := VBoxContainer.new()
@@ -176,7 +179,8 @@ func _set_value(value: Variant, section: String, key: String) -> void:
 	if (section == "player" and key in VehiclePreset.MOVEMENT) or (section == "weapon" and key in VehiclePreset.WEAPON):
 		config.preset_index = -1
 		vehicle_menu.select(RuntimeSettings.PRESETS.size())
-	if section in ["player", "weapon", "enemy", "enemy_weapon", "encounter", "input"] or key in RuntimeSettings.SESSION_FLAGS:
+	var gameplay_setting := section in ["player", "weapon", "enemy", "enemy_weapon", "encounter", "input"] and not key.begins_with("projectile_light_")
+	if gameplay_setting or key in RuntimeSettings.SESSION_FLAGS:
 		arena.mark_assisted()
 	config.active[section].set(key, value)
 	_update_label(section + "." + key, value)

@@ -60,11 +60,26 @@ func presets_and_files() -> void:
 	var path := "user://m02-test-%d.json" % Time.get_ticks_usec()
 	cfg.enemy_weapon.damage = 14
 	cfg.encounter.batch_size = 8
+	ui.inputs["lighting.sun_elevation"].value = 31
+	ui.inputs["weapon.projectile_light_range"].value = 6
+	ui.inputs["enemy_weapon.projectile_light_enabled"].button_pressed = false
 	cfg.save_local(path)
+	cfg.reset()
 	ui._select_vehicle(1)
 	cfg.load_local(path)
 	check(cfg.preset_index == -1 and cfg.weapon.damage == 13 and cfg.enemy_weapon.damage == 14 and cfg.encounter.batch_size == 8, "T36 saved custom survives preset switching")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	check(data.version == 4 and is_equal_approx(cfg.weapon.projectile_light_range, 6) and not cfg.enemy_weapon.projectile_light_enabled and is_equal_approx(arena.get_node("KeyLight").rotation_degrees.x, -31), "Lighting controls survive save and load")
+	data.version = 3
+	data.erase("lighting")
+	for section in ["weapon", "enemy_weapon"]:
+		for key: String in data[section].keys():
+			if key.begins_with("projectile_light_"):
+				data[section].erase(key)
+	var v3 := FileAccess.open(path, FileAccess.WRITE)
+	v3.store_string(JSON.stringify(data))
+	v3.close()
+	check(cfg.load_local(path) == "Settings loaded." and cfg.weapon.damage == 13 and cfg.weapon.projectile_light_range == 2.5 and cfg.enemy_weapon.projectile_light_enabled and cfg.lighting.sun_elevation == 42, "Version 3 keeps weapon tuning and gains lighting defaults")
 	data.version = 2
 	data.encounter.erase("wave_extra")
 	var legacy_file := FileAccess.open(path, FileAccess.WRITE)

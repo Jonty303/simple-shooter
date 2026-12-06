@@ -34,11 +34,19 @@ func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponCo
 	material.albedo_color = config.projectile_colour
 	surface.material_override = material
 	light.light_color = config.projectile_colour
+	apply_light_settings(config)
 	# Check the barrel path as well: a muzzle can extend into or beyond a wall.
 	sweep.position.y = sweep_offset_y
 	# The visible pulse reaches the muzzle while the cast starts exactly at the breech.
 	global_position = breech - Vector3.UP * sweep_offset_y
 	advance(origin - global_position)
+
+
+func apply_light_settings(config: WeaponConfig) -> void:
+	light.visible = config.projectile_light_enabled and config.projectile_light_energy > 0
+	light.light_energy = config.projectile_light_energy
+	light.omni_range = config.projectile_light_range
+	light.omni_attenuation = config.projectile_light_falloff
 
 
 func _physics_process(delta: float) -> void:

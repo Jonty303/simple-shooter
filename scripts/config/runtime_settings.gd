@@ -14,6 +14,7 @@ const DEFAULTS := {
 	"player": preload("res://resources/defaults/player.tres"),
 	"input": preload("res://resources/defaults/input.tres"),
 	"weapon": preload("res://resources/defaults/weapon.tres"),
+	"lighting": preload("res://resources/defaults/lighting.tres"),
 	"camera": preload("res://resources/defaults/camera.tres"),
 	"debug": preload("res://resources/defaults/debug.tres"),
 }
@@ -32,6 +33,8 @@ var controls: InputConfig:
 	get: return active.input
 var weapon: WeaponConfig:
 	get: return active.weapon
+var lighting: ArenaLightingConfig:
+	get: return active.lighting
 var camera: CameraConfig:
 	get: return active.camera
 var debug: DebugConfig:
@@ -71,7 +74,7 @@ func fields(section: String) -> Array[Dictionary]:
 
 
 func save_local(path: String = SAVE_PATH) -> String:
-	var data := {"version": 3, "preset": preset_title()}
+	var data := {"version": 4, "preset": preset_title()}
 	for section: String in DEFAULTS:
 		data[section] = {}
 		for field in fields(section):
@@ -93,12 +96,15 @@ func save_local(path: String = SAVE_PATH) -> String:
 
 func load_local(path: String = SAVE_PATH) -> String:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
-	if not data is Dictionary or (data.get("version") != 1 and data.get("version") != 2 and data.get("version") != 3):
+	if not data is Dictionary:
+		return _invalid()
+	var version: Variant = data.get("version")
+	if not (version is int or version is float) or version < 1 or version > 4 or version != floor(version):
 		return _invalid()
 	var loaded := {}
 	for section: String in DEFAULTS:
 		var legacy: bool = data.version == 1
-		if legacy and section in ["enemy", "enemy_weapon", "encounter"]:
+		if (legacy and section in ["enemy", "enemy_weapon", "encounter"]) or (section == "lighting" and data.version < 4):
 			loaded[section] = DEFAULTS[section].duplicate()
 			continue
 		if not data.get(section) is Dictionary:
@@ -112,6 +118,8 @@ func load_local(path: String = SAVE_PATH) -> String:
 				loaded[section].wave_extra = 0
 				continue
 			if legacy and section == "player" and field.name == "max_health":
+				continue
+			if data.version < 4 and field.name.begins_with("projectile_light_"):
 				continue
 			var value: Variant = data[section].get(field.name)
 			match field.type:

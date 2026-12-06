@@ -10,3 +10,7 @@ extends Resource
 @export_range(0, 45, 0.5, "suffix:°") var spread: float = 0.0
 @export_range(0, 3, 0.1) var muzzle_flash_intensity: float = 1.0
 @export var projectile_colour: Color = Color(0.0, 0.95, 1.0)
+@export var projectile_light_enabled: bool = true
+@export_range(0, 10, 0.1) var projectile_light_energy: float = 1.8
+@export_range(0.25, 12, 0.05, "suffix:m") var projectile_light_range: float = 2.5
+@export_range(0.1, 4, 0.05) var projectile_light_falloff: float = 1.35

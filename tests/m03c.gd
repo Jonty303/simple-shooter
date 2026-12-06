@@ -55,6 +55,7 @@ func run() -> void:
 	cfg.debug.pause_spawning = true
 	arena.apply_settings()
 	player.set_physics_process(false)
+	lighting_controls()
 	await assemblies()
 	await turn_rate_check()
 	await collision_checks()
@@ -62,6 +63,28 @@ func run() -> void:
 	await default_encounter()
 	print("M03C: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
+
+func lighting_controls() -> void:
+	var ui := arena.get_node("DevView")
+	var sun: DirectionalLight3D = arena.get_node("KeyLight")
+	ui.inputs["lighting.shadows_enabled"].button_pressed = false
+	ui.inputs["lighting.ambient_energy"].value = 0.25
+	check(not sun.shadow_enabled and is_equal_approx(arena.get_node("Environment").environment.ambient_light_energy, 0.25), "Arena lighting controls update the active environment")
+	var pulse := shot()
+	player.weapon.fire(cfg.enemy_weapon, player, -player.turret.global_basis.z, &"enemy", false)
+	var enemy_pulse: EnergyPulse = arena.projectiles.get_child(-1)
+	ui.inputs["enemy_weapon.projectile_light_enabled"].button_pressed = false
+	ui.inputs["weapon.projectile_light_energy"].value = 3.5
+	ui.inputs["weapon.projectile_light_falloff"].value = 0.5
+	check(pulse != enemy_pulse and pulse.light.visible and is_equal_approx(pulse.light.light_energy, 3.5) and is_equal_approx(pulse.light.omni_attenuation, 0.5) and not enemy_pulse.light.visible and enemy_pulse.surface.visible, "Each weapon updates its own active projectile lights")
+	var next_pulse := shot()
+	check(is_equal_approx(next_pulse.light.light_energy, 3.5), "New pulses inherit light tuning")
+	ui.inputs["weapon.projectile_light_energy"].value = 0
+	check(not next_pulse.light.visible and next_pulse.surface.visible, "Zero brightness extinguishes illumination and preserves the pulse")
+	cfg.reset()
+	arena.restart()
+	cfg.debug.pause_spawning = true
+	arena.apply_settings()
 
 func assemblies() -> void:
 	var meshes := hull.find_children("*","MeshInstance3D",true,false)+turret.find_children("*","MeshInstance3D",true,false)

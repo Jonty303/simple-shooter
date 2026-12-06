@@ -25,11 +25,12 @@ Opening **Dev panel** pauses movement, attacks, spawning and the encounter clock
 | --- | --- | --- |
 | Vehicle presets | Arcade Shooter, Heavy Gunship, Agile Interceptor or Custom | Loads eight values into the running configuration |
 | Player | Hull movement and turn rates, turret turn rate, maximum HP | Movement on resume, maximum HP at restart |
-| Player weapon | Damage, cadence, speed, lifetime, radius, scale, spread, colour and muzzle flash | Subsequent shots |
+| Player weapon | Damage, cadence, speed, lifetime, radius, scale, spread, colour, muzzle flash and projectile light (enable, brightness, range, falloff) | Light controls update active shots. Colour and weapon tuning apply to subsequent shots |
 | Input | Movement and aim dead zones, right-stick automatic fire | On resume |
 | Enemy | Health, movement, turn rate, separation, attack range, wind-up and minimum shot interval | New HP on spawn, other changes on subsequent movement or attack decisions |
-| Enemy weapon | Pulse damage, speed, lifetime, radius, scale, spread, colour and muzzle flash | Subsequent shots |
+| Enemy weapon | Pulse damage, speed, lifetime, radius, scale, spread, colour, muzzle flash and projectile light (enable, brightness, range, falloff) | Light controls update active shots. Colour and weapon tuning apply to subsequent shots |
 | Spawning | Scheduled total, initial delay, time between waves, base wave size, maximum extra drones, active limit and entry speed | Total and initial delay at restart, other settings during subsequent activity |
+| Arena lighting | Sun brightness and colour, elevation, azimuth, cast shadows, shadow strength and ambient fill | Immediate preview across the arena |
 | Camera | Elevation, orthographic view height, render scale, supported standalone window sizes and reset | Immediate preview |
 | Combat statistics | Progress, telemetry, effective DPS and theoretical weapon estimates | Live, including while inspecting a paused encounter |
 | Debug | Combat overrides, manual actions, stationary targets, FPS, collision outlines, primitive player reference and extra HUD telemetry | On selection or the next physics tick |
@@ -54,7 +55,7 @@ Use a slider for broad changes or type into the adjacent number box for precisio
 
 ### Saved settings
 
-**Save** writes version 3 JSON to the M01 path, `user://m01-settings.json`. **Load** validates and applies it. Version 2 files retain their saved interval and fixed batch size. Version 1 files keep their player, weapon, input, camera and display tuning. New fields take project defaults and the migrated vehicle is labelled Custom. Loading an older file leaves the file intact until an explicit Save. An invalid file restores runtime defaults with a status message. **Defaults** restores the factory resources. New sessions start with factory tuning. Restarting an encounter retains current tuning and overrides.
+**Save** writes version 4 JSON to the M01 path, `user://m01-settings.json`. **Load** validates and applies it. Versions 1–3 acquire the default arena and projectile lights. Version 2 files retain their saved interval and fixed batch size. Version 1 files keep their player, weapon, input, camera and display tuning. New fields take project defaults and the migrated vehicle is labelled Custom. Loading an older file leaves the file intact until an explicit Save. An invalid file restores runtime defaults with a status message. **Defaults** restores the factory resources. New sessions start with factory tuning. Restarting an encounter retains current tuning and overrides.
 
 God Mode, Freeze Enemies, Disable Attacks, Pause Spawning and Practice Targets are session controls. Loading a preset file keeps their current values. Launching a new session starts with them off.
 

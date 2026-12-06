@@ -33,6 +33,13 @@ func _physics_process(delta: float) -> void:
 		stats.elapsed += delta
 
 func apply_settings() -> void:
+	var sun: DirectionalLight3D = $KeyLight
+	sun.rotation_degrees = Vector3(-settings.lighting.sun_elevation, settings.lighting.sun_azimuth, 0)
+	sun.light_energy = settings.lighting.sun_energy
+	sun.light_color = settings.lighting.sun_colour
+	sun.shadow_enabled = settings.lighting.shadows_enabled
+	sun.shadow_opacity = settings.lighting.shadow_opacity
+	$Environment.environment.ambient_light_energy = settings.lighting.ambient_energy
 	$Camera.set_view(settings.camera.elevation_degrees, settings.camera.orthographic_size)
 	get_window().scaling_3d_scale = settings.debug.render_scale / 100.0
 	player.health.immune = settings.debug.god_mode
@@ -54,6 +61,7 @@ func apply_settings() -> void:
 	for drone: AssaultDrone in enemies.get_children():
 		drone.apply_debug()
 	for pulse: EnergyPulse in projectiles.get_children():
+		pulse.apply_light_settings(settings.weapon if pulse.faction == &"player" else settings.enemy_weapon)
 		pulse.show_collision(settings.debug.show_collisions)
 
 func mark_assisted() -> void:
