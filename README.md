@@ -1,6 +1,6 @@
 # Simple Shooter
 
-M02 is a single-room Godot arena shooter. A hover vehicle starts in the centre of a 56 × 36 m arena. Assault Drones enter through the north doorway. Destroy the scheduled wave and any additional debug drones to win. Losing all hull health ends the encounter.
+Simple Shooter is a single-room Godot arena shooter. The M03C player hover tank starts in the centre of a 56 × 36 m arena. Assault Drones enter through the north doorway. Destroy the scheduled wave and any additional debug drones to win. Losing all hull health ends the encounter.
 
 Import `project.godot` in **Godot 4.7.2** on Windows or Linux and press **F5**. The project uses GDScript and the Compatibility renderer.
 
@@ -32,7 +32,7 @@ Opening **Dev panel** pauses movement, attacks, spawning and the encounter clock
 | Spawning | Scheduled total, initial delay, time between waves, base wave size, maximum extra drones, active limit and entry speed | Total and initial delay at restart, other settings during subsequent activity |
 | Camera | Elevation, orthographic view height, render scale, supported standalone window sizes and reset | Immediate preview |
 | Combat statistics | Progress, telemetry, effective DPS and theoretical weapon estimates | Live, including while inspecting a paused encounter |
-| Debug | Combat overrides, manual actions, stationary targets, FPS, collision outlines and extra HUD telemetry | On selection or the next physics tick |
+| Debug | Combat overrides, manual actions, stationary targets, FPS, collision outlines, primitive player reference and extra HUD telemetry | On selection or the next physics tick |
 
 ### Experimental presets
 
@@ -88,8 +88,8 @@ God Mode, Freeze Enemies, Disable Attacks, Pause Spawning and Practice Targets a
 
 **Statistics.** Remaining enemies equals unspawned scheduled enemies plus living enemies. Actual damage counts HP removed. Accuracy is player pulses that hit enemies divided by player shots. Effective DPS divides actual damage by unpaused sample duration. Theoretical DPS is damage × rate. Shots to kill is enemy maximum HP divided by damage, rounded up. Time to kill is (shots − 1) / rate, with the first shot immediate and travel time excluded.
 
-**Replace visuals.** Import a GLB under `assets/models/` in metres, +Y up and −Z forward. Replace visual children of the player's HullPivot/HullModel or TurretPivot/TurretModel. For a drone, replace HullPivot/HullModel's shell and align the model to its hover height. The weapon is a sibling of HullModel. Replace its WeaponModel geometry and align its independent Muzzle marker to the tip. Keep actor collision, pivots, Health, HealthBarAnchor and AttackTelegraph in place. AI and damage processing continue to use gameplay nodes.
+**Player artwork.** All three presets use the imported tank. Open **Dev panel → Debug → Show primitive reference vehicle** to compare it with the M02 model in the current encounter. The hull and turret instances live in `scenes/player/vehicle.tscn`. Runtime GLBs belong in a scanned directory such as `assets/player_tank/`. The player-specific cannon override and muzzle marker are in the same scene. For drones, the visual attachments are `HullPivot/HullModel` and `HullPivot/Weapon/WeaponModel`. [Player attachment coordinates and replacement procedure](docs/m03c/README.md#replacing-the-artwork)
 
 ## Validation and roadmap
 
-See [M02 validation](docs/M02-validation.md) for commands, measured results and remaining hardware checks. M00 established the arena and M01 added the vehicle and test range. M02 implements the single-room combat loop and experimental presets. Gameplay balance remains open. M03 is reserved for Tripo3D asset integration. Development and testing take place in Godot on Windows and Linux.
+See [M02 validation](docs/M02-validation.md) for commands, measured results and remaining hardware checks. M00 established the arena and M01 added the vehicle and test range. M02 implements the single-room combat loop and experimental presets. Gameplay balance remains open. M03B prepared the player vehicle and M03C integrated it into the encounter. Development and testing take place in Godot on Windows and Linux.

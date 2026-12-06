@@ -79,6 +79,10 @@ func setup(world: Node) -> void:
 				window_menu.get_popup().add_item("%d × %d" % [dimensions.x, dimensions.y])
 			window_menu.get_popup().id_pressed.connect(_resize_window)
 		if section == "debug":
+			var reference := CheckButton.new()
+			reference.text = "Show primitive reference vehicle"
+			reference.toggled.connect(arena.player.get_node("Visuals").show_reference)
+			page.add_child(reference)
 			_button(page, "Spawn one enemy", arena.debug_action.bind("spawn", 1))
 			_button(page, "Spawn ten enemies", arena.debug_action.bind("spawn", 10))
 			_button(page, "Eliminate active enemies", arena.debug_action.bind("eliminate"))

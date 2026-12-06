@@ -1,6 +1,9 @@
 class_name PulseCannon
 extends Node3D
 
+## A raised visual muzzle can retain the actor's established gameplay firing plane.
+@export var sweep_at_breech_height := false
+
 signal fired
 const MAX_PULSES := 1024
 const PULSE := preload("res://scenes/combat/pulse.tscn")
@@ -38,7 +41,8 @@ func fire(config: WeaponConfig, source: CollisionObject3D, heading: Vector3, fac
 	projectiles.add_child(pulse)
 	pulse.effects = effects
 	pulse.faction = faction
-	pulse.launch(global_position, muzzle.global_position, direction, config, source)
+	var sweep_offset := global_position.y - muzzle.global_position.y if sweep_at_breech_height else 0.0
+	pulse.launch(global_position, muzzle.global_position, direction, config, source, sweep_offset)
 	pulse.show_collision(debug_shapes)
 	shots += 1
 	fired.emit()

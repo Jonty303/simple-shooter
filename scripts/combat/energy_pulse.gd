@@ -15,7 +15,7 @@ var effects: Node3D
 var outline: MeshInstance3D
 
 
-func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponConfig, shooter: CollisionObject3D) -> void:
+func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponConfig, shooter: CollisionObject3D, sweep_offset_y := 0.0) -> void:
 	direction = heading.normalized()
 	speed = config.projectile_speed
 	damage = config.damage
@@ -33,8 +33,10 @@ func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponCo
 	material.albedo_color = config.projectile_colour
 	surface.material_override = material
 	# Check the barrel path as well: a muzzle can extend into or beyond a wall.
-	global_position = breech
-	advance(origin - breech)
+	sweep.position.y = sweep_offset_y
+	# The visible pulse reaches the muzzle while the cast starts exactly at the breech.
+	global_position = breech - Vector3.UP * sweep_offset_y
+	advance(origin - global_position)
 
 
 func _physics_process(delta: float) -> void:
@@ -76,6 +78,6 @@ func show_collision(enabled: bool) -> void:
 	if enabled and not outline:
 		outline = MeshInstance3D.new()
 		outline.mesh = sweep.shape.get_debug_mesh()
-		add_child(outline)
+		sweep.add_child(outline)
 	if outline:
 		outline.visible = enabled

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="hull"]
+albedo_color = Color(0.035, 0.32, 0.59, 1)
+
+[sub_resource type="StandardMaterial3D" id="runner"]
+albedo_color = Color(0.025, 0.11, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="cyan"]
+albedo_color = Color(0.12, 0.94, 1, 1)
+
+[sub_resource type="BoxMesh" id="track"]
+size = Vector3(0.24, 0.29, 1.8)
+material = SubResource("runner")
+
+[sub_resource type="BoxMesh" id="nose"]
+size = Vector3(0.65, 0.07, 0.23)
+material = SubResource("cyan")
+
+[sub_resource type="PrismMesh" id="chassis"]
+size = Vector3(1.25, 0.44, 1.65)
+left_to_right = 0.52
+material = SubResource("hull")
+
+[node name="ReferenceHull" type="Node3D"]
+
+[node name="Chassis" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("chassis")
+
+[node name="Port" type="MeshInstance3D" parent="."]
+position = Vector3(-0.58, 0.15, 0)
+mesh = SubResource("track")
+
+[node name="Starboard" type="MeshInstance3D" parent="."]
+position = Vector3(0.58, 0.15, 0)
+mesh = SubResource("track")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.31, -0.7)
+mesh = SubResource("nose")

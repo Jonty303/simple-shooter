@@ -1,10 +1,13 @@
 extends Node3D
 
+## Horizontal model radius used to clear its silhouette as the camera tilts overhead.
+@export var footprint_clearance := 0.0
+var background: MeshInstance3D
 var fill: MeshInstance3D
 
 func _ready() -> void:
 	var health: HealthComponent = get_parent().get_node("Health")
-	_quad(1.22, 0.16, Color("#172028"))
+	background = _quad(1.22, 0.16, Color("#172028"))
 	fill = _quad(1.16, 0.10, Color("#80edb4"))
 	fill.position.z = 0.008
 	health.changed.connect(_update)
@@ -39,3 +42,6 @@ func _face_camera() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera:
 		global_basis = camera.global_basis.orthonormalized()
+		var lift := footprint_clearance * absf(global_basis.z.y)
+		background.position.y = lift
+		fill.position.y = lift
