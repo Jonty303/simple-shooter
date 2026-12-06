@@ -1,0 +1,27 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/enemies/field_visuals.gd" id="script"]
+[ext_resource type="Shader" path="res://shaders/energy_field.gdshader" id="shader"]
+[sub_resource type="ShaderMaterial" id="fanmat"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(2, 1)
+[sub_resource type="SphereMesh" id="lens"]
+radius = 0.076
+height = 0.11
+radial_segments = 10
+rings = 4
+[sub_resource type="StandardMaterial3D" id="amber"]
+resource_local_to_scene = true
+shading_mode = 0
+[node name="AttackVisuals" type="Node3D"]
+script = ExtResource("script")
+[node name="Fan" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("plane")
+material_override = SubResource("fanmat")
+[node name="Lens" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("lens")
+material_override = SubResource("amber")

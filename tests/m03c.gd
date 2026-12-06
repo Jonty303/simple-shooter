@@ -82,6 +82,7 @@ func lighting_controls() -> void:
 	ui.inputs["weapon.projectile_light_energy"].value = 0
 	check(not next_pulse.light.visible and next_pulse.surface.visible, "Zero brightness extinguishes illumination and preserves the pulse")
 	cfg.reset()
+	cfg.encounter.flying_sharks = false
 	arena.restart()
 	cfg.debug.pause_spawning = true
 	arena.apply_settings()
@@ -249,6 +250,7 @@ func collision_checks() -> void:
 
 func damage_checks() -> void:
 	cfg.reset()
+	cfg.encounter.flying_sharks = false
 	cfg.debug.pause_spawning = true
 	arena.restart()
 	player.set_physics_process(false)
@@ -276,6 +278,7 @@ func damage_checks() -> void:
 
 func default_encounter() -> void:
 	cfg.reset()
+	cfg.encounter.flying_sharks = false
 	arena.restart()
 	seed(303)
 	var click := InputEventMouseButton.new()

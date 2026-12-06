@@ -12,6 +12,7 @@ enum State { READY, RUNNING, VICTORY, DEFEAT }
 var collision_overlays: Array[MeshInstance3D] = []
 var state := State.READY
 var stats := CombatStatistics.new()
+var next_field_feedback := 0.0
 var generation := 0
 var active_count := 0
 var final_summary := ""
@@ -58,7 +59,7 @@ func apply_settings() -> void:
 				collision_overlays.append(overlay)
 	for overlay in collision_overlays:
 		overlay.visible = settings.debug.show_collisions
-	for drone: AssaultDrone in enemies.get_children():
+	for drone: EnemyActor in enemies.get_children():
 		drone.apply_debug()
 	for pulse: EnergyPulse in projectiles.get_children():
 		pulse.apply_light_settings(settings.weapon if pulse.faction == &"player" else settings.enemy_weapon)
@@ -86,6 +87,7 @@ func _empty(container: Node) -> void:
 func restart() -> void:
 	state = State.READY
 	generation += 1
+	next_field_feedback = 0.0
 	_empty(enemies)
 	clear_projectiles()
 	_empty(effects)
@@ -108,29 +110,39 @@ func restart() -> void:
 	state = State.RUNNING
 	outcome_changed.emit()
 
-func _spawned(drone: AssaultDrone) -> void:
+func _spawned(drone: EnemyActor) -> void:
 	active_count += 1
 	if drone.debug_spawn:
 		stats.manual_spawns += 1
 	drone.apply_debug()
 	drone.health.damaged.connect(_damage)
 	drone.health.died.connect(_enemy_died.bind(drone))
-	drone.weapon.fired.connect(func(): stats.enemy_shots += 1)
+	drone.field_event.connect(stats.record_field)
+	drone.projectile_fired.connect(func(): stats.enemy_shots += 1)
 
 func _damage(event: Dictionary) -> void:
 	if state != State.RUNNING:
 		return
 	stats.record_damage(event)
+	if event.source is FlyingShark:
+		if stats.elapsed < next_field_feedback:
+			return
+		next_field_feedback = stats.elapsed + 0.15
+		if event.target.health.alive:
+			CombatFlash.burst(effects, event.impact, Color(1.0, 0.64, 0.23), 0.32)
+		return
 	if event.target.health.alive:
 		CombatFlash.burst(effects, event.impact, Color.WHITE, 0.8)
 
-func _enemy_died(event: Dictionary, drone: AssaultDrone) -> void:
+func _enemy_died(event: Dictionary, drone: EnemyActor) -> void:
 	active_count -= 1
 	stats.kills += 1
 	if not drone.debug_spawn:
 		stats.scheduled_kills += 1
 	if event.faction == &"debug":
 		stats.debug_kills += 1
+	if drone is FlyingShark:
+		CombatFlash.sparks(effects, drone.global_position + Vector3.UP * 0.5)
 	CombatFlash.burst(effects, drone.global_position + Vector3.UP * 0.55, Color.CORAL, 1.65)
 	if active_count == 0 and spawner.scheduled == spawner.quota:
 		_resolve.call_deferred(generation)
@@ -155,10 +167,9 @@ func _resolve(round_id: int) -> void:
 	player.set_physics_process(false)
 	player.velocity = Vector3.ZERO
 	player.weapon.flash.hide()
-	for drone: AssaultDrone in enemies.get_children():
+	for drone: EnemyActor in enemies.get_children():
 		drone.set_physics_process(false)
-		drone.get_node("AttackTelegraph").hide()
-		drone.weapon.flash.hide()
+		drone.cancel_attack()
 	clear_projectiles()
 	final_summary = "%s\n%.1f s   ·   %s\n%s\nPlayer HP  %d / %d\n%s" % [
 		"Victory" if state == State.VICTORY else "Defeat", stats.elapsed, settings.preset_title(),
@@ -173,7 +184,7 @@ func combat_summary() -> String:
 	return "Eliminated  %d   (%d scheduled)\nScheduled spawns  %d / %d   ·   Active  %d   ·   Remaining  %d\nDebug spawns  %d   ·   Debug eliminations  %d\nPlayer shots  %d   ·   Hits  %d   ·   Accuracy  %.1f%%\nDamage dealt  %d   ·   Received  %d\nEffective DPS  %.1f   ·   Enemy shots  %d" % [
 		stats.kills, stats.scheduled_kills, spawner.scheduled, spawner.quota, active_count, remaining(),
 		stats.manual_spawns, stats.debug_kills, stats.player_shots, stats.hits, stats.accuracy(),
-		stats.dealt, stats.received, stats.effective_dps(), stats.enemy_shots]
+		stats.dealt, stats.received, stats.effective_dps(), stats.enemy_shots] + "\nFields  %d started · %d completed · %d interrupted · %d active\nField damage  %d HP in %d hits" % [stats.fields_started, stats.fields_completed, stats.fields_interrupted, stats.active_fields, stats.field_damage, stats.field_hits]
 
 func debug_action(action: String, amount := 0) -> void:
 	if state != State.RUNNING:
@@ -182,7 +193,7 @@ func debug_action(action: String, amount := 0) -> void:
 	match action:
 		"spawn": spawner.request_debug(amount)
 		"eliminate":
-			for drone: AssaultDrone in enemies.get_children():
+			for drone: EnemyActor in enemies.get_children():
 				drone.health.hit(drone.health.current, &"debug", null, drone.global_position)
 		"restore": player.health.heal(player.health.maximum)
 		"clear": clear_projectiles()

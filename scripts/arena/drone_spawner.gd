@@ -1,8 +1,10 @@
 class_name DroneSpawner
 extends Node3D
 
-signal spawned(drone: AssaultDrone)
+signal spawned(drone: EnemyActor)
 const DRONE := preload("res://scenes/enemies/assault_drone.tscn")
+const SHARK := preload("res://scenes/enemies/flying_shark.tscn")
+var archetype: PackedScene = SHARK
 const LANES := 5
 const SPACING := 1.6
 var arena: Node
@@ -25,6 +27,7 @@ func _ready() -> void:
 	clearance.collision_mask = 7
 
 func start(config: EncounterConfig) -> void:
+	archetype = SHARK if config.flying_sharks else DRONE
 	scheduled = 0
 	quota = config.enemy_count
 	delay = config.initial_delay
@@ -96,7 +99,7 @@ func _lane_clear(offset: float) -> bool:
 	return get_viewport().world_3d.direct_space_state.intersect_shape(clearance, 1).is_empty()
 
 func _spawn(offset: float, manual: bool) -> void:
-	var drone: AssaultDrone = DRONE.instantiate()
+	var drone: EnemyActor = archetype.instantiate()
 	drone.position = arena.enemies.to_local(entrance.global_position + Vector3.RIGHT * offset)
 	drone.debug_spawn = manual
 	arena.enemies.add_child(drone)

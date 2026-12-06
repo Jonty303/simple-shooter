@@ -9,3 +9,4 @@ const ACTIVE_LIMIT := 128
 @export_range(0, 127) var wave_extra: int = 1
 @export_range(1, 128) var max_active: int = 15
 @export_range(0.1, 100, 0.1, "suffix:m/s") var entry_speed: float = 3.5
+@export var flying_sharks := true

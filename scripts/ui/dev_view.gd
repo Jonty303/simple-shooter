@@ -3,8 +3,8 @@ extends CanvasLayer
 const WINDOW_SIZES: Array[Vector2i] = [
 	Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)
 ]
-const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug", "lighting"]
-const LABELS := {"sun_energy": "Sun brightness", "sun_colour": "Sun colour", "sun_azimuth": "Sun direction (azimuth)",
+const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug", "lighting", "field"]
+const LABELS := {"field_angle": "Total field angle", "tick_interval": "Damage tick interval", "sun_energy": "Sun brightness", "sun_colour": "Sun colour", "sun_azimuth": "Sun direction (azimuth)",
 	"ambient_energy": "Ambient fill", "shadows_enabled": "Cast arena shadows", "shadow_opacity": "Shadow strength",
 	"projectile_light_energy": "Projectile light brightness", "projectile_colour": "Projectile and light colour",
 	"batch_size": "Base wave size", "wave_extra": "Maximum extra drones per wave",
@@ -50,7 +50,7 @@ func setup(world: Node) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.add_child(page_stack)
 	page_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var titles := {"lighting": "Arena lighting", "presets": "Vehicle presets", "weapon": "Player weapon", "encounter": "Spawning", "statistics": "Combat statistics"}
+	var titles := {"field": "Flying Shark field", "lighting": "Arena lighting", "presets": "Vehicle presets", "weapon": "Player weapon", "encounter": "Spawning", "statistics": "Combat statistics"}
 	for section: String in SECTIONS:
 		selector.add_item(titles.get(section, section.capitalize()))
 		var page := VBoxContainer.new()
@@ -81,6 +81,10 @@ func setup(world: Node) -> void:
 			for dimensions in WINDOW_SIZES:
 				window_menu.get_popup().add_item("%d × %d" % [dimensions.x, dimensions.y])
 			window_menu.get_popup().id_pressed.connect(_resize_window)
+		if section == "encounter":
+			var current := Label.new()
+			current.name = "ActiveArchetype"
+			page.add_child(current)
 		if section == "debug":
 			var reference := CheckButton.new()
 			reference.text = "Show primitive reference vehicle"
@@ -131,6 +135,17 @@ func _add_field(page: VBoxContainer, section: String, field: Dictionary) -> void
 	var widget: Control
 	match field.type:
 		TYPE_BOOL:
+			if key == "flying_sharks":
+				var label := Label.new()
+				label.text = "Enemy on next encounter restart"
+				page.add_child(label)
+				var menu := OptionButton.new()
+				menu.add_item("Flying Shark — energy field")
+				menu.add_item("Assault Drone — projectiles")
+				menu.item_selected.connect(func(i: int): _set_value(i == 0, section, key))
+				page.add_child(menu)
+				inputs[id] = menu
+				return
 			var checkbox := CheckButton.new()
 			checkbox.text = title
 			checkbox.toggled.connect(_set_value.bind(section, key))
@@ -180,6 +195,8 @@ func _set_value(value: Variant, section: String, key: String) -> void:
 		config.preset_index = -1
 		vehicle_menu.select(RuntimeSettings.PRESETS.size())
 	var gameplay_setting := section in ["player", "weapon", "enemy", "enemy_weapon", "encounter", "input"] and not key.begins_with("projectile_light_")
+	if section == "field" and key in ["charge_distance", "charge_duration", "hold_charge", "charging_speed", "track_charging", "field_range", "field_angle", "discharge_duration", "discharge_speed", "track_discharge", "damage_per_second", "tick_interval", "recovery_duration", "recovery_speed"]:
+		gameplay_setting = true
 	if gameplay_setting or key in RuntimeSettings.SESSION_FLAGS:
 		arena.mark_assisted()
 	config.active[section].set(key, value)
@@ -201,7 +218,9 @@ func _refresh_fields() -> void:
 			var value: Variant = config.active[section].get(key)
 			var id := section + "." + key
 			var control: Control = inputs[id]
-			if control is Range:
+			if control is OptionButton:
+				control.select(0 if value else 1)
+			elif control is Range:
 				control.set_value_no_signal(value)
 			elif control is CheckButton:
 				control.set_pressed_no_signal(value)
@@ -307,6 +326,8 @@ func _process(delta: float) -> void:
 	if arena == null or refresh_in > 0:
 		return
 	refresh_in = 0.1
+	var active_label := pages[SECTIONS.find("encounter")].get_node("ActiveArchetype") as Label
+	active_label.text = "Current encounter: " + ("Flying Shark" if arena.spawner.archetype == DroneSpawner.SHARK else "Assault Drone")
 	var debug := config.debug
 	var count := "Velocity %s m/s\nAim input %s\nProjectiles %d   Shots %d   Hits %d" % [
 		arena.player.velocity.snapped(Vector3.ONE * 0.1), arena.player.controls.aim_source,

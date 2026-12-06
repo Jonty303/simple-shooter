@@ -69,7 +69,7 @@ func presets_and_files() -> void:
 	cfg.load_local(path)
 	check(cfg.preset_index == -1 and cfg.weapon.damage == 13 and cfg.enemy_weapon.damage == 14 and cfg.encounter.batch_size == 8, "T36 saved custom survives preset switching")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(data.version == 4 and is_equal_approx(cfg.weapon.projectile_light_range, 6) and not cfg.enemy_weapon.projectile_light_enabled and is_equal_approx(arena.get_node("KeyLight").rotation_degrees.x, -31), "Lighting controls survive save and load")
+	check(data.version == 5 and is_equal_approx(cfg.weapon.projectile_light_range, 6) and not cfg.enemy_weapon.projectile_light_enabled and is_equal_approx(arena.get_node("KeyLight").rotation_degrees.x, -31), "Lighting controls survive save and load")
 	data.version = 3
 	data.erase("lighting")
 	for section in ["weapon", "enemy_weapon"]:
@@ -105,6 +105,7 @@ func _same_numbers(actual: Array, expected: Array) -> bool:
 
 func setup_round(total: int) -> void:
 	cfg.reset()
+	cfg.encounter.flying_sharks = false
 	cfg.encounter.enemy_count = total
 	cfg.encounter.initial_delay = 0.1
 	arena.restart()

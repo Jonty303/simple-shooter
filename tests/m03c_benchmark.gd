@@ -24,6 +24,7 @@ func run() -> void:
 
 func measure(pass_index: int, scenario: String) -> void:
 	cfg.reset()
+	cfg.encounter.flying_sharks = false
 	seed(303)
 	cfg.debug.god_mode = true
 	cfg.debug.pause_spawning = scenario != "normal"

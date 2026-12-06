@@ -1,0 +1,7 @@
+[gd_resource type="BoxMesh" format=3]
+[sub_resource type="StandardMaterial3D" id="amber"]
+shading_mode = 0
+albedo_color = Color(1, 0.57, 0.12, 1)
+[resource]
+material = SubResource("amber")
+size = Vector3(0.035, 0.085, 0.035)
