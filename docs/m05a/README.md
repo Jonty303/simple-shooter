@@ -132,7 +132,7 @@ For the earlier suites use the headless command with `m01.gd`, `m02.gd`, `m03c.g
 - The right-hand trench grates line up through the showroom. The other three layouts interrupt the repeating seam pattern while maintaining a common steel finish. At close range the shared paint atlas stretches on narrow rails, and the baked serials and gauge dial have limited resolution. At the 40 m gameplay zoom these markings and small pipe fittings need the inspection camera to read individually.
 - The full-length trench decks use 522 triangles against the provisional 300 target. The open grate accounts for the extra geometry. The equipment case, drums and several pipe pieces also exceed their provisional targets. Their latches, formed rings, curved housings and bolted connections account for the difference. The table gives actual exported counts.
 - Blender logged a sampler-selection warning for the packed roughness/metallic texture. Both source channels use the same image and sampler. The binary audit and Godot material checks passed. Windows Compatibility rendering and source regeneration were exercised. Linux hardware, other GPUs and other Blender versions remain untested.
-- The measured collection is ready for the developer’s artistic review. Production arena construction and active environmental hazards await a later milestone.
+- The developer approved the M05A collection on 6 December 2026, completing artistic sign-off. Linux hardware validation remains open.
 
 ### Repository scope
 
