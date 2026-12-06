@@ -9,6 +9,8 @@ const MAX_PULSES := 1024
 const PULSE := preload("res://scenes/combat/pulse.tscn")
 @onready var muzzle: Marker3D = $Muzzle
 @onready var flash: MeshInstance3D = $Muzzle/Flash
+@onready var flash_light: OmniLight3D = $Muzzle/Flash/Light
+@onready var base_flash_energy := flash_light.light_energy
 var projectiles: Node3D
 var effects: Node3D
 var shots := 0
@@ -49,3 +51,5 @@ func fire(config: WeaponConfig, source: CollisionObject3D, heading: Vector3, fac
 	flash_time = 0.055 if config.muzzle_flash_intensity > 0 else 0.0
 	flash.visible = flash_time > 0
 	flash.scale = Vector3.ONE * config.muzzle_flash_intensity
+	flash_light.light_color = config.projectile_colour
+	flash_light.light_energy = base_flash_energy * config.muzzle_flash_intensity

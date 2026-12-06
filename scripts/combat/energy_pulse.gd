@@ -3,6 +3,7 @@ extends Node3D
 
 @onready var sweep: ShapeCast3D = $Sweep
 @onready var surface: MeshInstance3D = $Surface
+@onready var light: OmniLight3D = $Light
 var direction: Vector3
 var speed: float
 var before_sample := false
@@ -32,6 +33,7 @@ func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponCo
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.albedo_color = config.projectile_colour
 	surface.material_override = material
+	light.light_color = config.projectile_colour
 	# Check the barrel path as well: a muzzle can extend into or beyond a wall.
 	sweep.position.y = sweep_offset_y
 	# The visible pulse reaches the muzzle while the cast starts exactly at the breech.
@@ -61,6 +63,7 @@ func advance(motion: Vector3) -> void:
 	elif collider is PracticeTarget and faction == &"player":
 		collider.record_hit(damage)
 	var effect := MeshInstance3D.new()
+	effect.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	effect.mesh = surface.mesh
 	effect.material_override = surface.material_override
 	effect.add_to_group("impact_effects")

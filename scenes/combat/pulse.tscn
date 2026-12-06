@@ -13,9 +13,15 @@ script = ExtResource("script")
 
 [node name="Surface" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("orb")
 
 [node name="Sweep" type="ShapeCast3D" parent="."]
 enabled = false
 collision_mask = 5
 max_results = 1
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_energy = 1.8
+omni_range = 2.5
+omni_attenuation = 1.35

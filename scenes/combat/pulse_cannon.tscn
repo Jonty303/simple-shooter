@@ -41,5 +41,11 @@ position = Vector3(0, 0, -1.12)
 
 [node name="Flash" type="MeshInstance3D" parent="Muzzle"]
 position = Vector3(0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("burst")
 visible = false
+
+[node name="Light" type="OmniLight3D" parent="Muzzle/Flash"]
+light_energy = 4.0
+omni_range = 3.4
+omni_attenuation = 1.3
