@@ -21,6 +21,10 @@ The fixed orthographic camera looks down at 65° with a 22-metre vertical view. 
 
 ## Input map
 
+Open **Dev panel** in the running arena with the on-screen button, **F1**, or controller **View/Back**. Adjust elevation and view height while watching the arena. A smaller view height zooms in. **Reset camera** restores the angle and size from the camera resource. These adjustments last for the current run.
+
+**3D render scale** adjusts the arena's rendering resolution from 50% to 100% and keeps the panel text at the display resolution. Standalone windowed Windows runs also offer window-size presets from 960 × 540 through 1920 × 1080 that fit the current screen. In Web and embedded editor runs the window readout follows the host size.
+
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Move | Physical WASD | Left stick |

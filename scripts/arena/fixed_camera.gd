@@ -9,8 +9,12 @@ const DISTANCE := 32.0
 
 
 func _ready() -> void:
-	var elevation := deg_to_rad(config.elevation_degrees)
+	set_view(config.elevation_degrees, config.orthographic_size)
+
+
+func set_view(elevation_degrees: float, view_height: float) -> void:
+	var elevation := deg_to_rad(elevation_degrees)
 	projection = PROJECTION_ORTHOGONAL
-	size = config.orthographic_size
+	size = view_height
 	position = TARGET + Vector3(0.0, sin(elevation), cos(elevation)) * DISTANCE
 	look_at_from_position(position, TARGET, Vector3.UP)
