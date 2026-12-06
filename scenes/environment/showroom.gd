@@ -20,7 +20,7 @@ const PLACEMENTS := {
 	"elbow": Vector3(-5.48,.23,2.65), "tee": Vector3(-3.76,.23,2.65),
 	"flange": Vector3(-2.10,.23,2.65), "valve": Vector3(-7.2,.23,4.25),
 	"gauge": Vector3(-5.48,.23,4.25), "support": Vector3(-3.76,.345,4.25),
-	"cap": Vector3(-2.1,.23,4.25), "bulkhead": Vector3(-6,0,-4.55),
+	"cap": Vector3(-2.1,.23,4.25),
 	# Keep the heavily oxidised sample available through the inspection selector.
 	"deck": Vector3(96,-.08,0)
 }
@@ -46,10 +46,12 @@ func _ready() -> void:
 			var floor_key: String = FLOOR_ROWS[iz][ix]
 			var tile := place(floor_key,Vector3(ix*4-6,-.08,iz*4-4))
 			items[floor_key] = tile
-	for x in [-6,-2,2,6]:
-		var wall := place("bulkhead",Vector3(x,0,-4.55))
-		if x==-6:
-			items.bulkhead = wall
+	var wall_row := ["bulkhead","bulkhead_vent","bulkhead_access","bulkhead"]
+	for i in wall_row.size():
+		var key: String = wall_row[i]
+		var wall := place(key,Vector3(4*i-6,0,-4.55))
+		if not items.has(key):
+			items[key] = wall
 	for key in PLACEMENTS:
 		if not items.has(key):
 			items[key] = place(key,PLACEMENTS[key])

@@ -1,6 +1,6 @@
 [
   {
-    "bytes": 1376164,
+    "bytes": 1744792,
     "triangles": 1408,
     "meshes": 1,
     "materials": 1,
@@ -40,7 +40,7 @@
     "collision": "box"
   },
   {
-    "bytes": 1407816,
+    "bytes": 1776444,
     "triangles": 1996,
     "meshes": 1,
     "materials": 1,
@@ -80,7 +80,7 @@
     "collision": "box"
   },
   {
-    "bytes": 1380720,
+    "bytes": 1749348,
     "triangles": 1488,
     "meshes": 1,
     "materials": 1,
@@ -120,7 +120,7 @@
     "collision": "box"
   },
   {
-    "bytes": 1331580,
+    "bytes": 1700208,
     "triangles": 1072,
     "meshes": 1,
     "materials": 1,
@@ -160,7 +160,7 @@
     "collision": "cylinder"
   },
   {
-    "bytes": 1338372,
+    "bytes": 1707000,
     "triangles": 1312,
     "meshes": 1,
     "materials": 1,
@@ -200,7 +200,7 @@
     "collision": "cylinder"
   },
   {
-    "bytes": 1332984,
+    "bytes": 1701612,
     "triangles": 1284,
     "meshes": 1,
     "materials": 1,
@@ -240,7 +240,7 @@
     "collision": "cylinder"
   },
   {
-    "bytes": 1454640,
+    "bytes": 1823268,
     "triangles": 3964,
     "meshes": 1,
     "materials": 2,
@@ -280,7 +280,7 @@
     "collision": "box"
   },
   {
-    "bytes": 1333416,
+    "bytes": 1702044,
     "triangles": 912,
     "meshes": 1,
     "materials": 1,
@@ -320,7 +320,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1330876,
+    "bytes": 1699504,
     "triangles": 920,
     "meshes": 1,
     "materials": 1,
@@ -360,7 +360,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1344048,
+    "bytes": 1712676,
     "triangles": 1076,
     "meshes": 1,
     "materials": 1,
@@ -400,7 +400,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1328392,
+    "bytes": 1697020,
     "triangles": 720,
     "meshes": 1,
     "materials": 1,
@@ -440,7 +440,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1351224,
+    "bytes": 1719852,
     "triangles": 1304,
     "meshes": 1,
     "materials": 1,
@@ -480,7 +480,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1336592,
+    "bytes": 1705220,
     "triangles": 972,
     "meshes": 1,
     "materials": 1,
@@ -520,7 +520,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1307756,
+    "bytes": 1676384,
     "triangles": 332,
     "meshes": 1,
     "materials": 1,
@@ -560,7 +560,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1315152,
+    "bytes": 1683780,
     "triangles": 472,
     "meshes": 1,
     "materials": 1,
@@ -600,7 +600,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1333344,
+    "bytes": 1333348,
     "triangles": 1060,
     "meshes": 1,
     "materials": 1,
@@ -637,6 +637,86 @@
     "name": "Reinforced wall",
     "runtime": "assets/environment/bulkhead.glb",
     "source": "source_art/environment/masters/bulkhead.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1383728,
+    "triangles": 1860,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -0.2
+      ],
+      [
+        2,
+        2.5,
+        0.2
+      ]
+    ],
+    "size": [
+      4,
+      2.5,
+      0.4
+    ],
+    "key": "bulkhead_vent",
+    "id": "ENV-009",
+    "name": "Louvred ventilation wall",
+    "runtime": "assets/environment/bulkhead_vent.glb",
+    "source": "source_art/environment/masters/bulkhead_vent.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1347788,
+    "triangles": 1460,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -0.2
+      ],
+      [
+        2,
+        2.5,
+        0.2
+      ]
+    ],
+    "size": [
+      4,
+      2.5,
+      0.4
+    ],
+    "key": "bulkhead_access",
+    "id": "ENV-009",
+    "name": "Maintenance access wall",
+    "runtime": "assets/environment/bulkhead_access.glb",
+    "source": "source_art/environment/masters/bulkhead_access.blend",
     "collision": "box"
   },
   {

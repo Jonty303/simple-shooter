@@ -4,7 +4,8 @@
     "resolution": 1024,
     "wear": 1.15,
     "dirt": 1,
-    "rust": 0.94
+    "rust": 0.94,
+    "prop_grime": 0.72
   },
   "assets": [
     {
@@ -166,6 +167,34 @@
       ],
       "finish": "concrete",
       "collision": "box"
+    },
+    {
+      "key": "bulkhead_vent",
+      "id": "ENV-009",
+      "name": "Louvred ventilation wall",
+      "dimensions": [
+        4,
+        0.4,
+        2.5
+      ],
+      "finish": "concrete",
+      "collision": "box",
+      "prototype": "bulkhead",
+      "panel": "vent"
+    },
+    {
+      "key": "bulkhead_access",
+      "id": "ENV-009",
+      "name": "Maintenance access wall",
+      "dimensions": [
+        4,
+        0.4,
+        2.5
+      ],
+      "finish": "concrete",
+      "collision": "box",
+      "prototype": "bulkhead",
+      "panel": "access"
     },
     {
       "key": "deck",

@@ -57,14 +57,15 @@ func run() -> void:
 				matches+=1
 		check(matches==2,"Coincident connector faces at "+str(pt))
 	var space := lab.get_world_3d().direct_space_state as PhysicsDirectSpaceState3D
-	for key in ["cargo","cistern","bulkhead","fuel"]:
+	for key in ["cargo","cistern","bulkhead","bulkhead_vent","bulkhead_access","fuel"]:
 		var pos: Vector3 = lab.items[key].position
 		var ray := PhysicsRayQueryParameters3D.create(pos+Vector3.UP*4,pos-Vector3.UP,1)
 		check(space.intersect_ray(ray).get("collider")==lab.items[key].get_node("Body"),key+" ray hit")
 	var deck_shape: BoxShape3D = lab.items.deck.get_node("Body/Collision").shape
-	var wall_shape: BoxShape3D = lab.items.bulkhead.get_node("Body/Collision").shape
+	for key in ["bulkhead","bulkhead_vent","bulkhead_access"]:
+		var shape: BoxShape3D = lab.items[key].get_node("Body/Collision").shape
+		check(shape.size.is_equal_approx(Vector3(4,2.5,.4)),key+" 4 m wall pitch")
 	check(deck_shape.size.is_equal_approx(Vector3(4,.08,4)),"4 m deck pitch")
-	check(wall_shape.size.is_equal_approx(Vector3(4,2.5,.4)),"4 m wall pitch")
 	if "--capture" in OS.get_cmdline_user_args():
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 		lab.tray.visible=false
@@ -83,6 +84,8 @@ func run() -> void:
 		await capture("transfer-manifold")
 		lab.frame(Vector3(.0,.48,-3.38),8.8,40,.24)
 		await capture("wall-deck-repeat")
+		lab.frame(Vector3(0,1.25,-4.55),5.5,20,.12)
+		await capture("wall-variants")
 		lab.labels.visible=false
 		lab.frame(Vector3(.0,.01,.1),3.45,52,.26)
 		await capture("riveted-steel-deck")

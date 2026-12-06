@@ -1,6 +1,6 @@
 # M05A · Procedural industrial asset laboratory
 
-The collection contains 21 portable models across ENV-001–010, with an editable Blender master for each. Four low-rust floor modules share a dark steel finish and a 4 m footprint. They include continuous trench grating, staggered armour plates, a ribbed service hatch with recessed pulls, and a short cross-drain. The reinforced wall uses charcoal armour with subdued rust at its sills. Select **Industrial floor** to inspect the original heavily oxidised tile separately. The production arena continues to use its M04 assets.
+The collection contains 23 portable models across ENV-001–010, with an editable Blender master for each. Four low-rust floor modules share a dark steel finish and a 4 m footprint. They include continuous trench grating, staggered armour plates, a ribbed service hatch with recessed pulls, and a short cross-drain. Three double-sided wall modules share the same charcoal finish and 4 m pitch. The ventilation module has seven angled louvres. The maintenance module has a hinged cover, quarter-turn latch and a separate junction box with twin conduits. Select **Industrial floor** to inspect the original heavily oxidised tile separately. The production arena continues to use its M04 assets.
 
 ![Complete Blender studio contact sheet](contact-sheet.png)
 
@@ -15,6 +15,7 @@ Open `scenes/environment/asset_showroom.tscn` in Godot 4.7.2 and run the current
 | Whole showroom | [Neutral lighting](godot/showroom-neutral.png) · [Industrial lighting](godot/showroom-industrial.png) · [Actual gameplay distance](godot/gameplay-distance.png) |
 | Scale and silhouette | [GravTank beside logistics props](godot/gravtank-logistics.png) · [Flying Shark beside storage tank](godot/shark-storage.png) |
 | Connections and surfaces | [Transfer manifold](godot/transfer-manifold.png) · [Wall and deck repetition](godot/wall-deck-repeat.png) · [Dark riveted steel and grating](godot/riveted-steel-deck.png) |
+| Wall and prop finishes | [Vent and maintenance panel in Godot](godot/wall-variants.png) · [Before and after under matched studio lighting](prop-weathering.png) |
 | Density | [Fully framed stress yard](godot/dense-yard.png) |
 
 ## Exported inventory
@@ -23,35 +24,37 @@ Dimensions are metres in Godot X × Y × Z, with Y up. Each Views directory cont
 
 | Asset | X × Y × Z (m) | Triangles | Meshes / materials | Maps | GLB bytes | Collision | Files |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
-| ENV-001 · Military supply crate | 1.2 × 0.8 × 0.8 | 1,408 | 1 / 1 | 2 × 1024² | 1,376,164 | box | [Blend](../../source_art/environment/masters/supply.blend) · [GLB](../../assets/environment/supply.glb) · [Views](views/supply/) |
-| ENV-002 · Heavy cargo crate | 2 × 1.2 × 1.2 | 1,996 | 1 / 1 | 2 × 1024² | 1,407,816 | box | [Blend](../../source_art/environment/masters/cargo.blend) · [GLB](../../assets/environment/cargo.glb) · [Views](views/cargo/) |
-| ENV-003 · Equipment case | 0.8 × 0.5 × 0.6 | 1,488 | 1 / 1 | 2 × 1024² | 1,380,720 | box | [Blend](../../source_art/environment/masters/equipment.blend) · [GLB](../../assets/environment/equipment.glb) · [Views](views/equipment/) |
-| ENV-004 · Fuel drum | 0.6 × 0.9 × 0.6 | 1,072 | 1 / 1 | 2 × 1024² | 1,331,580 | cylinder | [Blend](../../source_art/environment/masters/fuel.blend) · [GLB](../../assets/environment/fuel.glb) · [Views](views/fuel/) |
-| ENV-005 · Chemical drum | 0.6 × 0.9 × 0.6 | 1,312 | 1 / 1 | 2 × 1024² | 1,338,372 | cylinder | [Blend](../../source_art/environment/masters/chemical.blend) · [GLB](../../assets/environment/chemical.glb) · [Views](views/chemical/) |
-| ENV-006 · Utility drum | 0.6 × 0.9 × 0.6 | 1,284 | 1 / 1 | 2 × 1024² | 1,332,984 | cylinder | [Blend](../../source_art/environment/masters/utility.blend) · [GLB](../../assets/environment/utility.glb) · [Views](views/utility/) |
-| ENV-007 · Fuel storage tank | 3.5 × 1.8 × 1.5 | 3,964 | 1 / 2 | 2 × 1024² | 1,454,640 | box | [Blend](../../source_art/environment/masters/cistern.blend) · [GLB](../../assets/environment/cistern.glb) · [Views](views/cistern/) |
-| ENV-008 · Straight | 1 × 0.417 × 0.417 | 912 | 1 / 1 | 2 × 1024² | 1,333,416 | Decorative | [Blend](../../source_art/environment/masters/straight.blend) · [GLB](../../assets/environment/straight.glb) · [Views](views/straight/) |
-| ENV-008 · Elbow | 0.7085 × 0.417 × 0.7085 | 920 | 1 / 1 | 2 × 1024² | 1,330,876 | Decorative | [Blend](../../source_art/environment/masters/elbow.blend) · [GLB](../../assets/environment/elbow.glb) · [Views](views/elbow/) |
-| ENV-008 · Tee | 1 × 0.417 × 0.7085 | 1,076 | 1 / 1 | 2 × 1024² | 1,344,048 | Decorative | [Blend](../../source_art/environment/masters/tee.blend) · [GLB](../../assets/environment/tee.glb) · [Views](views/tee/) |
-| ENV-008 · Flange | 0.12 × 0.417 × 0.417 | 720 | 1 / 1 | 2 × 1024² | 1,328,392 | Decorative | [Blend](../../source_art/environment/masters/flange.blend) · [GLB](../../assets/environment/flange.glb) · [Views](views/flange/) |
-| ENV-008 · Valve | 1 × 0.6141 × 0.417 | 1,304 | 1 / 1 | 2 × 1024² | 1,351,224 | Decorative | [Blend](../../source_art/environment/masters/valve.blend) · [GLB](../../assets/environment/valve.glb) · [Views](views/valve/) |
-| ENV-008 · Gauge | 1 × 0.6773 × 0.417 | 972 | 1 / 1 | 2 × 1024² | 1,336,592 | Decorative | [Blend](../../source_art/environment/masters/gauge.blend) · [GLB](../../assets/environment/gauge.glb) · [Views](views/gauge/) |
-| ENV-008 · Support | 0.27 × 0.348 × 0.5 | 332 | 1 / 1 | 2 × 1024² | 1,307,756 | Decorative | [Blend](../../source_art/environment/masters/support.blend) · [GLB](../../assets/environment/support.glb) · [Views](views/support/) |
-| ENV-008 · Cap | 0.111 × 0.417 × 0.417 | 472 | 1 / 1 | 2 × 1024² | 1,315,152 | Decorative | [Blend](../../source_art/environment/masters/cap.blend) · [GLB](../../assets/environment/cap.glb) · [Views](views/cap/) |
-| ENV-009 · Reinforced wall | 4 × 2.5 × 0.4 | 1,060 | 1 / 1 | 2 × 1024² | 1,333,344 | box | [Blend](../../source_art/environment/masters/bulkhead.blend) · [GLB](../../assets/environment/bulkhead.glb) · [Views](views/bulkhead/) |
+| ENV-001 · Military supply crate | 1.2 × 0.8 × 0.8 | 1,408 | 1 / 1 | 2 × 1024² | 1,744,792 | box | [Blend](../../source_art/environment/masters/supply.blend) · [GLB](../../assets/environment/supply.glb) · [Views](views/supply/) |
+| ENV-002 · Heavy cargo crate | 2 × 1.2 × 1.2 | 1,996 | 1 / 1 | 2 × 1024² | 1,776,444 | box | [Blend](../../source_art/environment/masters/cargo.blend) · [GLB](../../assets/environment/cargo.glb) · [Views](views/cargo/) |
+| ENV-003 · Equipment case | 0.8 × 0.5 × 0.6 | 1,488 | 1 / 1 | 2 × 1024² | 1,749,348 | box | [Blend](../../source_art/environment/masters/equipment.blend) · [GLB](../../assets/environment/equipment.glb) · [Views](views/equipment/) |
+| ENV-004 · Fuel drum | 0.6 × 0.9 × 0.6 | 1,072 | 1 / 1 | 2 × 1024² | 1,700,208 | cylinder | [Blend](../../source_art/environment/masters/fuel.blend) · [GLB](../../assets/environment/fuel.glb) · [Views](views/fuel/) |
+| ENV-005 · Chemical drum | 0.6 × 0.9 × 0.6 | 1,312 | 1 / 1 | 2 × 1024² | 1,707,000 | cylinder | [Blend](../../source_art/environment/masters/chemical.blend) · [GLB](../../assets/environment/chemical.glb) · [Views](views/chemical/) |
+| ENV-006 · Utility drum | 0.6 × 0.9 × 0.6 | 1,284 | 1 / 1 | 2 × 1024² | 1,701,612 | cylinder | [Blend](../../source_art/environment/masters/utility.blend) · [GLB](../../assets/environment/utility.glb) · [Views](views/utility/) |
+| ENV-007 · Fuel storage tank | 3.5 × 1.8 × 1.5 | 3,964 | 1 / 2 | 2 × 1024² | 1,823,268 | box | [Blend](../../source_art/environment/masters/cistern.blend) · [GLB](../../assets/environment/cistern.glb) · [Views](views/cistern/) |
+| ENV-008 · Straight | 1 × 0.417 × 0.417 | 912 | 1 / 1 | 2 × 1024² | 1,702,044 | Decorative | [Blend](../../source_art/environment/masters/straight.blend) · [GLB](../../assets/environment/straight.glb) · [Views](views/straight/) |
+| ENV-008 · Elbow | 0.7085 × 0.417 × 0.7085 | 920 | 1 / 1 | 2 × 1024² | 1,699,504 | Decorative | [Blend](../../source_art/environment/masters/elbow.blend) · [GLB](../../assets/environment/elbow.glb) · [Views](views/elbow/) |
+| ENV-008 · Tee | 1 × 0.417 × 0.7085 | 1,076 | 1 / 1 | 2 × 1024² | 1,712,676 | Decorative | [Blend](../../source_art/environment/masters/tee.blend) · [GLB](../../assets/environment/tee.glb) · [Views](views/tee/) |
+| ENV-008 · Flange | 0.12 × 0.417 × 0.417 | 720 | 1 / 1 | 2 × 1024² | 1,697,020 | Decorative | [Blend](../../source_art/environment/masters/flange.blend) · [GLB](../../assets/environment/flange.glb) · [Views](views/flange/) |
+| ENV-008 · Valve | 1 × 0.6141 × 0.417 | 1,304 | 1 / 1 | 2 × 1024² | 1,719,852 | Decorative | [Blend](../../source_art/environment/masters/valve.blend) · [GLB](../../assets/environment/valve.glb) · [Views](views/valve/) |
+| ENV-008 · Gauge | 1 × 0.6773 × 0.417 | 972 | 1 / 1 | 2 × 1024² | 1,705,220 | Decorative | [Blend](../../source_art/environment/masters/gauge.blend) · [GLB](../../assets/environment/gauge.glb) · [Views](views/gauge/) |
+| ENV-008 · Support | 0.27 × 0.348 × 0.5 | 332 | 1 / 1 | 2 × 1024² | 1,676,384 | Decorative | [Blend](../../source_art/environment/masters/support.blend) · [GLB](../../assets/environment/support.glb) · [Views](views/support/) |
+| ENV-008 · Cap | 0.111 × 0.417 × 0.417 | 472 | 1 / 1 | 2 × 1024² | 1,683,780 | Decorative | [Blend](../../source_art/environment/masters/cap.blend) · [GLB](../../assets/environment/cap.glb) · [Views](views/cap/) |
+| ENV-009 · Reinforced wall | 4 × 2.5 × 0.4 | 1,060 | 1 / 1 | 2 × 1024² | 1,333,348 | box | [Blend](../../source_art/environment/masters/bulkhead.blend) · [GLB](../../assets/environment/bulkhead.glb) · [Views](views/bulkhead/) |
+| ENV-009 · Louvred ventilation wall | 4 × 2.5 × 0.4 | 1,860 | 1 / 1 | 2 × 1024² | 1,383,728 | box | [Blend](../../source_art/environment/masters/bulkhead_vent.blend) · [GLB](../../assets/environment/bulkhead_vent.glb) · [Views](views/bulkhead_vent/) |
+| ENV-009 · Maintenance access wall | 4 × 2.5 × 0.4 | 1,460 | 1 / 1 | 2 × 1024² | 1,347,788 | box | [Blend](../../source_art/environment/masters/bulkhead_access.blend) · [GLB](../../assets/environment/bulkhead_access.glb) · [Views](views/bulkhead_access/) |
 | ENV-010 · Industrial floor | 4 × 0.08 × 4 | 522 | 1 / 1 | 3 × 1024² | 1,521,772 | box | [Blend](../../source_art/environment/masters/deck.blend) · [GLB](../../assets/environment/deck.glb) · [Views](views/deck/) |
 | ENV-010 · Clean floor | 4 × 0.08 × 4 | 522 | 1 / 1 | 3 × 1024² | 1,318,144 | box | [Blend](../../source_art/environment/masters/deck_clean.blend) · [GLB](../../assets/environment/deck_clean.glb) · [Views](views/deck_clean/) |
 | ENV-010 · Staggered armour plates | 4 × 0.08 × 4 | 180 | 1 / 1 | 3 × 1024² | 1,328,316 | box | [Blend](../../source_art/environment/masters/deck_plate.blend) · [GLB](../../assets/environment/deck_plate.glb) · [Views](views/deck_plate/) |
 | ENV-010 · Service hatch | 4 × 0.08 × 4 | 152 | 1 / 1 | 3 × 1024² | 1,332,152 | box | [Blend](../../source_art/environment/masters/deck_hatch.blend) · [GLB](../../assets/environment/deck_hatch.glb) · [Views](views/deck_hatch/) |
 | ENV-010 · Cross-drain grate | 4 × 0.08 × 4 | 400 | 1 / 1 | 3 × 1024² | 1,236,520 | box | [Blend](../../source_art/environment/masters/deck_sump.blend) · [GLB](../../assets/environment/deck_sump.glb) · [Views](views/deck_sump/) |
 
-The GLBs total **28,339,980 bytes (27.03 MiB)**. The compressed, packed masters total 29,514,372 bytes. The two-map assets use base colour and packed roughness/metallic. The decks add tangent-space normals. The tank uses a second material for its amber status lamp.
+The GLBs total **36,600,920 bytes (34.91 MiB)**. The compressed, packed masters total 37,809,301 bytes. The two-map assets use base colour and packed roughness/metallic. The decks add tangent-space normals. The tank uses a second material for its amber status lamp.
 
 ## Construction and regeneration
 
 Blender 5.2.3 LTS generated the collection from Python using its bundled NumPy. The generator calls the shared box, ring-profile, tube, bolt and valve-wheel builders. These construct dimensioned meshes, assign UV coordinates and name the editable parts. The crate family builds gasketed recessed faces, corner hardware and latches. Profiled drums vary the reinforcing hoops and lid assemblies. The storage vessel combines dished heads, saddles, manway, shutoff and external piping. The floor uses actual crossbars above longitudinal bearers, with baked normal relief for rivets and traction marks.
 
-The palette baker evaluates seeded noise, paint loss, oxide, scratches, markings and roughness in UV space. Finish cells occupy a common 1024² sheet shared by the logistics, plant and pipe families. The wall uses a dedicated tint per finish on its baked colour sheet and shares the foundry roughness/metallic sheet. Colour, packed data and normals use separate colour-space settings. The deck baker dedicates a complete 1024² map set to each floor variant. It places rust relative to plate boundaries and fasteners, controls oil independently, and derives normals from a height field. Every master packs the maps. Each runtime export embeds its own images.
+The palette baker evaluates seeded noise, paint loss, oxide, scratches, markings and roughness in UV space. Finish cells occupy a common 1024² sheet shared by the logistics, plant and pipe families. The wall family shares its own charcoal base colour and roughness/metallic maps. Prop-specific deposits build up in lower seams and around fittings. Dry grime raises roughness, while thin oil runs lower roughness and metallic response. The drum’s vent bung and the storage tank’s manway, fill and band seats have shaped residue masks. The atlas preset’s `prop_grime` value scales the deposits. Colour, packed data and normals use separate colour-space settings. The deck baker dedicates a complete 1024² map set to each floor variant. It places rust relative to plate boundaries and fasteners, controls oil independently, and derives normals from a height field. Every master packs the maps. Each runtime export embeds its own images.
 
 The preset supplies the palette seed, deck seed, floor weathering, pipe pitch/diameter, prop dimensions, finishes and collision type. To make a crate variant, duplicate a preset row, give it a new key and display name, set `"prototype": "supply"`, and change its finish or dimensions. Finish names include `olive`, `grey`, `red`, `yellow` and `graphite`. Override a shared colour through `atlas.colors`, for example `{"olive":[78,86,64]}`. Family construction, rib counts and panel arrangements live in the corresponding generator. Add a placement when displaying a new key in the showroom. [Preset](../../source_art/environment/presets/collection.json) · [Generator entry point](../../source_art/environment/generate.py) · [Mesh and material generators](../../source_art/environment/generators/)
 
@@ -67,7 +70,7 @@ godot --path . res://scenes/environment/asset_showroom.tscn
 
 Pass keys after the Blender argument separator to rebuild a subset, for example `-- deck deck_clean --views`. Omit `--views` for models and masters only. Rebuild all consumers after changing a shared palette. The runtime preparation step reads all completed GLBs, validates their bounds and materials, and updates the wrapper scenes, pipe assembly and catalogue. The Windows studio sheet can be recomposed with `source_art/environment/contact_sheet.ps1`. Source art and evidence inherit or contain `.gdignore`.
 
-An independent generation in a second project tree under `build/` reproduced all 21 final GLBs byte-for-byte on Blender 5.2.3. To repeat this check, copy the generator, generators directory and presets into a second tree with the same `source_art/environment/` layout, run the Blender generator in that tree, then pass the second project root after `--` to `check_masters.py` in the original tree. Other Blender versions can change mesh ordering, compression and glTF serialization.
+An independent generation in a second project tree under `build/` reproduced all 23 final GLBs byte-for-byte on Blender 5.2.3. To repeat this check, copy the generator, generators directory and presets into a second tree with the same `source_art/environment/` layout, run the Blender generator in that tree, then pass the second project root after `--` to `check_masters.py` in the original tree. Other Blender versions can change mesh ordering, compression and glTF serialization.
 
 ## Placement and interaction
 
@@ -88,17 +91,17 @@ The assembled transfer manifold demonstrates straight runs, an elbow, branch, is
 
 ## Windows rendering benchmark
 
-Godot **4.7.2.stable.official.ed1daf0bf**, Compatibility / OpenGL 3.3, Windows 11 Home build 26300, AMD Ryzen 7 2700X, 32 GiB-class system RAM, NVIDIA GeForce RTX 2070, driver 621.01. The standalone 1920 × 1080 window used a fixed orthographic camera, directional shadows, uncapped rendering and disabled vertical sync. The yard held **50 crates, 50 barrels, 10 tanks, six assembled manifolds, 10 walls and 60 steel floor tiles (15 of each serviced layout)**. Repeated props instantiate shared PackedScenes.
+Godot **4.7.2.stable.official.ed1daf0bf**, Compatibility / OpenGL 3.3, Windows 11 Home build 26300, AMD Ryzen 7 2700X, 32 GiB-class system RAM, NVIDIA GeForce RTX 2070, driver 621.01. The standalone 1920 × 1080 window used a fixed orthographic camera, directional shadows, uncapped rendering and disabled vertical sync. The yard held **50 crates, 50 barrels, 10 tanks, six assembled manifolds, 10 walls (four armoured, three vented and three maintenance) and 60 steel floor tiles (15 of each serviced layout)**. Repeated props instantiate shared PackedScenes.
 
 | Measurement | Observed |
 | --- | ---: |
-| Warm-up | 2 s / 1,271 frames |
-| Measured window | 10.005 s / 9,141 frames |
-| Render-loop throughput | 913.6 frames/s |
-| Mean wall-clock frame time | 1.095 ms |
-| 95th percentile frame-post-draw interval | 1.457 ms |
-| Mean draw calls / rendered primitives per frame | 548 / 305,412 |
-| Engine-reported video memory | 199.1 MiB |
+| Warm-up | 2 s / 1,374 frames |
+| Measured window | 10.006 s / 8,893 frames |
+| Render-loop throughput | 888.7 frames/s |
+| Mean wall-clock frame time | 1.125 ms |
+| 95th percentile frame-post-draw interval | 1.544 ms |
+| Mean draw calls / rendered primitives per frame | 548 / 313,884 |
+| Engine-reported video memory | 215.2 MiB |
 
 The timer spans completed viewport readbacks at the sample boundaries. The percentile uses individual post-draw intervals. These results describe one stationary, fully framed prop yard. Combat, streaming, player input, effects and display presentation latency fall outside the measurement. Instancing already shares mesh resources within each prop type. Embedding the common atlas in each distinct GLB duplicates disk payload. An external shared runtime material and grouped instances are options if a production arena exceeds its memory or draw budget. [Raw measurements](performance.json) · [Benchmark script](../../tests/m05a_benchmark.gd)
 
@@ -110,10 +113,10 @@ The timer spans completed viewport readbacks at the sample boundaries. The perce
 | M02 | 63 / 63 |
 | M03C | 46 / 46 |
 | M04 | 47 / 47 |
-| M05A headless | 153 / 153 |
-| M05A rendered with eight showroom captures | 161 / 161 |
+| M05A headless | 169 / 169 |
+| M05A rendered with nine showroom captures | 178 / 178 |
 
-The rendered suite checks mesh surfaces, albedo and roughness maps, deck normals, tank emission, module sizes, paired pipe connections, per-asset focus and Environment-layer ray hits. The ninth Godot image comes from the benchmark. The source audit reopened every master and checked its part meshes, UVs, packed images and external library references.
+The rendered suite checks mesh surfaces, albedo and roughness maps, deck normals, tank emission, module sizes, paired pipe connections, per-asset focus and Environment-layer ray hits. The tenth Godot image comes from the benchmark. The source audit reopened every master and checked its part meshes, UVs, packed images and external library references.
 
 ```sh
 godot --headless --fixed-fps 60 --path . --script res://tests/m05a.gd

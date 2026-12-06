@@ -24,7 +24,8 @@ func run() -> void:
 			var floor_key: String = ["deck_plate","deck_hatch","deck_sump","deck_clean"][(x+2*z)%4]
 			place(floor_key,Vector3(x*4-18,-.08,z*4-10))
 	for x in 10:
-		place("bulkhead",Vector3(x*4-18,0,-11.8))
+		var wall_key: String = ["bulkhead","bulkhead_vent","bulkhead_access"][x%3]
+		place(wall_key,Vector3(x*4-18,0,-11.8))
 	for i in 50:
 		var x := float(i%10)*3.75-17
 		var z := floorf(i/10.0)*2.05-7.75

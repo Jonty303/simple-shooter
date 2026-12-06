@@ -36,7 +36,7 @@ for preset in selected:
     if module=="decks":
         common.MAT=importlib.import_module(module).bake(preset,CONFIG["deck"])
     elif prototype=="bulkhead":
-        common.MAT=materials.image_material("foundry","Charcoal wall armour",base_map="bulkhead_base")
+        common.MAT=materials.image_material("bulkhead","Charcoal wall armour")
     else:
         common.MAT=materials.material()
     if module=="pipes":

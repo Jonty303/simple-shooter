@@ -354,6 +354,50 @@ const ASSETS := [
   ]
  },
  {
+  "key": "bulkhead_vent",
+  "id": "ENV-009",
+  "name": "Louvred ventilation wall",
+  "size": [
+   4,
+   2.5,
+   0.4
+  ],
+  "triangles": 1860,
+  "materials": 1,
+  "textures": [
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ]
+ },
+ {
+  "key": "bulkhead_access",
+  "id": "ENV-009",
+  "name": "Maintenance access wall",
+  "size": [
+   4,
+   2.5,
+   0.4
+  ],
+  "triangles": 1460,
+  "materials": 1,
+  "textures": [
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ]
+ },
+ {
   "key": "deck",
   "id": "ENV-010",
   "name": "Industrial floor",

@@ -5,7 +5,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "b41e03308f7e4cc478e0cbf0b191f532466a9a4652a6aff76ff5b8ce7e3ad6c0",
+    "runtime_sha256": "275608af556446d3c142e9660e5c8f88e2f4b24310a609c5a3954ddca3702e81",
     "independent_export_identical": true
   },
   "cargo": {
@@ -14,7 +14,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "1e257ee82bae30e1dd84bb6c36503ca0da906ed7a43894f958dba73582becafb",
+    "runtime_sha256": "bcee9090db8debd0842d0ede0ee37d47cf8069d792479c48f2dce57c8e337811",
     "independent_export_identical": true
   },
   "equipment": {
@@ -23,7 +23,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "cc55affd3af6021274276818fac1664227d368ed9032a2580cfe1d45c52c77b3",
+    "runtime_sha256": "4cebf5b79729aba2a0aff5b88585c45f393bca9edd1bdde0cd56849ea8e7dbf9",
     "independent_export_identical": true
   },
   "fuel": {
@@ -32,7 +32,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "294f596febb257bbe030ca945ea7f3caad35468339b0d2a40a94b97a6de77aba",
+    "runtime_sha256": "d1baa2ace56e9895f52e6938d1f99d7fb01a89fea0ae9c127e3cc7e6d3c39a30",
     "independent_export_identical": true
   },
   "chemical": {
@@ -41,7 +41,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "2a9589a033e93a4a45134895f53334c39a394b46ca1253b67545778851f75ea6",
+    "runtime_sha256": "9b5c7c7fe10c748a85cf459f07e61c7da9e98fbeb4bb0aa58f79ec1b7f487deb",
     "independent_export_identical": true
   },
   "utility": {
@@ -50,7 +50,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "6350ebea5104711ac43625443bd3482c4ede3de2a2c906ce526150de4236cda5",
+    "runtime_sha256": "5ccda0266c05e76583de2467892dabedbb775772d23bc30cf898bcfc5cbaaf35",
     "independent_export_identical": true
   },
   "cistern": {
@@ -59,7 +59,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "02542e285ed263b26903fc63796ee9aa479ab6c39ad81859016f185693fc1d65",
+    "runtime_sha256": "737d2375cf6d8336dbff9c9176c245af8cd271d7f02c17d0472b9dd57b022fa1",
     "independent_export_identical": true
   },
   "straight": {
@@ -68,7 +68,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "085fa8c5cbfdcfb15c427e06899479ae0c732b2e52945547a47380dc17f11a00",
+    "runtime_sha256": "ff591f65c48521d46e292fa73e14f85f9e93d8e624fa487009e395c9f70d2648",
     "independent_export_identical": true
   },
   "elbow": {
@@ -77,7 +77,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "06bd72e000c9460525942d4db35266c1adae7d4da530ec1171a039df5e888869",
+    "runtime_sha256": "e464938959db74270587ac18c09acf129d0e2bbad8de0f3399e0f678ab1aa5fb",
     "independent_export_identical": true
   },
   "tee": {
@@ -86,7 +86,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "afaa18a1c4308328edb4bdaf92e324429625f78a4f7808b5ec8d0d2e6a1fc3f2",
+    "runtime_sha256": "1b9377decfdcc6e74648267fde0c6dfd4e820717dc8f1cc66a66abbf50dfdfe5",
     "independent_export_identical": true
   },
   "flange": {
@@ -95,7 +95,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "7b124495a769e5b6186ea53ecbd388df96d2e78312d0d7ea8fbbbd8495085561",
+    "runtime_sha256": "05cdcff9aca9b7a1d35defe27cc51a041d2cb9d8734f3a7015d24551531d16df",
     "independent_export_identical": true
   },
   "valve": {
@@ -104,7 +104,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "3de17f64e8b9e21deef1d4e43cac7806256da88d033f70b4a9fc78827f39b456",
+    "runtime_sha256": "f93c08079409d63361494972c1d468b5141b6f5cd7776b42b8a19bdaba4bfe2a",
     "independent_export_identical": true
   },
   "gauge": {
@@ -113,7 +113,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "e43ce10d32f783cba3fb424184b88e767b4c1ffff33e15f029c4d983587be99e",
+    "runtime_sha256": "0dbcdbfd36b969e70283a9be6f43ca802a99f42c6a958f0a66dac9a8c3c3e8d9",
     "independent_export_identical": true
   },
   "support": {
@@ -122,7 +122,7 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "e5c2e688b900911be15353d86f6eb2cde283e2671b754f1ff869d3572c10dac4",
+    "runtime_sha256": "7aee66d33092061019db3a46c84bbcf6066860258d2bb1d76e6899d12ae30ac4",
     "independent_export_identical": true
   },
   "cap": {
@@ -131,16 +131,34 @@
       "foundry_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "7ffdeeb33ce41a6f6fd461ba9f6466508a6c68048dc324e88af469465402d3bc",
+    "runtime_sha256": "acdb948ac3f1fccec17595edb0328ac4dd8fba6c20d37ce3d5115b61a9d7b495",
     "independent_export_identical": true
   },
   "bulkhead": {
     "editable_parts": 39,
     "packed_maps": [
       "bulkhead_base.png",
-      "foundry_orm.png"
+      "bulkhead_orm.png"
     ],
-    "runtime_sha256": "777c2ea2e8f0aa89b95603e9032214c219c3529e892dfa7bf132ea0930438431",
+    "runtime_sha256": "f0c5a296a8e2a0306b380a5ea6a0343e5b186dd6981d2edb84435c007a70f78e",
+    "independent_export_identical": true
+  },
+  "bulkhead_vent": {
+    "editable_parts": 55,
+    "packed_maps": [
+      "bulkhead_base.png",
+      "bulkhead_orm.png"
+    ],
+    "runtime_sha256": "2cb4c4c9b0feea3b65e0c34c0d14c21b056c65b2bb5617e785e27fa0725d093f",
+    "independent_export_identical": true
+  },
+  "bulkhead_access": {
+    "editable_parts": 43,
+    "packed_maps": [
+      "bulkhead_base.png",
+      "bulkhead_orm.png"
+    ],
+    "runtime_sha256": "c12da934cd66c80ef493578816d7cf6b5046b7bf1713133b5626ee01da6c43b8",
     "independent_export_identical": true
   },
   "deck": {

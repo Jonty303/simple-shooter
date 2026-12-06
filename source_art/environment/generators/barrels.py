@@ -13,7 +13,7 @@ def build(p):
     spindle("Rolled drum shell",(0,0,0),(0,0,1),profile,finish,20)
     for z in [.018,h*.965]:
         spindle("Crimped steel chime",(0,0,z),(0,0,1),[(0,r*1.006),(.011,r*1.006)],"graphite",20)
-    spindle("Recessed head",(0,0,h*.982),(0,0,1),[(0,r*.925),(.009,r*.925)],finish,20)
+    spindle("Recessed head",(0,0,h*.982),(0,0,1),[(0,r*.925),(.009,r*.925)],"fuel_lid" if key=="fuel" and finish=="red" else finish,20)
     if key=="utility":
         hoop("Locking ring",(0,0,h*.993),r*.89,.009,"steel",(0,0,1),24)
         for y in (-.08,.08):
