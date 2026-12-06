@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "meshes": 17,
+    "triangles": 33404,
+    "vertices": 22763,
+    "images": 17,
+    "unpacked": [],
+    "libraries": []
+  },
+  "latest": {
+    "meshes": 17,
+    "triangles": 33404,
+    "vertices": 22763,
+    "images": 17,
+    "unpacked": [],
+    "libraries": []
+  },
+  "changed_objects": {},
+  "removed_objects": [],
+  "added_objects": []
+}

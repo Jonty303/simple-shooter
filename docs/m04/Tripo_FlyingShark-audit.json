@@ -1,0 +1,261 @@
+{
+  "objects": {
+    "Light": {
+      "type": "LIGHT",
+      "parent": null,
+      "local_position": [
+        4.0762453,
+        1.0054539,
+        5.903862
+      ],
+      "origin_world": [
+        4.0762453,
+        1.0054539,
+        5.903862
+      ],
+      "rotation_euler": [
+        0.650328,
+        0.0552171,
+        1.8663908
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "Camera": {
+      "type": "CAMERA",
+      "parent": null,
+      "local_position": [
+        7.3588915,
+        -6.9257908,
+        4.9583092
+      ],
+      "origin_world": [
+        7.3588915,
+        -6.9257908,
+        4.9583092
+      ],
+      "rotation_euler": [
+        1.109319,
+        0.0,
+        0.8149282
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "sci-fi spaceship 3d model": {
+      "type": "MESH",
+      "parent": null,
+      "local_position": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.4997559,
+          -0.4240723,
+          0.0
+        ],
+        [
+          0.4997559,
+          0.4240723,
+          0.4760742
+        ]
+      ],
+      "dimensions": [
+        0.9995118,
+        0.8481447,
+        0.4760742
+      ],
+      "vertices": 2638,
+      "polygons": 4969,
+      "triangles": 4969,
+      "smooth_faces": 4969,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_mat_a618998d"
+      ],
+      "slot_faces": {
+        "0": 4969
+      },
+      "exact_coincident": 1,
+      "raw": {
+        "island_vertex_counts": [
+          651,
+          379,
+          377,
+          377,
+          245,
+          244,
+          33,
+          33,
+          30,
+          30,
+          27,
+          26,
+          25,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          21
+        ],
+        "closed_shell_signed_volumes": [
+          0.005304277,
+          0.0055912811
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 398,
+        "non_manifold": 513,
+        "inconsistent_winding": 4,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          650,
+          379,
+          377,
+          377,
+          245,
+          244,
+          33,
+          33,
+          30,
+          30,
+          27,
+          26,
+          25,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          21
+        ],
+        "closed_shell_signed_volumes": [
+          0.005304277,
+          0.0055912811
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 397,
+        "non_manifold": 513,
+        "inconsistent_winding": 2,
+        "degenerate_faces": 0
+      }
+    }
+  },
+  "materials": {
+    "Material": {
+      "users": 0,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.5,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ],
+      "images": []
+    },
+    "tripo_mat_a618998d": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.5,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_spaceship_3d_model_basecolor"
+      ]
+    }
+  },
+  "images": {
+    "sci-fi_spaceship_3d_model_basecolor": {
+      "size": [
+        4096,
+        4096
+      ],
+      "filepath": "C:\\Users\\jonat\\AppData\\Local\\Temp\\blender_a30504\\tripo_convert_a618998d-baac-462f-930c-7d86cc321f4f.fbm\\sci-fi_spaceship_3d_model_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    }
+  },
+  "libraries": []
+}

@@ -87,10 +87,14 @@ def material(m):
                 images=[n.image.name for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image])
 
 
-data = dict(objects={o.name:inspect(o) for o in bpy.context.scene.objects},
+def inventory():
+    return dict(objects={o.name:inspect(o) for o in bpy.context.scene.objects},
             materials={m.name:material(m) for m in bpy.data.materials},
             images={i.name:dict(size=list(i.size),filepath=i.filepath,packed=bool(i.packed_file),colour_space=i.colorspace_settings.name)
                     for i in bpy.data.images if i.type=='IMAGE'},
             libraries=[l.filepath for l in bpy.data.libraries])
-name = "source" if Path(bpy.data.filepath).stem == "Tripo_GravTank" else "master"
-(OUT / (name+"-audit.json")).write_text(json.dumps(data,indent=2)+"\n")
+
+
+if __name__ == '__main__':
+    name = "source" if Path(bpy.data.filepath).stem == "Tripo_GravTank" else "master"
+    (OUT / (name+"-audit.json")).write_text(json.dumps(inventory(),indent=2)+"\n")

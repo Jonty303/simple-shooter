@@ -1,0 +1,17 @@
+[
+  {
+    "ratio": 0.5,
+    "triangles": 2484,
+    "bytes": 264104
+  },
+  {
+    "ratio": 0.77,
+    "triangles": 3826,
+    "bytes": 319100
+  },
+  {
+    "ratio": 1.0,
+    "triangles": 4969,
+    "bytes": 358444
+  }
+]

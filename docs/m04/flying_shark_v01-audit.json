@@ -1,0 +1,198 @@
+{
+  "objects": {
+    "FlyingSharkArmour": {
+      "type": "MESH",
+      "parent": null,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.5797168,
+          -0.4919239,
+          0.27
+        ],
+        [
+          0.5797169,
+          0.4919239,
+          0.8222461
+        ]
+      ],
+      "dimensions": [
+        1.1594337,
+        0.9838477,
+        0.5522461
+      ],
+      "vertices": 2637,
+      "polygons": 4969,
+      "triangles": 4969,
+      "smooth_faces": 4969,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Red armour and graphite"
+      ],
+      "slot_faces": {
+        "0": 4969
+      },
+      "exact_coincident": 0,
+      "raw": {
+        "island_vertex_counts": [
+          650,
+          379,
+          377,
+          377,
+          245,
+          244,
+          33,
+          33,
+          30,
+          30,
+          27,
+          26,
+          25,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          21
+        ],
+        "closed_shell_signed_volumes": [
+          0.0082794408,
+          0.0087274192
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 397,
+        "non_manifold": 513,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          650,
+          379,
+          377,
+          377,
+          245,
+          244,
+          33,
+          33,
+          30,
+          30,
+          27,
+          26,
+          25,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          21
+        ],
+        "closed_shell_signed_volumes": [
+          0.0082794408,
+          0.0087274192
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 397,
+        "non_manifold": 513,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    }
+  },
+  "materials": {
+    "Red armour and graphite": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.5699999928474426,
+        "Metallic": 0.2199999988079071,
+        "Alpha": 1.0,
+        "Emission Strength": 1.399999976158142
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_spaceship_3d_model_basecolor",
+        "Amber indicators"
+      ]
+    }
+  },
+  "images": {
+    "Amber indicators": {
+      "size": [
+        512,
+        512
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_spaceship_3d_model_basecolor": {
+      "size": [
+        4096,
+        4096
+      ],
+      "filepath": "C:\\Users\\jonat\\AppData\\Local\\Temp\\blender_a30504\\tripo_convert_a618998d-baac-462f-930c-7d86cc321f4f.fbm\\sci-fi_spaceship_3d_model_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    }
+  },
+  "libraries": []
+}
