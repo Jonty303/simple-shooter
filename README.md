@@ -45,7 +45,7 @@ To compare weapons, hold the cursor on the nearest target and fire. In **Weapon*
 | `scripts/config/`, `resources/defaults/` | Typed defaults and runtime copies. The same exported field ranges drive the Inspector, panel and saved-file validation |
 | `scenes/ui/dev_view.tscn`, `scripts/ui/dev_view.gd` | Section selector, live settings, pause handling and telemetry |
 
-The 28 × 18 metre floor is on the X/Z plane. A player-only gate spans the four-metre north entrance. The camera starts at 65° with a 22-metre vertical view. Input is resolved relative to the camera. The vehicle accelerates toward its desired velocity in physics time, slides against obstacles, and turns each pivot along the shortest angular path.
+The 56 × 36 metre floor is on the X/Z plane. A player-only gate spans the four-metre north entrance. The camera starts at 65° with a 40-metre vertical view. The reference viewport and default game window are 1920 × 1080. Input is resolved relative to the camera. The vehicle accelerates toward its desired velocity in physics time, slides against obstacles, and turns each pivot along the shortest angular path.
 
 Each shot uses the muzzle's actual world transform, then applies a uniform random yaw within the configured spread to either side. The cannon checks elapsed simulation time even between trigger presses. Each pulse sweeps a sphere along the barrel path and each subsequent movement segment, clipping the last segment to its remaining lifetime. This catches a nearby wall even when the barrel projects through it. Projectiles expire on their first impact or at the end of their lifetime.
 

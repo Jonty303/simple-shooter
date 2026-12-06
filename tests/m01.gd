@@ -100,7 +100,7 @@ func movement() -> void:
 	check(absf(player.velocity.x - 3.0) < 0.06, "T02 half-strength analogue movement")
 	axis(JOY_AXIS_LEFT_X, 0)
 	await ticks(15)
-	for item in [[KEY_W,Vector3(4,0,0),2,-8.17],[KEY_W,Vector3.ZERO,2,-8.17],[KEY_S,Vector3.ZERO,2,8.17],[KEY_A,Vector3.ZERO,0,-13.17],[KEY_D,Vector3.ZERO,0,13.17]]:
+	for item in [[KEY_W,Vector3(4,0,0),2,-17.17],[KEY_W,Vector3.ZERO,2,-17.17],[KEY_S,Vector3.ZERO,2,17.17],[KEY_A,Vector3.ZERO,0,-27.17],[KEY_D,Vector3.ZERO,0,27.17]]:
 		arena.reset_player()
 		player.position = item[1]
 		# Approach the gate off-centre to avoid the practice target on its centreline.
@@ -108,7 +108,7 @@ func movement() -> void:
 			player.position.x = 1.0
 			player.position.z = -6
 		key(item[0], true)
-		await ticks(200)
+		await ticks(320)
 		check(absf(player.position[item[2]] - item[3]) < 0.12, "T04/T05 boundary %s from %s" % [item[0],item[1]])
 		key(item[0], false)
 		await ticks(2)
@@ -220,7 +220,7 @@ func weapons() -> void:
 	await ticks(3)
 	check(arena.projectiles.get_child_count()==0 and arena.effects.get_child_count()>0 and near.hits==0,"T14 radius sweep catches offset 2 cm obstacle at 100 m/s")
 	thin.queue_free()
-	player.position = Vector3(13.15,0,0)
+	player.position = Vector3(27.15,0,0)
 	player.turret.rotation.y = -PI/2
 	player.weapon.elapsed = INF
 	player.weapon.tick(1.0/60,true,cfg.weapon,player,false)
