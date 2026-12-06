@@ -404,5 +404,83 @@ const ASSETS := [
     1024
    ]
   ]
+ },
+ {
+  "key": "deck_plate",
+  "id": "ENV-010",
+  "name": "Staggered armour plates",
+  "size": [
+   4,
+   0.08,
+   4
+  ],
+  "triangles": 180,
+  "materials": 1,
+  "textures": [
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ]
+ },
+ {
+  "key": "deck_hatch",
+  "id": "ENV-010",
+  "name": "Service hatch",
+  "size": [
+   4,
+   0.08,
+   4
+  ],
+  "triangles": 152,
+  "materials": 1,
+  "textures": [
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ]
+ },
+ {
+  "key": "deck_sump",
+  "id": "ENV-010",
+  "name": "Cross-drain grate",
+  "size": [
+   4,
+   0.08,
+   4
+  ],
+  "triangles": 400,
+  "materials": 1,
+  "textures": [
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ],
+   [
+    1024,
+    1024
+   ]
+  ]
  }
 ]

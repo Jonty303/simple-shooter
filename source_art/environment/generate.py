@@ -24,17 +24,19 @@ if set(args.keys)-known:
     parser.error("Unknown asset key(s): "+str(set(args.keys)-known))
 for dest in [ART/"masters",ROOT/"assets/environment",ROOT/"docs/m05a/views"]:
     dest.mkdir(parents=True,exist_ok=True)
-materials.bake(CONFIG["atlas"])
-for preset in CONFIG["assets"]:
+selected=[p for p in CONFIG["assets"] if not args.keys or p["key"] in args.keys]
+uses_wall=any(p.get("prototype",p["key"])=="bulkhead" for p in selected)
+materials.bake(CONFIG["atlas"],CONFIG["wall_tints"] if uses_wall else None)
+for preset in selected:
     key=preset["key"]
-    if args.keys and key not in args.keys:
-        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     prototype=preset.get("prototype",key)
     module=next(k for k,v in GROUPS.items() if prototype in v.split())
     if module=="decks":
-        common.MAT=importlib.import_module(module).bake(prototype,CONFIG["deck"])
+        common.MAT=importlib.import_module(module).bake(preset,CONFIG["deck"])
+    elif prototype=="bulkhead":
+        common.MAT=materials.image_material("foundry","Charcoal wall armour",base_map="bulkhead_base")
     else:
         common.MAT=materials.material()
     if module=="pipes":

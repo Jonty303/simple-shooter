@@ -600,7 +600,7 @@
     "collision": "none"
   },
   {
-    "bytes": 1360328,
+    "bytes": 1333344,
     "triangles": 1060,
     "meshes": 1,
     "materials": 1,
@@ -725,6 +725,138 @@
     "name": "Clean floor",
     "runtime": "assets/environment/deck_clean.glb",
     "source": "source_art/environment/masters/deck_clean.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1328316,
+    "triangles": 180,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -2
+      ],
+      [
+        2,
+        0.08,
+        2
+      ]
+    ],
+    "size": [
+      4,
+      0.08,
+      4
+    ],
+    "key": "deck_plate",
+    "id": "ENV-010",
+    "name": "Staggered armour plates",
+    "runtime": "assets/environment/deck_plate.glb",
+    "source": "source_art/environment/masters/deck_plate.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1332152,
+    "triangles": 152,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -2
+      ],
+      [
+        2,
+        0.08,
+        2
+      ]
+    ],
+    "size": [
+      4,
+      0.08,
+      4
+    ],
+    "key": "deck_hatch",
+    "id": "ENV-010",
+    "name": "Service hatch",
+    "runtime": "assets/environment/deck_hatch.glb",
+    "source": "source_art/environment/masters/deck_hatch.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1236520,
+    "triangles": 400,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -2
+      ],
+      [
+        2,
+        0.08,
+        2
+      ]
+    ],
+    "size": [
+      4,
+      0.08,
+      4
+    ],
+    "key": "deck_sump",
+    "id": "ENV-010",
+    "name": "Cross-drain grate",
+    "runtime": "assets/environment/deck_sump.glb",
+    "source": "source_art/environment/masters/deck_sump.blend",
     "collision": "box"
   }
 ]

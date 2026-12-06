@@ -21,7 +21,8 @@ func run() -> void:
 	root.add_child(stage)
 	for z in 6:
 		for x in 10:
-			place("deck",Vector3(x*4-18,-.08,z*4-10))
+			var floor_key: String = ["deck_plate","deck_hatch","deck_sump","deck_clean"][(x+2*z)%4]
+			place(floor_key,Vector3(x*4-18,-.08,z*4-10))
 	for x in 10:
 		place("bulkhead",Vector3(x*4-18,0,-11.8))
 	for i in 50:

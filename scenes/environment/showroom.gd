@@ -6,6 +6,12 @@ const MANIFOLD = preload("res://scenes/environment/transfer_manifold.tscn")
 const HULL = preload("res://assets/player_tank/player_tank_hull_v01.glb")
 const TURRET = preload("res://assets/player_tank/player_tank_turret_v01.glb")
 const SHARK = preload("res://assets/flying_shark/flying_shark_v01.glb")
+# Rows run from the bulkhead toward the camera. The serviced trench forms one continuous run.
+const FLOOR_ROWS := [
+    ["deck_sump", "deck_plate", "deck_hatch", "deck_clean"],
+    ["deck_hatch", "deck_sump", "deck_plate", "deck_clean"],
+    ["deck_plate", "deck_hatch", "deck_sump", "deck_clean"]
+]
 const PLACEMENTS := {
 	"supply": Vector3(-7.1,0,-1.60), "cargo": Vector3(-5.15,0,-1.60),
 	"equipment": Vector3(-7.1,0,.30), "fuel": Vector3(-2.90,0,-1.36),
@@ -15,7 +21,8 @@ const PLACEMENTS := {
 	"flange": Vector3(-2.10,.23,2.65), "valve": Vector3(-7.2,.23,4.25),
 	"gauge": Vector3(-5.48,.23,4.25), "support": Vector3(-3.76,.345,4.25),
 	"cap": Vector3(-2.1,.23,4.25), "bulkhead": Vector3(-6,0,-4.55),
-	"deck": Vector3(-6,-.08,0), "deck_clean": Vector3(6,-.08,0)
+	# Keep the heavily oxidised sample available through the inspection selector.
+	"deck": Vector3(96,-.08,0)
 }
 var items := {}
 var camera: Camera3D
@@ -34,13 +41,11 @@ func _ready() -> void:
 	$Environment.environment = Environment.new()
 	labels = Node3D.new()
 	add_child(labels)
-	for iz in range(-1,2):
-		for ix in range(-2,2):
-			var x := ix*4.0+2
-			var floor_key := "deck_clean" if ix==1 else "deck"
-			var tile := place(floor_key,Vector3(x,-.08,iz*4))
-			if iz==0 and (ix==-2 or ix==1):
-				items[floor_key] = tile
+	for iz in FLOOR_ROWS.size():
+		for ix in FLOOR_ROWS[iz].size():
+			var floor_key: String = FLOOR_ROWS[iz][ix]
+			var tile := place(floor_key,Vector3(ix*4-6,-.08,iz*4-4))
+			items[floor_key] = tile
 	for x in [-6,-2,2,6]:
 		var wall := place("bulkhead",Vector3(x,0,-4.55))
 		if x==-6:
@@ -179,8 +184,8 @@ func inspect(index: int) -> void:
 	var a: Dictionary = CATALOG[index-1]
 	var dims: Array = a.size
 	var pos: Vector3 = items[a.key].position
-	if a.key in ["deck","deck_clean"]:
-		pos.z += 1
+	if a.id=="ENV-010":
+		pos.y += .08
 	elif a.key=="supply":
 		pos.y += .40
 	elif a.key not in ["straight","elbow","tee","flange","valve","gauge","support","cap"]:

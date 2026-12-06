@@ -190,6 +190,51 @@
       ],
       "finish": "clean",
       "collision": "box"
+    },
+    {
+      "key": "deck_plate",
+      "id": "ENV-010",
+      "name": "Staggered armour plates",
+      "dimensions": [
+        4,
+        4,
+        0.08
+      ],
+      "finish": "clean",
+      "collision": "box",
+      "prototype": "deck_clean",
+      "layout": "plates",
+      "seed_offset": 31
+    },
+    {
+      "key": "deck_hatch",
+      "id": "ENV-010",
+      "name": "Service hatch",
+      "dimensions": [
+        4,
+        4,
+        0.08
+      ],
+      "finish": "clean",
+      "collision": "box",
+      "prototype": "deck_clean",
+      "layout": "hatch",
+      "seed_offset": 68
+    },
+    {
+      "key": "deck_sump",
+      "id": "ENV-010",
+      "name": "Cross-drain grate",
+      "dimensions": [
+        4,
+        4,
+        0.08
+      ],
+      "finish": "clean",
+      "collision": "box",
+      "prototype": "deck_clean",
+      "layout": "sump",
+      "seed_offset": 97
     }
   ],
   "deck": {
@@ -201,5 +246,37 @@
   "pipe": {
     "diameter": 0.3,
     "pitch": 1
+  },
+  "wall_tints": {
+    "grey": [
+      0.44,
+      0.45,
+      0.44
+    ],
+    "graphite": [
+      0.48,
+      0.5,
+      0.49
+    ],
+    "concrete": [
+      0.43,
+      0.45,
+      0.46
+    ],
+    "rust": [
+      0.5,
+      0.53,
+      0.53
+    ],
+    "steel": [
+      0.74,
+      0.76,
+      0.76
+    ],
+    "serial": [
+      0.65,
+      0.66,
+      0.63
+    ]
   }
 }

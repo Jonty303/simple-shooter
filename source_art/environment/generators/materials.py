@@ -37,7 +37,7 @@ def noise(rng, u, v, nx, ny):
     b = grid[(iy+1)%ny, ix%nx]*(1-fx) + grid[(iy+1)%ny, (ix+1)%nx]*fx
     return a*(1-fy)+b*fy
 
-def bake(config):
+def bake(config,wall_tints=None):
     size = config["resolution"]//4
     yy, xx = np.mgrid[:size,:size]
     u, v = (xx+.5)/size, (yy+.5)/size
@@ -95,6 +95,13 @@ def bake(config):
     for name, pixels in (("foundry_base",color),("foundry_orm",orm)):
         write_image(name,pixels)
 
+    if wall_tints:
+        wall=color.copy()
+        for name,tint in wall_tints.items():
+            i=NAMES.index(name)
+            wall[i//4*size:(i//4+1)*size,i%4*size:(i%4+1)*size,:3]*=tint
+        write_image("bulkhead_base",wall)
+
 def write_image(name,pixels):
     height,width=pixels.shape[:2]
     img=bpy.data.images.new(name,width,height,alpha=False,is_data=True)
@@ -107,17 +114,18 @@ def write_image(name,pixels):
 def material():
     return image_material("foundry","Foundry • enamel, concrete and iron")
 
-def image_material(prefix,title,normal=False):
+def image_material(prefix,title,normal=False,base_map=None):
     mat=bpy.data.materials.new(title)
     mat.use_nodes = True
     nt = mat.node_tree
     shader = nt.nodes.get("Principled BSDF")
     for suffix in (("base","orm","normal") if normal else ("base","orm")):
         tex = nt.nodes.new("ShaderNodeTexImage")
-        tex.image = bpy.data.images.load(str(ART/"textures"/(prefix+"_"+suffix+".png")))
+        filename = (base_map if suffix=="base" and base_map else prefix+"_"+suffix)+".png"
+        tex.image = bpy.data.images.load(str(ART/"textures"/filename))
         tex.image.colorspace_settings.name = "sRGB" if suffix=="base" else "Non-Color"
         tex.image.pack()
-        tex.image.filepath = "//../textures/"+prefix+"_"+suffix+".png"
+        tex.image.filepath = "//../textures/"+filename
         if suffix=="base":
             nt.links.new(tex.outputs["Color"],shader.inputs["Base Color"])
         elif suffix=="normal":

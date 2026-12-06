@@ -137,10 +137,10 @@
   "bulkhead": {
     "editable_parts": 39,
     "packed_maps": [
-      "foundry_base.png",
+      "bulkhead_base.png",
       "foundry_orm.png"
     ],
-    "runtime_sha256": "837fa5ce49db44d7badd8d166926bdbb9a33705b7a0b2b550ace0a51af5c9230",
+    "runtime_sha256": "777c2ea2e8f0aa89b95603e9032214c219c3529e892dfa7bf132ea0930438431",
     "independent_export_identical": true
   },
   "deck": {
@@ -161,6 +161,36 @@
       "deck_clean_orm.png"
     ],
     "runtime_sha256": "4b8d952b97cb5732df27192f1c85ed2a5b4cff751649f7454184edb08e029c85",
+    "independent_export_identical": true
+  },
+  "deck_plate": {
+    "editable_parts": 7,
+    "packed_maps": [
+      "deck_plate_base.png",
+      "deck_plate_normal.png",
+      "deck_plate_orm.png"
+    ],
+    "runtime_sha256": "a69b1f6e689061f8ede3b7680bd8d729fbb535c649897276565d812bcee63bf3",
+    "independent_export_identical": true
+  },
+  "deck_hatch": {
+    "editable_parts": 6,
+    "packed_maps": [
+      "deck_hatch_base.png",
+      "deck_hatch_normal.png",
+      "deck_hatch_orm.png"
+    ],
+    "runtime_sha256": "2c6342a26f1a454c6258dbf20a27fcfeccd3306dad9b96644e17268784aa1e7f",
+    "independent_export_identical": true
+  },
+  "deck_sump": {
+    "editable_parts": 29,
+    "packed_maps": [
+      "deck_sump_base.png",
+      "deck_sump_normal.png",
+      "deck_sump_orm.png"
+    ],
+    "runtime_sha256": "91902758776a5efc0d73f0d2e972cfa0b6c7a6d2d60eaf7c7c2ce3b782a6ecb2",
     "independent_export_identical": true
   }
 }

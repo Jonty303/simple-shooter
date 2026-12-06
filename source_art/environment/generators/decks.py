@@ -10,12 +10,25 @@ PANELS = [(-2,-2,-.76,-.10),(-.76,-2,LEFT,-.10),(-2,-.10,LEFT,2),
           (RIGHT,-2,2,.90),(RIGHT,.90,2,2)]
 PITCH = 4/32
 
-def bake(key, setup):
+# Both the meshes and the UV-space baker use these footprints (metres).
+LAYOUTS = {
+    "trench": (PANELS, [(LEFT,-2,RIGHT,2)]),
+    "plates": ([(-2,-2,.64,-.72),(.64,-2,2,-.72),(-2,-.72,-.78,.69),
+                (-.78,-.72,2,.69),(-2,.69,.18,2),(.18,.69,2,2)], []),
+    "hatch": ([(-2,-2,2,-1.16),(-2,1.16,2,2),(-2,-1.16,-1.3,1.16),
+               (1.3,-1.16,2,1.16),(-1.3,-1.16,1.3,1.16)], []),
+    "sump": ([(-2,-2,-.31,-.38),(-.31,-2,2,-.38),(-2,.38,.78,2),
+              (.78,.38,2,2),(-2,-.38,-1.35,.38),(1.35,-.38,2,.38)], [(-1.35,-.38,1.35,.38)])
+}
+
+def bake(preset, setup):
+    key=preset["key"]
+    panels,grates=LAYOUTS[preset.get("layout","trench")]
     size=setup["resolution"]
     yy,xx=np.mgrid[:size,:size]
     u,v=(xx+.5)/size,(yy+.5)/size
     x,y=4*u-2,4*v-2
-    rng=np.random.default_rng(setup["seed"])
+    rng=np.random.default_rng(setup["seed"]+preset.get("seed_offset",0))
     cloud=noise(rng,u,v,9,9)
     grit=noise(rng,u,v,160,160)
     oxide=noise(rng,u,v,39,36)*.48+cloud*.52
@@ -29,7 +42,7 @@ def bake(key, setup):
     def overlay(tone, weight):
         nonlocal base
         base=base*(1-weight[:,:,None])+np.array(tone)*weight[:,:,None]
-    for index,(a,b,c,d) in enumerate(PANELS):
+    for index,(a,b,c,d) in enumerate(panels):
         inside=(x>=a)&(x<=c)&(y>=b)&(y<=d)
         edge=np.minimum.reduce([x-a,c-x,y-b,d-y])
         patina=np.exp(-np.maximum(edge,0)/.16)*inside
@@ -59,6 +72,8 @@ def bake(key, setup):
             rough-=highlight*.15
     # Small rolled anti-slip lozenges next to the trench, in opposing rows.
     tread=(x>LEFT-.35)&(x<LEFT-.14)&(np.abs((y+.5)%1-.5)<.39)
+    if preset.get("layout","trench")!="trench":
+        tread=np.zeros_like(x,dtype=bool)
     tooth=1-np.abs(((y+x*1.15)/.115)%1-.5)*2
     bead=np.clip((tooth-.54)*3.8,0,1)*tread
     relief+=bead*.003
@@ -66,13 +81,33 @@ def bake(key, setup):
     oil=np.clip((noise(rng,u,v,4,6)-.65)*3.0,0,1)*dirt
     base*=1-.20*oil[:,:,None]
     rough-=oil*.14
-    grate=(x>LEFT)&(x<RIGHT)
-    cross=((y+2)%PITCH)<.031
-    spine=np.minimum.reduce([abs(x-(LEFT+(RIGHT-LEFT)*k/4)) for k in range(5)])<.018
-    bare=(cross|spine)&grate
-    overlay((18,21,22),grate.astype(float))
-    overlay((57,58,53),bare*(.8+.18*grit))
-    overlay((100,59,36),np.clip((oxide-.41)*2.7,0,1)*bare*gain)
+    for left,bottom,right,top in grates:
+        grate=(x>left)&(x<right)&(y>bottom)&(y<top)
+        pitch=(top-bottom)/round((top-bottom)/PITCH)
+        cross=((y-bottom)%pitch)<.031
+        ribs=np.linspace(left,right,round((right-left)/.185)+1)
+        spine=np.minimum.reduce([abs(x-rib) for rib in ribs])<.018
+        bare=(cross|spine)&grate
+        overlay((18,21,22),grate.astype(float))
+        overlay((57,58,53),bare*(.8+.18*grit))
+        overlay((100,59,36),np.clip((oxide-.41)*2.7,0,1)*bare*gain)
+    if preset.get("layout")=="hatch":
+        # Two flush lifting cups and a ribbed lid with a worn perimeter seal.
+        edge=np.minimum(1.25-abs(x),1.11-abs(y))
+        seal=np.clip(1-abs(edge)/.017,0,1)
+        overlay((18,20,20),seal)
+        relief-=.006*seal
+        for cx in (-.86,.86):
+            cup=np.hypot(np.maximum(abs(x-cx)-.14,0),y+.79)
+            inset=np.clip((.08-cup)/.014,0,1)
+            bar=inset*(abs(y+.79)<.018)
+            overlay((17,19,19),inset)
+            overlay((81,83,77),bar*.84)
+            relief+=.009*bar-.007*inset
+        for cy in (-.42,0,.42):
+            rib=np.clip((.048-np.hypot(np.maximum(abs(x)-.82,0),y-cy))/.015,0,1)
+            overlay((65,67,64),rib*.55)
+            relief+=.005*rib
     for _ in range(52):
         cx,cy=rng.uniform(-2,2,2)
         angle=rng.uniform(-1,1)
@@ -104,12 +139,14 @@ def panel(name,a,b,c,d,z0,z1,clip=0,open_bottom=False):
     mesh(name,verts,faces,None,uv)
 
 def build(p):
+    panels,grates=LAYOUTS[p.get("layout","trench")]
     panel("Underdeck",-2,-2,2,2,0,.019)
-    for i,(a,b,c,d) in enumerate(PANELS):
+    for i,(a,b,c,d) in enumerate(panels):
         panel("Riveted armour %d"%i,a+.006,b+.006,c-.006,d-.006,.018,.08,.024)
-    for k in range(5):
-        x=LEFT+(RIGHT-LEFT)*k/4
-        panel("Longitudinal bearer %02d"%k,x-.018,-2,x+.018,2,.018,.066,open_bottom=True)
-    for k in range(32):
-        y=-2+k*PITCH
-        panel("Grate crossbar %02d"%k,LEFT,y,RIGHT,y+.031,.064,.079,open_bottom=True)
+    for left,bottom,right,top in grates:
+        for k,x in enumerate(np.linspace(left,right,round((right-left)/.185)+1)):
+            panel("Longitudinal bearer %02d"%k,x-.018,bottom,x+.018,top,.018,.066,open_bottom=True)
+        bars=round((top-bottom)/PITCH)
+        for k in range(bars):
+            y=bottom+k*(top-bottom)/bars
+            panel("Grate crossbar %02d"%k,left,y,right,y+.031,.064,.079,open_bottom=True)

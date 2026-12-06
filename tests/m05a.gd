@@ -35,7 +35,7 @@ func run() -> void:
 			check(m!=null and m.albedo_texture!=null and m.albedo_texture.get_width()==1024,a.key+" albedo")
 			check(m is ORMMaterial3D or m.roughness_texture!=null,a.key+" packed data texture")
 			emitted = emitted or m.emission_enabled
-			if a.key in ["deck","deck_clean"]:
+			if a.id=="ENV-010":
 				check(m.normal_enabled and m.normal_texture!=null,a.key+" tangent normal")
 		if a.key=="cistern":
 			check(emitted,"Tank status lamp emission")
