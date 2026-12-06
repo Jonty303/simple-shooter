@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/cap.tscn" id="cap"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/elbow.tscn" id="elbow"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/flange.tscn" id="flange"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/gauge.tscn" id="gauge"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/straight.tscn" id="straight"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/support.tscn" id="support"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/tee.tscn" id="tee"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/valve.tscn" id="valve"]
+
+[node name="TransferManifold" type="Node3D"]
+
+[node name="Straight0" parent="." instance=ExtResource("straight")]
+position = Vector3(-2.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Valve1" parent="." instance=ExtResource("valve")]
+position = Vector3(-1.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Tee2" parent="." instance=ExtResource("tee")]
+position = Vector3(0.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Gauge3" parent="." instance=ExtResource("gauge")]
+position = Vector3(1.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Elbow4" parent="." instance=ExtResource("elbow")]
+position = Vector3(2.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Straight5" parent="." instance=ExtResource("straight")]
+position = Vector3(2.0, 0.345, -1.0)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Straight6" parent="." instance=ExtResource("straight")]
+position = Vector3(0.0, 0.345, -1.0)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Flange7" parent="." instance=ExtResource("flange")]
+position = Vector3(-2.5, 0.345, 0.0)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Cap8" parent="." instance=ExtResource("cap")]
+position = Vector3(2.0, 0.345, -1.5)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Cap9" parent="." instance=ExtResource("cap")]
+position = Vector3(0.0, 0.345, -1.5)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Support10" parent="." instance=ExtResource("support")]
+position = Vector3(-2.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Support11" parent="." instance=ExtResource("support")]
+position = Vector3(1.0, 0.345, 0.0)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Support12" parent="." instance=ExtResource("support")]
+position = Vector3(2.0, 0.345, -1.0)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Cap13" parent="." instance=ExtResource("cap")]
+position = Vector3(-2.62, 0.345, 0.0)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="LeakReference" type="Marker3D" parent="."]
+position = Vector3(0, 0.345, -1.5)

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/flange.glb" id="model"]
+
+[node name="Flange" type="Node3D"]
+
+[node name="VisualModel" parent="." instance=ExtResource("model")]
+
+[node name="Inlet" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Outlet" type="Marker3D" parent="."]
+position = Vector3(0.12, 0, 0)

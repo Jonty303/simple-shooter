@@ -1,0 +1,166 @@
+{
+  "supply": {
+    "editable_parts": 40,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "b41e03308f7e4cc478e0cbf0b191f532466a9a4652a6aff76ff5b8ce7e3ad6c0",
+    "independent_export_identical": true
+  },
+  "cargo": {
+    "editable_parts": 45,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "1e257ee82bae30e1dd84bb6c36503ca0da906ed7a43894f958dba73582becafb",
+    "independent_export_identical": true
+  },
+  "equipment": {
+    "editable_parts": 44,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "cc55affd3af6021274276818fac1664227d368ed9032a2580cfe1d45c52c77b3",
+    "independent_export_identical": true
+  },
+  "fuel": {
+    "editable_parts": 12,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "294f596febb257bbe030ca945ea7f3caad35468339b0d2a40a94b97a6de77aba",
+    "independent_export_identical": true
+  },
+  "chemical": {
+    "editable_parts": 14,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "2a9589a033e93a4a45134895f53334c39a394b46ca1253b67545778851f75ea6",
+    "independent_export_identical": true
+  },
+  "utility": {
+    "editable_parts": 8,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "6350ebea5104711ac43625443bd3482c4ede3de2a2c906ce526150de4236cda5",
+    "independent_export_identical": true
+  },
+  "cistern": {
+    "editable_parts": 50,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "02542e285ed263b26903fc63796ee9aa479ab6c39ad81859016f185693fc1d65",
+    "independent_export_identical": true
+  },
+  "straight": {
+    "editable_parts": 17,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "085fa8c5cbfdcfb15c427e06899479ae0c732b2e52945547a47380dc17f11a00",
+    "independent_export_identical": true
+  },
+  "elbow": {
+    "editable_parts": 15,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "06bd72e000c9460525942d4db35266c1adae7d4da530ec1171a039df5e888869",
+    "independent_export_identical": true
+  },
+  "tee": {
+    "editable_parts": 24,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "afaa18a1c4308328edb4bdaf92e324429625f78a4f7808b5ec8d0d2e6a1fc3f2",
+    "independent_export_identical": true
+  },
+  "flange": {
+    "editable_parts": 15,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "7b124495a769e5b6186ea53ecbd388df96d2e78312d0d7ea8fbbbd8495085561",
+    "independent_export_identical": true
+  },
+  "valve": {
+    "editable_parts": 28,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "3de17f64e8b9e21deef1d4e43cac7806256da88d033f70b4a9fc78827f39b456",
+    "independent_export_identical": true
+  },
+  "gauge": {
+    "editable_parts": 18,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "e43ce10d32f783cba3fb424184b88e767b4c1ffff33e15f029c4d983587be99e",
+    "independent_export_identical": true
+  },
+  "support": {
+    "editable_parts": 5,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "e5c2e688b900911be15353d86f6eb2cde283e2671b754f1ff869d3572c10dac4",
+    "independent_export_identical": true
+  },
+  "cap": {
+    "editable_parts": 9,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "7ffdeeb33ce41a6f6fd461ba9f6466508a6c68048dc324e88af469465402d3bc",
+    "independent_export_identical": true
+  },
+  "bulkhead": {
+    "editable_parts": 39,
+    "packed_maps": [
+      "foundry_base.png",
+      "foundry_orm.png"
+    ],
+    "runtime_sha256": "837fa5ce49db44d7badd8d166926bdbb9a33705b7a0b2b550ace0a51af5c9230",
+    "independent_export_identical": true
+  },
+  "deck": {
+    "editable_parts": 43,
+    "packed_maps": [
+      "deck_base.png",
+      "deck_normal.png",
+      "deck_orm.png"
+    ],
+    "runtime_sha256": "bea2eae4cbbe91f10b03427dc58979be39f45fdb1ebbc75dd69bdf25ea2163bf",
+    "independent_export_identical": true
+  },
+  "deck_clean": {
+    "editable_parts": 43,
+    "packed_maps": [
+      "deck_clean_base.png",
+      "deck_clean_normal.png",
+      "deck_clean_orm.png"
+    ],
+    "runtime_sha256": "4b8d952b97cb5732df27192f1c85ed2a5b4cff751649f7454184edb08e029c85",
+    "independent_export_identical": true
+  }
+}

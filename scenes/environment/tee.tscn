@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/tee.glb" id="model"]
+
+[node name="Tee" type="Node3D"]
+
+[node name="VisualModel" parent="." instance=ExtResource("model")]
+
+[node name="Inlet" type="Marker3D" parent="."]
+position = Vector3(-0.5, 0, 0)
+
+[node name="Outlet" type="Marker3D" parent="."]
+position = Vector3(0.5, 0, 0)
+
+[node name="Branch" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.5)

@@ -1,0 +1,730 @@
+[
+  {
+    "bytes": 1376164,
+    "triangles": 1408,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.6,
+        0,
+        -0.4
+      ],
+      [
+        0.6,
+        0.8,
+        0.4
+      ]
+    ],
+    "size": [
+      1.2,
+      0.8,
+      0.8
+    ],
+    "key": "supply",
+    "id": "ENV-001",
+    "name": "Military supply crate",
+    "runtime": "assets/environment/supply.glb",
+    "source": "source_art/environment/masters/supply.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1407816,
+    "triangles": 1996,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -1,
+        0,
+        -0.6
+      ],
+      [
+        1,
+        1.2,
+        0.6
+      ]
+    ],
+    "size": [
+      2,
+      1.2,
+      1.2
+    ],
+    "key": "cargo",
+    "id": "ENV-002",
+    "name": "Heavy cargo crate",
+    "runtime": "assets/environment/cargo.glb",
+    "source": "source_art/environment/masters/cargo.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1380720,
+    "triangles": 1488,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.4,
+        0,
+        -0.3
+      ],
+      [
+        0.4,
+        0.5,
+        0.3
+      ]
+    ],
+    "size": [
+      0.8,
+      0.5,
+      0.6
+    ],
+    "key": "equipment",
+    "id": "ENV-003",
+    "name": "Equipment case",
+    "runtime": "assets/environment/equipment.glb",
+    "source": "source_art/environment/masters/equipment.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1331580,
+    "triangles": 1072,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.3,
+        0,
+        -0.3
+      ],
+      [
+        0.3,
+        0.9,
+        0.3
+      ]
+    ],
+    "size": [
+      0.6,
+      0.9,
+      0.6
+    ],
+    "key": "fuel",
+    "id": "ENV-004",
+    "name": "Fuel drum",
+    "runtime": "assets/environment/fuel.glb",
+    "source": "source_art/environment/masters/fuel.blend",
+    "collision": "cylinder"
+  },
+  {
+    "bytes": 1338372,
+    "triangles": 1312,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.3,
+        0,
+        -0.3
+      ],
+      [
+        0.3,
+        0.9,
+        0.3
+      ]
+    ],
+    "size": [
+      0.6,
+      0.9,
+      0.6
+    ],
+    "key": "chemical",
+    "id": "ENV-005",
+    "name": "Chemical drum",
+    "runtime": "assets/environment/chemical.glb",
+    "source": "source_art/environment/masters/chemical.blend",
+    "collision": "cylinder"
+  },
+  {
+    "bytes": 1332984,
+    "triangles": 1284,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.3,
+        0,
+        -0.3
+      ],
+      [
+        0.3,
+        0.9,
+        0.3
+      ]
+    ],
+    "size": [
+      0.6,
+      0.9,
+      0.6
+    ],
+    "key": "utility",
+    "id": "ENV-006",
+    "name": "Utility drum",
+    "runtime": "assets/environment/utility.glb",
+    "source": "source_art/environment/masters/utility.blend",
+    "collision": "cylinder"
+  },
+  {
+    "bytes": 1454640,
+    "triangles": 3964,
+    "meshes": 1,
+    "materials": 2,
+    "surfaces": 2,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -1.75,
+        0,
+        -0.75
+      ],
+      [
+        1.75,
+        1.8,
+        0.75
+      ]
+    ],
+    "size": [
+      3.5,
+      1.8,
+      1.5
+    ],
+    "key": "cistern",
+    "id": "ENV-007",
+    "name": "Fuel storage tank",
+    "runtime": "assets/environment/cistern.glb",
+    "source": "source_art/environment/masters/cistern.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1333416,
+    "triangles": 912,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.5,
+        -0.2085,
+        -0.2085
+      ],
+      [
+        0.5,
+        0.2085,
+        0.2085
+      ]
+    ],
+    "size": [
+      1.0,
+      0.417,
+      0.417
+    ],
+    "key": "straight",
+    "id": "ENV-008",
+    "name": "Straight",
+    "runtime": "assets/environment/straight.glb",
+    "source": "source_art/environment/masters/straight.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1330876,
+    "triangles": 920,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.5,
+        -0.2085,
+        -0.5
+      ],
+      [
+        0.2085,
+        0.2085,
+        0.2085
+      ]
+    ],
+    "size": [
+      0.7085,
+      0.417,
+      0.7085
+    ],
+    "key": "elbow",
+    "id": "ENV-008",
+    "name": "Elbow",
+    "runtime": "assets/environment/elbow.glb",
+    "source": "source_art/environment/masters/elbow.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1344048,
+    "triangles": 1076,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.5,
+        -0.2085,
+        -0.5
+      ],
+      [
+        0.5,
+        0.2085,
+        0.2085
+      ]
+    ],
+    "size": [
+      1.0,
+      0.417,
+      0.7085
+    ],
+    "key": "tee",
+    "id": "ENV-008",
+    "name": "Tee",
+    "runtime": "assets/environment/tee.glb",
+    "source": "source_art/environment/masters/tee.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1328392,
+    "triangles": 720,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.0,
+        -0.2085,
+        -0.2085
+      ],
+      [
+        0.12,
+        0.2085,
+        0.2085
+      ]
+    ],
+    "size": [
+      0.12,
+      0.417,
+      0.417
+    ],
+    "key": "flange",
+    "id": "ENV-008",
+    "name": "Flange",
+    "runtime": "assets/environment/flange.glb",
+    "source": "source_art/environment/masters/flange.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1351224,
+    "triangles": 1304,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.5,
+        -0.2085,
+        -0.2085
+      ],
+      [
+        0.5,
+        0.40564,
+        0.2085
+      ]
+    ],
+    "size": [
+      1.0,
+      0.61414,
+      0.417
+    ],
+    "key": "valve",
+    "id": "ENV-008",
+    "name": "Valve",
+    "runtime": "assets/environment/valve.glb",
+    "source": "source_art/environment/masters/valve.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1336592,
+    "triangles": 972,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.5,
+        -0.2085,
+        -0.2085
+      ],
+      [
+        0.5,
+        0.46877,
+        0.2085
+      ]
+    ],
+    "size": [
+      1.0,
+      0.67727,
+      0.417
+    ],
+    "key": "gauge",
+    "id": "ENV-008",
+    "name": "Gauge",
+    "runtime": "assets/environment/gauge.glb",
+    "source": "source_art/environment/masters/gauge.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1307756,
+    "triangles": 332,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.135,
+        -0.345,
+        -0.25
+      ],
+      [
+        0.135,
+        0.003,
+        0.25
+      ]
+    ],
+    "size": [
+      0.27,
+      0.348,
+      0.5
+    ],
+    "key": "support",
+    "id": "ENV-008",
+    "name": "Support",
+    "runtime": "assets/environment/support.glb",
+    "source": "source_art/environment/masters/support.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1315152,
+    "triangles": 472,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -0.0,
+        -0.2085,
+        -0.2085
+      ],
+      [
+        0.111,
+        0.2085,
+        0.2085
+      ]
+    ],
+    "size": [
+      0.111,
+      0.417,
+      0.417
+    ],
+    "key": "cap",
+    "id": "ENV-008",
+    "name": "Cap",
+    "runtime": "assets/environment/cap.glb",
+    "source": "source_art/environment/masters/cap.blend",
+    "collision": "none"
+  },
+  {
+    "bytes": 1360328,
+    "triangles": 1060,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -0.2
+      ],
+      [
+        2,
+        2.5,
+        0.2
+      ]
+    ],
+    "size": [
+      4,
+      2.5,
+      0.4
+    ],
+    "key": "bulkhead",
+    "id": "ENV-009",
+    "name": "Reinforced wall",
+    "runtime": "assets/environment/bulkhead.glb",
+    "source": "source_art/environment/masters/bulkhead.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1521772,
+    "triangles": 522,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -2
+      ],
+      [
+        2,
+        0.08,
+        2
+      ]
+    ],
+    "size": [
+      4,
+      0.08,
+      4
+    ],
+    "key": "deck",
+    "id": "ENV-010",
+    "name": "Industrial floor",
+    "runtime": "assets/environment/deck.glb",
+    "source": "source_art/environment/masters/deck.blend",
+    "collision": "box"
+  },
+  {
+    "bytes": 1318144,
+    "triangles": 522,
+    "meshes": 1,
+    "materials": 1,
+    "surfaces": 1,
+    "textures": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        0,
+        -2
+      ],
+      [
+        2,
+        0.08,
+        2
+      ]
+    ],
+    "size": [
+      4,
+      0.08,
+      4
+    ],
+    "key": "deck_clean",
+    "id": "ENV-010",
+    "name": "Clean floor",
+    "runtime": "assets/environment/deck_clean.glb",
+    "source": "source_art/environment/masters/deck_clean.blend",
+    "collision": "box"
+  }
+]

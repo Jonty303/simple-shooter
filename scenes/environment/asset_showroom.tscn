@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/environment/showroom.gd" id="lab"]
+
+[node name="AssetShowroom" type="Node3D"]
+script = ExtResource("lab")
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+current = true
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -34, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-28, 135, 0)

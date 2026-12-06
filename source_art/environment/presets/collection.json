@@ -1,0 +1,205 @@
+{
+  "atlas": {
+    "seed": 50417,
+    "resolution": 1024,
+    "wear": 1.15,
+    "dirt": 1,
+    "rust": 0.94
+  },
+  "assets": [
+    {
+      "key": "supply",
+      "id": "ENV-001",
+      "name": "Military supply crate",
+      "dimensions": [
+        1.2,
+        0.8,
+        0.8
+      ],
+      "finish": "olive",
+      "collision": "box"
+    },
+    {
+      "key": "cargo",
+      "id": "ENV-002",
+      "name": "Heavy cargo crate",
+      "dimensions": [
+        2,
+        1.2,
+        1.2
+      ],
+      "finish": "grey",
+      "collision": "box"
+    },
+    {
+      "key": "equipment",
+      "id": "ENV-003",
+      "name": "Equipment case",
+      "dimensions": [
+        0.8,
+        0.6,
+        0.5
+      ],
+      "finish": "red",
+      "collision": "box"
+    },
+    {
+      "key": "fuel",
+      "id": "ENV-004",
+      "name": "Fuel drum",
+      "dimensions": [
+        0.6,
+        0.6,
+        0.9
+      ],
+      "finish": "red",
+      "collision": "cylinder"
+    },
+    {
+      "key": "chemical",
+      "id": "ENV-005",
+      "name": "Chemical drum",
+      "dimensions": [
+        0.6,
+        0.6,
+        0.9
+      ],
+      "finish": "yellow",
+      "collision": "cylinder"
+    },
+    {
+      "key": "utility",
+      "id": "ENV-006",
+      "name": "Utility drum",
+      "dimensions": [
+        0.6,
+        0.6,
+        0.9
+      ],
+      "finish": "olive",
+      "collision": "cylinder"
+    },
+    {
+      "key": "cistern",
+      "id": "ENV-007",
+      "name": "Fuel storage tank",
+      "dimensions": [
+        3.5,
+        1.5,
+        1.8
+      ],
+      "finish": "grey",
+      "collision": "box"
+    },
+    {
+      "key": "straight",
+      "id": "ENV-008",
+      "name": "Straight",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "elbow",
+      "id": "ENV-008",
+      "name": "Elbow",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "tee",
+      "id": "ENV-008",
+      "name": "Tee",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "flange",
+      "id": "ENV-008",
+      "name": "Flange",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "valve",
+      "id": "ENV-008",
+      "name": "Valve",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "gauge",
+      "id": "ENV-008",
+      "name": "Gauge",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "support",
+      "id": "ENV-008",
+      "name": "Support",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "cap",
+      "id": "ENV-008",
+      "name": "Cap",
+      "dimensions": [],
+      "finish": "olive",
+      "collision": "none"
+    },
+    {
+      "key": "bulkhead",
+      "id": "ENV-009",
+      "name": "Reinforced wall",
+      "dimensions": [
+        4,
+        0.4,
+        2.5
+      ],
+      "finish": "concrete",
+      "collision": "box"
+    },
+    {
+      "key": "deck",
+      "id": "ENV-010",
+      "name": "Industrial floor",
+      "dimensions": [
+        4,
+        4,
+        0.08
+      ],
+      "finish": "oil",
+      "collision": "box"
+    },
+    {
+      "key": "deck_clean",
+      "id": "ENV-010",
+      "name": "Clean floor",
+      "dimensions": [
+        4,
+        4,
+        0.08
+      ],
+      "finish": "clean",
+      "collision": "box"
+    }
+  ],
+  "deck": {
+    "seed": 501091,
+    "resolution": 1024,
+    "rust": 1.12,
+    "dirt": 0.9
+  },
+  "pipe": {
+    "diameter": 0.3,
+    "pitch": 1
+  }
+}
