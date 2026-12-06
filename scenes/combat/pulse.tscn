@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/energy_pulse.gd" id="script"]
+
+[sub_resource type="SphereMesh" id="orb"]
+radius = 0.5
+height = 1.0
+radial_segments = 12
+rings = 6
+
+[node name="Pulse" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("orb")
+
+[node name="Sweep" type="ShapeCast3D" parent="."]
+enabled = false
+collision_mask = 5
+max_results = 1

@@ -1,0 +1,76 @@
+class_name EnergyPulse
+extends Node3D
+
+@onready var sweep: ShapeCast3D = $Sweep
+@onready var surface: MeshInstance3D = $Surface
+var direction: Vector3
+var speed: float
+var damage: int
+var remaining: float
+var source: CollisionObject3D
+var faction := &"player"
+var radius: float
+var effects: Node3D
+var outline: MeshInstance3D
+
+
+func launch(breech: Vector3, origin: Vector3, heading: Vector3, config: WeaponConfig, shooter: CollisionObject3D) -> void:
+	direction = heading.normalized()
+	speed = config.projectile_speed
+	damage = config.damage
+	remaining = config.projectile_lifetime
+	source = shooter
+	radius = config.collision_radius
+	var sphere := SphereShape3D.new()
+	sphere.radius = radius
+	sweep.shape = sphere
+	sweep.add_exception(shooter)
+	surface.scale = Vector3.ONE * (2.0 * radius * config.visual_scale)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = config.projectile_colour
+	surface.material_override = material
+	# Check the barrel path as well: a muzzle can extend into or beyond a wall.
+	global_position = breech
+	advance(origin - breech)
+
+
+func _physics_process(delta: float) -> void:
+	if is_queued_for_deletion():
+		return
+	advance(direction * speed * minf(delta, remaining))
+	remaining -= delta
+	if remaining <= 0:
+		queue_free()
+
+
+func advance(motion: Vector3) -> void:
+	sweep.target_position = motion
+	sweep.force_shapecast_update()
+	if not sweep.is_colliding():
+		global_position += motion
+		return
+	var collider := sweep.get_collider(0)
+	if collider is PracticeTarget:
+		collider.record_hit(damage)
+	var effect := MeshInstance3D.new()
+	effect.mesh = surface.mesh
+	effect.material_override = surface.material_override
+	effect.add_to_group("impact_effects")
+	effects.add_child(effect)
+	effect.global_position = sweep.get_collision_point(0)
+	effect.scale = Vector3.ONE * 0.24
+	var tween := effect.create_tween()
+	tween.tween_property(effect, "scale", Vector3.ONE * 0.58, 0.08)
+	tween.tween_property(effect, "scale", Vector3.ONE * 0.01, 0.08)
+	tween.tween_callback(effect.queue_free)
+	queue_free()
+
+
+func show_collision(enabled: bool) -> void:
+	if enabled and not outline:
+		outline = MeshInstance3D.new()
+		outline.mesh = sweep.shape.get_debug_mesh()
+		add_child(outline)
+	if outline:
+		outline.visible = enabled

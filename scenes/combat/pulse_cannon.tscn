@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/pulse_cannon.gd" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="pale"]
+albedo_color = Color(0.75, 0.91, 0.96, 1)
+
+[sub_resource type="StandardMaterial3D" id="hot"]
+shading_mode = 0
+albedo_color = Color(0.58, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="barrel"]
+size = Vector3(0.18, 0.16, 0.8)
+material = SubResource("pale")
+
+[sub_resource type="BoxMesh" id="tip"]
+size = Vector3(0.24, 0.18, 0.18)
+material = SubResource("hot")
+
+[sub_resource type="SphereMesh" id="burst"]
+radius = 0.22
+height = 0.44
+material = SubResource("hot")
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("script")
+
+[node name="WeaponModel" type="Node3D" parent="."]
+
+
+[node name="Barrel" type="MeshInstance3D" parent="WeaponModel"]
+position = Vector3(0, 0, -0.55)
+mesh = SubResource("barrel")
+
+[node name="Tip" type="MeshInstance3D" parent="WeaponModel"]
+position = Vector3(0, 0, -0.96)
+mesh = SubResource("tip")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+position = Vector3(0, 0, -1.12)
+
+[node name="Flash" type="MeshInstance3D" parent="Muzzle"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("burst")
+visible = false

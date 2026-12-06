@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://scripts/arena/fixed_camera.gd" id="camera_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dev_view.tscn" id="dev_view"]
 
+[ext_resource type="Script" path="res://scripts/arena/practice_arena.gd" id="arena"]
+[ext_resource type="Script" path="res://scripts/config/runtime_settings.gd" id="settings"]
+[ext_resource type="PackedScene" path="res://scenes/player/vehicle.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/combat/practice_target.tscn" id="target"]
+
+[sub_resource type="BoxShape3D" id="entry_gate"]
+size = Vector3(4.1, 1.5, 0.5)
+
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_color = Color(0.12, 0.185, 0.215, 1)
 roughness = 0.9
@@ -106,6 +114,35 @@ material = SubResource("signal")
 size = Vector3(0.32, 0.02, 0.11)
 
 [node name="Arena" type="Node3D"]
+script = ExtResource("arena")
+
+[node name="Settings" type="Node" parent="."]
+script = ExtResource("settings")
+
+[node name="EntryGate" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.75, -9.25)
+collision_layer = 64
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape3D" parent="EntryGate"]
+shape = SubResource("entry_gate")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Projectiles" type="Node3D" parent="."]
+
+[node name="Effects" type="Node3D" parent="."]
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="Near" parent="Targets" instance=ExtResource("target")]
+position = Vector3(0, 0, -4)
+
+[node name="Middle" parent="Targets" instance=ExtResource("target")]
+position = Vector3(5, 0, 2)
+
+[node name="Far" parent="Targets" instance=ExtResource("target")]
+position = Vector3(-9, 0, -5)
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("world")

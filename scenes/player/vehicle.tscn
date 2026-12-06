@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/vehicle.gd" id="script"]
+
+[ext_resource type="Script" path="res://scripts/player/vehicle_input.gd" id="input"]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/pulse_cannon.tscn" id="weapon"]
+
+[sub_resource type="StandardMaterial3D" id="hull"]
+albedo_color = Color(0.035, 0.32, 0.59, 1)
+
+[sub_resource type="StandardMaterial3D" id="runner"]
+albedo_color = Color(0.025, 0.11, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="cyan"]
+albedo_color = Color(0.12, 0.94, 1, 1)
+
+[sub_resource type="BoxMesh" id="track"]
+size = Vector3(0.24, 0.29, 1.8)
+material = SubResource("runner")
+
+[sub_resource type="BoxMesh" id="nose"]
+size = Vector3(0.65, 0.07, 0.23)
+material = SubResource("cyan")
+
+[sub_resource type="PrismMesh" id="chassis"]
+size = Vector3(1.25, 0.44, 1.65)
+left_to_right = 0.52
+material = SubResource("hull")
+
+[sub_resource type="CylinderMesh" id="turret"]
+top_radius = 0.34
+bottom_radius = 0.44
+height = 0.28
+radial_segments = 12
+material = SubResource("hull")
+
+[sub_resource type="CylinderShape3D" id="body"]
+radius = 0.83
+height = 0.60
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("script")
+motion_mode = 1
+collision_layer = 2
+collision_mask = 69
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("body")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("input")
+
+[node name="HullPivot" type="Node3D" parent="."]
+
+
+[node name="HullModel" type="Node3D" parent="HullPivot"]
+position = Vector3(0, 0.25, 0)
+
+[node name="Chassis" type="MeshInstance3D" parent="HullPivot/HullModel"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("chassis")
+
+[node name="Port" type="MeshInstance3D" parent="HullPivot/HullModel"]
+position = Vector3(-0.58, 0.15, 0)
+mesh = SubResource("track")
+
+[node name="Starboard" type="MeshInstance3D" parent="HullPivot/HullModel"]
+position = Vector3(0.58, 0.15, 0)
+mesh = SubResource("track")
+
+[node name="Nose" type="MeshInstance3D" parent="HullPivot/HullModel"]
+position = Vector3(0, 0.31, -0.7)
+mesh = SubResource("nose")
+
+[node name="TurretPivot" type="Node3D" parent="."]
+position = Vector3(0, 0.85, 0)
+
+[node name="TurretModel" type="Node3D" parent="TurretPivot"]
+
+
+[node name="Cap" type="MeshInstance3D" parent="TurretPivot/TurretModel"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("turret")
+
+[node name="Weapon" parent="TurretPivot" instance=ExtResource("weapon")]
+
+[node name="HealthBarAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 1.45, 0)
