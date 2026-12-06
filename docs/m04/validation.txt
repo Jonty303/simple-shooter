@@ -1,0 +1,272 @@
+Run: m01
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS T01 accelerate north with W
+PASS T03 normalized diagonal
+PASS deceleration
+PASS T08 hull holds after release
+PASS movement drift rejected
+PASS T02 half-strength analogue movement
+PASS T04/T05 boundary 87 from (4.0, 0.0, 0.0)
+PASS T04/T05 boundary 87 from (0.0, 0.0, 0.0)
+PASS T04/T05 boundary 83 from (0.0, 0.0, 0.0)
+PASS T04/T05 boundary 65 from (0.0, 0.0, 0.0)
+PASS T04/T05 boundary 68 from (0.0, 0.0, 0.0)
+PASS T06 northbound, turret south
+PASS right stick auto-fire
+PASS T08 release holds turret, drift cannot fire
+PASS trigger fires along retained heading
+PASS T09 deliberate mouse takes aim
+PASS T16 mouse ray after pitch and zoom
+PASS near-zero mouse aim holds heading
+PASS joypad aim (1.0, 0.0) with stationary mouse
+PASS joypad aim (0.0, 1.0) with stationary mouse
+PASS joypad aim (-1.0, 0.0) with stationary mouse
+PASS joypad aim (0.0, -1.0) with stationary mouse
+PASS disable automatic fire while aiming
+PASS T10 ten seconds at 4/s (40 shots)
+PASS T15 target impacts and nominal damage
+PASS target flash is local to the hit target
+PASS reset target statistics
+PASS T11 tapping respects cooldown
+PASS T12 live 10/s
+PASS muzzle origin and actual forward
+PASS T13 independent projectile snapshot and speed
+PASS projectile lifetime
+PASS T14 radius sweep catches offset 2 cm obstacle at 100 m/s
+PASS barrel sweep catches nearby arena wall before muzzle
+PASS T07 circle and fire using independent inputs
+PASS T17 opening panel pauses simulation
+PASS runtime collision overlay
+PASS T18 live edit isolated from defaults
+PASS save and replace local preset
+PASS T20 restore defaults and controls
+PASS T19 reload after restart
+PASS saved configuration loads in a fresh runtime
+PASS invalid preset safely resets
+PASS held inputs suppressed on resume
+PASS T23 replace hull mesh, drive and shoot
+PASS active projectiles before restart
+PASS T21 restart clears simulation
+PASS T22 60 simulation seconds at 20/s: 1200 shots, peak 40 at samples
+PASS stress projectiles all expire
+M01: 49 checks, 0 failures
+
+Run: m02
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS T02–04 Arcade Shooter
+PASS T02–04 Heavy Gunship
+PASS T02–04 Agile Interceptor
+PASS presets only replace eight fields
+PASS T05 edited preset and immutable asset
+PASS T36 saved custom survives preset switching
+PASS Lighting controls survive save and load
+PASS Version 3 keeps weapon tuning and gains lighting defaults
+PASS older M02 saves retain fixed batches
+PASS T06 M01 file migration preserves tuning
+PASS targets disabled by default
+PASS initial delay
+PASS T13 entering from apron
+PASS T14 crosses threshold and pursues
+PASS T07 player pulse impact and attribution
+PASS T11 damaged drone bar
+PASS friendly damage rejected
+PASS T43 living actors retain maximum HP
+PASS T15 cooldown measured shot to shot
+PASS T08 enemy projectile removes actual HP
+PASS T10 God Mode preserves collision and attacks
+PASS T12 restored player hides bar
+PASS T31 disabled attacks
+PASS T15 charging telegraph
+PASS T30 freeze suspends charge
+PASS T16 committed charge finishes outside range
+PASS T16 fired pulse retains direction
+PASS T09 overkill clamped and one death
+PASS T24 no victory between scheduled spawns
+PASS T43 new spawn receives edited HP
+PASS new drone began a charge
+PASS T17/T25 lethal hit cancels charge and wins
+PASS T44 combat stopped
+PASS T45 assisted results visible
+PASS terminal settings round trip
+PASS T29 results restart retains settings
+PASS T20 batch of three distinct lanes
+PASS T22 occupied entrance consumes no quota
+PASS T21 reducing capacity retains living actors
+PASS T23 paused scheduled spawning
+PASS T19/T23 resumed safely at quota
+PASS T32 debug queue respects scheduled quota
+PASS debug survivors prevent victory
+PASS T34 reset preserves progress
+PASS T33 debug attribution
+PASS terminal state rejects manual spawns
+PASS entire default quota arrives in groups of four or five: [5, 5, 5, 5, 5, 5]
+PASS waves respect the interval and every lane reaches the arena
+PASS five drones spawn abreast on one physics tick
+PASS one occupied outer lane holds the entire next wave
+PASS four spare slots cannot split a five-drone wave
+PASS held wave releases together when all five slots are available
+PASS T37 panel pauses clock and AI
+PASS T42 practice telemetry isolated
+PASS T41 replaced model retains movement and muzzle
+PASS T26/T27 simultaneous deaths favour defeat
+PASS T28/T38 repeat restart clears transient state
+PASS unassisted victory through mouse and real projectiles
+PASS unassisted defeat by a drone projectile
+PASS T39 extreme movement contained by the wall
+PASS T18 closest drone centres 1.031 m (1.02 m collision diameter)
+PASS T39/T40 sustained high density and firing rates
+PASS stress cleanup
+M02: 63 checks, 0 failures
+
+Run: m03c
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS Arena lighting controls update the active environment
+PASS Each weapon updates its own active projectile lights
+PASS New pulses inherit light tuning
+PASS Zero brightness extinguishes illumination and preserves the pulse
+PASS 17 imported meshes, six opaque textured materials, three emissive materials
+PASS Player reference geometry suppressed
+PASS 360 independent hull/turret headings maintain bearing and all twelve missiles
+PASS Debug reference uses primitive cannon and its muzzle
+PASS Switching art preserves simulation state
+PASS Zero flash intensity
+PASS Visible pulse starts at tip and cast retains gameplay height
+PASS Imported turret follows live 90 degrees/s tuning
+PASS Actor contact East
+PASS Breech sweep stops wall shot at relative hull yaw 0
+PASS Breech sweep stops wall shot at relative hull yaw 45
+PASS Breech sweep stops wall shot at relative hull yaw 90
+PASS Actor contact West
+PASS Breech sweep stops wall shot at relative hull yaw 0
+PASS Breech sweep stops wall shot at relative hull yaw 45
+PASS Breech sweep stops wall shot at relative hull yaw 90
+PASS Actor contact South
+PASS Breech sweep stops wall shot at relative hull yaw 0
+PASS Breech sweep stops wall shot at relative hull yaw 45
+PASS Breech sweep stops wall shot at relative hull yaw 90
+PASS Actor contact NorthEast
+PASS Breech sweep stops wall shot at relative hull yaw 0
+PASS Breech sweep stops wall shot at relative hull yaw 45
+PASS Breech sweep stops wall shot at relative hull yaw 90
+PASS Actor contact EntryGate
+PASS Corner contact -1 / -1
+PASS Corner contact -1 / 1
+PASS Corner contact 1 / -1
+PASS Corner contact 1 / 1
+PASS Player cylinder contacts practice target
+PASS Minimum-radius pulse hits adjacent practice target
+PASS Drone keeps its cannon and native sweep
+PASS Minimum-radius pulse hits active assault drone at range
+PASS Player cylinder contacts active drone
+PASS Minimum-radius pulse hits point-blank drone
+PASS Full health bar hidden
+PASS Damage triggers impact burst and health bar
+PASS Camera-facing health bar and intact armour material
+PASS Restoration hides bar
+PASS Defeat hides entire assembly
+PASS Restart restores one complete vehicle
+PASS Default 30-drone encounter won through mouse aim and fire
+M03C: 46 checks, 0 failures
+
+Run: m04
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS T02 default scheduled wave of four or five
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS T03 distant shark pursues
+PASS T01 imported hull and forward emitter, no primitive cannon
+PASS T04 charge warning while moving
+PASS T05/06 charge held outside range
+PASS T07 valid sector commits to stationary discharge
+PASS T08 dodge sideways and escape locked heading
+PASS T09 rear is outside field
+PASS T12 re-entry resumes damage until completion
+PASS T13 recovery pursuit starts on next physics tick
+PASS T10 full exposure = 12 HP at 30 physics steps/s
+PASS T10 full exposure = 12 HP at 60 physics steps/s
+PASS T10 full exposure = 12 HP at 120 physics steps/s
+PASS T11 half exposure = 6 HP
+PASS Partial final tick even when interval exceeds discharge
+PASS T17 immune player completes attack with zero loss
+PASS Debug sector is visible with cosmetic effects disabled
+PASS T28 cosmetic controls leave damage unchanged
+PASS T18 freeze suspends timer and damage
+PASS T19 disable cancels even while frozen
+PASS T23 resumed attack charges from zero while stationary
+PASS T24/25 moving discharge tracks only when selected
+PASS T21 narrow sector excludes off-axis target
+PASS T21 wider sector includes footprint
+PASS T22 disc intersects outer arc although centre is out of range
+PASS T22 range is measured from emitter
+PASS T14 next cycle follows recovery and fresh charge
+PASS T15 destruction cancels charging
+PASS T27 solid cover blocks emitter line of sight
+PASS Removing cover restores exposure
+PASS T20 concurrent fields deal independent damage
+PASS T16 death cancels active field immediately and once
+PASS T29 restart clears fields and effects
+PASS T34 independent settings round-trip
+PASS Selection deferred until restart
+PASS T32 legacy projectile archetype selected
+PASS T33 genuine M03 format retains custom player and enemy settings
+PASS T26 short discharge, widest sector and long interval settle precisely
+PASS T26 minimum angle and range remain stable
+PASS T30 scheduled shark death resolves victory
+PASS T31 defeat and overkill accounting
+PASS T37 repeated restarts clear transient nodes
+PASS Default 30-shark encounter won through player aim and pulse fire
+M04: 47 checks, 0 failures
+
+Run: capture
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.01 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2070
+PASS T02 default scheduled wave of four or five
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS Shark uses a safe entry lane before pursuing
+PASS T03 distant shark pursues
+PASS T01 imported hull and forward emitter, no primitive cannon
+PASS T04 charge warning while moving
+PASS T05/06 charge held outside range
+PASS T07 valid sector commits to stationary discharge
+PASS T08 dodge sideways and escape locked heading
+PASS T09 rear is outside field
+PASS T12 re-entry resumes damage until completion
+PASS T13 recovery pursuit starts on next physics tick
+PASS T10 full exposure = 12 HP at 30 physics steps/s
+PASS T10 full exposure = 12 HP at 60 physics steps/s
+PASS T10 full exposure = 12 HP at 120 physics steps/s
+PASS T11 half exposure = 6 HP
+PASS Partial final tick even when interval exceeds discharge
+PASS T17 immune player completes attack with zero loss
+PASS Debug sector is visible with cosmetic effects disabled
+PASS T28 cosmetic controls leave damage unchanged
+PASS T18 freeze suspends timer and damage
+PASS T19 disable cancels even while frozen
+PASS T23 resumed attack charges from zero while stationary
+PASS T24/25 moving discharge tracks only when selected
+PASS T21 narrow sector excludes off-axis target
+PASS T21 wider sector includes footprint
+PASS T22 disc intersects outer arc although centre is out of range
+PASS T22 range is measured from emitter
+PASS T14 next cycle follows recovery and fresh charge
+PASS T15 destruction cancels charging
+PASS T27 solid cover blocks emitter line of sight
+PASS Removing cover restores exposure
+PASS T20 concurrent fields deal independent damage
+PASS T16 death cancels active field immediately and once
+PASS T29 restart clears fields and effects
+PASS T34 independent settings round-trip
+PASS Selection deferred until restart
+PASS T32 legacy projectile archetype selected
+PASS T33 genuine M03 format retains custom player and enemy settings
+PASS T26 short discharge, widest sector and long interval settle precisely
+PASS T26 minimum angle and range remain stable
+PASS T30 scheduled shark death resolves victory
+PASS T31 defeat and overkill accounting
+PASS T37 repeated restarts clear transient nodes
+PASS Default 30-shark encounter won through player aim and pulse fire
+M04: 47 checks, 0 failures
