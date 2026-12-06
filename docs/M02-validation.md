@@ -15,7 +15,7 @@ Branch `milestone-02` starts at `e08e185`, the M01 build with the larger arena. 
 | Integration and presentation | Arena and vehicle scenes, player script, existing developer panel, permanent HUD and keyboard/controller-focusable results |
 | Verification | M01 range regression fixture, `tests/m02.gd`, README and this report |
 
-The three entrance lanes fit within the existing four-metre doorway. A wide requested batch can take several physics ticks to enter safely. AI uses direct pursuit, nearby physics queries and collision steering. The shared health component emits one death event. End-of-tick terminal resolution handles simultaneous deaths. M01 settings keep their filename and original values during migration. See the [developer guide](../README.md) for control mappings, preset values, live settings, save/load, model replacement and restart instructions.
+The original M02 benchmark below used three entrance lanes in a four-metre doorway. The subsequent wave update uses an eight-metre doorway and five lanes. A wide requested batch can take several physics ticks to enter safely. AI uses direct pursuit, nearby physics queries and collision steering. The shared health component emits one death event. End-of-tick terminal resolution handles simultaneous deaths. M01 settings keep their filename and original values during migration. See the [developer guide](../README.md) for control mappings, preset values, live settings, save/load, model replacement and restart instructions.
 
 ## Reproduce in Godot
 
@@ -45,7 +45,11 @@ Windows build 26300, Godot `4.7.2.stable.official.ed1daf0bf`, AMD Ryzen 7 2700X,
 
 The M01 suite passed **49/49** checks and the M02 suite passed **54/54**. The final runs reported zero failures or script errors. A configuration-load failure found during implementation was traced to the numeric version type returned by the JSON parser and fixed. The M02 headless stress segment finished with 96 drones active, 1,800 player shots, 6,882 enemy shots and a peak of 282 live projectiles.
 
-### Rendered stress test
+### Wider entrance and wave update
+
+On the Windows Godot 4.7.2 editor binary, 49/49 M01 and 61/61 M02 checks passed after widening the doorway. One 30-drone encounter entered in seven groups of 4, 4, 4, 5, 4, 4 and 5. Checks covered spacing between waves, every lane crossing the threshold, one obstructed lane holding a whole wave, waiting for enough active slots, and loading a version 2 fixed-batch save. A Compatibility render showed five drones entering abreast. Linux hardware remains an outstanding check.
+
+### Original M02 rendered stress test
 
 A 30-second run at 1920 × 1080 scheduled 240 drones, limited the active population to 96, requested batches of eight and held the player's fire at 60 shots/s. Enemy attack interval was 0.25 s and wind-up was 0.12 s. God Mode kept the round running for the full measurement.
 

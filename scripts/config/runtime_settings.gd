@@ -71,7 +71,7 @@ func fields(section: String) -> Array[Dictionary]:
 
 
 func save_local(path: String = SAVE_PATH) -> String:
-	var data := {"version": 2, "preset": preset_title()}
+	var data := {"version": 3, "preset": preset_title()}
 	for section: String in DEFAULTS:
 		data[section] = {}
 		for field in fields(section):
@@ -93,7 +93,7 @@ func save_local(path: String = SAVE_PATH) -> String:
 
 func load_local(path: String = SAVE_PATH) -> String:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
-	if not data is Dictionary or (data.get("version") != 1 and data.get("version") != 2):
+	if not data is Dictionary or (data.get("version") != 1 and data.get("version") != 2 and data.get("version") != 3):
 		return _invalid()
 	var loaded := {}
 	for section: String in DEFAULTS:
@@ -107,6 +107,9 @@ func load_local(path: String = SAVE_PATH) -> String:
 		for field in fields(section):
 			if section == "debug" and field.name in SESSION_FLAGS:
 				loaded[section].set(field.name, debug.get(field.name))
+				continue
+			if data.version == 2 and section == "encounter" and field.name == "wave_extra":
+				loaded[section].wave_extra = 0
 				continue
 			if legacy and section == "player" and field.name == "max_health":
 				continue

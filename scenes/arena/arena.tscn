@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/practice_target.tscn" id="target"]
 
 [sub_resource type="BoxShape3D" id="entry_gate"]
-size = Vector3(4.1, 1.5, 0.5)
+size = Vector3(8.1, 1.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_color = Color(0.12, 0.185, 0.215, 1)
@@ -55,12 +55,12 @@ size = Vector3(56, 0.5, 36)
 [sub_resource type="BoxShape3D" id="shape_56_0p5_36"]
 size = Vector3(56, 0.5, 36)
 
-[sub_resource type="BoxMesh" id="4_0p5_2p5_plinth"]
+[sub_resource type="BoxMesh" id="8_0p5_2p5_plinth"]
 material = SubResource("plinth")
-size = Vector3(4, 0.5, 2.5)
+size = Vector3(8, 0.5, 2.5)
 
-[sub_resource type="BoxShape3D" id="shape_4_0p5_2p5"]
-size = Vector3(4, 0.5, 2.5)
+[sub_resource type="BoxShape3D" id="shape_8_0p5_2p5"]
+size = Vector3(8, 0.5, 2.5)
 
 [sub_resource type="BoxMesh" id="0p5_1p2_37_wall"]
 material = SubResource("wall")
@@ -76,12 +76,12 @@ size = Vector3(56, 1.2, 0.5)
 [sub_resource type="BoxShape3D" id="shape_56_1p2_0p5"]
 size = Vector3(56, 1.2, 0.5)
 
-[sub_resource type="BoxMesh" id="26_1p2_0p5_wall"]
+[sub_resource type="BoxMesh" id="24_1p2_0p5_wall"]
 material = SubResource("wall")
-size = Vector3(26, 1.2, 0.5)
+size = Vector3(24, 1.2, 0.5)
 
-[sub_resource type="BoxShape3D" id="shape_26_1p2_0p5"]
-size = Vector3(26, 1.2, 0.5)
+[sub_resource type="BoxShape3D" id="shape_24_1p2_0p5"]
+size = Vector3(24, 1.2, 0.5)
 
 [sub_resource type="BoxMesh" id="0p045_0p004_35p96_grid"]
 material = SubResource("grid")
@@ -179,10 +179,10 @@ shape = SubResource("shape_56_0p5_36")
 position = Vector3(0, -0.25, -19.25)
 
 [node name="Surface" type="MeshInstance3D" parent="Geometry/EntryApron"]
-mesh = SubResource("4_0p5_2p5_plinth")
+mesh = SubResource("8_0p5_2p5_plinth")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/EntryApron"]
-shape = SubResource("shape_4_0p5_2p5")
+shape = SubResource("shape_8_0p5_2p5")
 
 [node name="Walls" type="Node3D" parent="Geometry"]
 
@@ -214,22 +214,22 @@ mesh = SubResource("56_1p2_0p5_wall")
 shape = SubResource("shape_56_1p2_0p5")
 
 [node name="NorthWest" type="StaticBody3D" parent="Geometry/Walls"]
-position = Vector3(-15, 0.6, -18.25)
+position = Vector3(-16, 0.6, -18.25)
 
 [node name="Surface" type="MeshInstance3D" parent="Geometry/Walls/NorthWest"]
-mesh = SubResource("26_1p2_0p5_wall")
+mesh = SubResource("24_1p2_0p5_wall")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Walls/NorthWest"]
-shape = SubResource("shape_26_1p2_0p5")
+shape = SubResource("shape_24_1p2_0p5")
 
 [node name="NorthEast" type="StaticBody3D" parent="Geometry/Walls"]
-position = Vector3(15, 0.6, -18.25)
+position = Vector3(16, 0.6, -18.25)
 
 [node name="Surface" type="MeshInstance3D" parent="Geometry/Walls/NorthEast"]
-mesh = SubResource("26_1p2_0p5_wall")
+mesh = SubResource("24_1p2_0p5_wall")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Walls/NorthEast"]
-shape = SubResource("shape_26_1p2_0p5")
+shape = SubResource("shape_24_1p2_0p5")
 
 [node name="Markings" type="Node3D" parent="."]
 
@@ -450,32 +450,32 @@ mesh = SubResource("0p28_0p01_0p055_teal")
 [node name="EntryLights" type="Node3D" parent="Markings"]
 
 [node name="LeftCap" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(-2.55, 1.214, -18.25)
+position = Vector3(-4.55, 1.214, -18.25)
 cast_shadow = 0
 mesh = SubResource("1p1_0p025_0p48_signal")
 
 [node name="LeftGuide" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(-1.85, 0.012, -19.22)
+position = Vector3(-3.85, 0.012, -19.22)
 cast_shadow = 0
 mesh = SubResource("0p065_0p02_2p42_signal")
 
 [node name="RightCap" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(2.55, 1.214, -18.25)
+position = Vector3(4.55, 1.214, -18.25)
 cast_shadow = 0
 mesh = SubResource("1p1_0p025_0p48_signal")
 
 [node name="RightGuide" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(1.85, 0.012, -19.22)
+position = Vector3(3.85, 0.012, -19.22)
 cast_shadow = 0
 mesh = SubResource("0p065_0p02_2p42_signal")
 
 [node name="Threshold0" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(-1.04, 0.012, -17.85)
+position = Vector3(-3.2, 0.012, -17.85)
 cast_shadow = 0
 mesh = SubResource("0p32_0p02_0p11_signal")
 
 [node name="Threshold1" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(-0.52, 0.012, -17.85)
+position = Vector3(-1.6, 0.012, -17.85)
 cast_shadow = 0
 mesh = SubResource("0p32_0p02_0p11_signal")
 
@@ -485,12 +485,12 @@ cast_shadow = 0
 mesh = SubResource("0p32_0p02_0p11_signal")
 
 [node name="Threshold3" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(0.52, 0.012, -17.85)
+position = Vector3(1.6, 0.012, -17.85)
 cast_shadow = 0
 mesh = SubResource("0p32_0p02_0p11_signal")
 
 [node name="Threshold4" type="MeshInstance3D" parent="Markings/EntryLights"]
-position = Vector3(1.04, 0.012, -17.85)
+position = Vector3(3.2, 0.012, -17.85)
 cast_shadow = 0
 mesh = SubResource("0p32_0p02_0p11_signal")
 

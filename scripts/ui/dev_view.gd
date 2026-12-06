@@ -4,7 +4,8 @@ const WINDOW_SIZES: Array[Vector2i] = [
 	Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)
 ]
 const SECTIONS := ["presets", "player", "weapon", "input", "enemy", "enemy_weapon", "encounter", "camera", "statistics", "debug"]
-const LABELS := {"charge_time": "Attack wind-up", "attack_cooldown": "Minimum shot interval",
+const LABELS := {"batch_size": "Base wave size", "wave_extra": "Maximum extra drones per wave",
+	"spawn_interval": "Time between waves", "charge_time": "Attack wind-up", "attack_cooldown": "Minimum shot interval",
 	"enemy_count": "Scheduled enemies (next encounter)", "initial_delay": "Initial delay (next encounter)","move_speed": "Maximum speed", "shots_per_second": "Fire rate",
 	"spread": "Maximum spread", "orthographic_size": "View height", "elevation_degrees": "Elevation",
 	"automatic_stick_fire": "Automatic right-stick fire", "visual_scale": "Projectile visual scale",

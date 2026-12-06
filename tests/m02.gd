@@ -36,6 +36,7 @@ func run() -> void:
 	presets_and_files()
 	await combat()
 	await spawning()
+	await wave_arrivals()
 	await conclusions()
 	await playable_rounds()
 	await stress()
@@ -64,6 +65,12 @@ func presets_and_files() -> void:
 	cfg.load_local(path)
 	check(cfg.preset_index == -1 and cfg.weapon.damage == 13 and cfg.enemy_weapon.damage == 14 and cfg.encounter.batch_size == 8, "T36 saved custom survives preset switching")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	data.version = 2
+	data.encounter.erase("wave_extra")
+	var legacy_file := FileAccess.open(path, FileAccess.WRITE)
+	legacy_file.store_string(JSON.stringify(data))
+	legacy_file.close()
+	check(cfg.load_local(path) == "Settings loaded." and cfg.encounter.batch_size == 8 and cfg.encounter.wave_extra == 0, "older M02 saves retain fixed batches")
 	data.version = 1
 	for key in ["preset", "enemy", "enemy_weapon", "encounter"]:
 		data.erase(key)
@@ -213,6 +220,53 @@ func spawning() -> void:
 	check(arena.stats.dealt == 0 and arena.stats.hits == 0 and arena.stats.debug_kills == 15 and arena.state == arena.State.VICTORY, "T33 debug attribution")
 	arena.debug_action("spawn", 1)
 	check(arena.spawner.debug_pending == 0 and not arena.spawner.running, "terminal state rejects manual spawns")
+
+func wave_arrivals() -> void:
+	setup_round(30)
+	var sizes: Array[int] = []
+	var previous := 0
+	var previous_tick := -1000
+	var cadence_ok := true
+	var entered := true
+	for tick in 1900:
+		await ticks(1)
+		var issued: int = arena.spawner.scheduled
+		if issued != previous:
+			sizes.append(issued - previous)
+			cadence_ok = cadence_ok and tick - previous_tick >= 209
+			previous_tick = tick
+			previous = issued
+		if tick - previous_tick == 65:
+			for drone: AssaultDrone in arena.enemies.get_children():
+				entered = entered and drone.state != drone.State.ENTERING and drone.position.z > -16.8
+			arena.debug_action("eliminate")
+		if arena.state == arena.State.VICTORY:
+			break
+	check(previous == 30 and sizes.min() >= 4 and sizes.max() <= 5 and arena.state == arena.State.VICTORY,
+		"entire default quota arrives in groups of four or five: %s" % str(sizes))
+	check(cadence_ok and entered, "waves respect the interval and every lane reaches the arena")
+
+	setup_round(10)
+	cfg.encounter.batch_size = 5
+	cfg.encounter.wave_extra = 0
+	cfg.encounter.spawn_interval = 0.1
+	cfg.encounter.max_active = 7
+	cfg.debug.freeze_enemies = true
+	await ticks(12)
+	var survivors: Array[Node] = arena.enemies.get_children()
+	check(survivors.size() == 5, "five drones spawn abreast on one physics tick")
+	# Leave one blocker in the outermost lane with enough spare population capacity.
+	for i in 4:
+		survivors[i].health.hit(999, &"debug", null, survivors[i].position)
+	await ticks(15)
+	check(arena.active_count == 1 and arena.spawner.scheduled == 5, "one occupied outer lane holds the entire next wave")
+	survivors[4].position.z += 4
+	cfg.encounter.max_active = 5
+	await ticks(5)
+	check(arena.active_count == 1 and arena.spawner.scheduled == 5, "four spare slots cannot split a five-drone wave")
+	cfg.encounter.max_active = 6
+	await ticks(2)
+	check(arena.active_count == 6 and arena.spawner.scheduled == 10, "held wave releases together when all five slots are available")
 
 func conclusions() -> void:
 	setup_round(1)
