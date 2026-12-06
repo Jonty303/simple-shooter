@@ -1,0 +1,3002 @@
+{
+  "objects": {
+    "Hull": {
+      "type": "EMPTY",
+      "parent": "Player_Tank",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "Turret_Pivot": {
+      "type": "EMPTY",
+      "parent": "Player_Tank",
+      "local_position": [
+        -0.0126,
+        -0.1692306,
+        0.5742
+      ],
+      "origin_world": [
+        -0.0126,
+        -0.1692306,
+        0.5742
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "Player_Tank": {
+      "type": "EMPTY",
+      "parent": null,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "Missile_Left_Upper_Middle": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.150144,
+        -0.2961674,
+        0.3969386
+      ],
+      "origin_world": [
+        -0.162744,
+        -0.465398,
+        0.9711386
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1880478,
+          -0.4940319,
+          0.9419879
+        ],
+        [
+          -0.1374403,
+          -0.436764,
+          1.0002893
+        ]
+      ],
+      "dimensions": [
+        0.0506075,
+        0.0572679,
+        0.0583014
+      ],
+      "vertices": 47,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 21,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Upper_Middle_Finish"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 11,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 22,
+        "non_manifold": 22,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          7.29673e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Lower_Outer": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.1897881,
+        -0.2755052,
+        0.341742
+      ],
+      "origin_world": [
+        0.1771881,
+        -0.4447358,
+        0.915942
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.1527582,
+          -0.4692113,
+          0.8902991
+        ],
+        [
+          0.2016181,
+          -0.4202604,
+          0.9415847
+        ]
+      ],
+      "dimensions": [
+        0.04886,
+        0.0489509,
+        0.0512856
+      ],
+      "vertices": 54,
+      "polygons": 78,
+      "triangles": 78,
+      "smooth_faces": 78,
+      "sharp_edges": 34,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Lower_Outer_Finish"
+      ],
+      "slot_faces": {
+        "0": 78
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          27
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          41
+        ],
+        "closed_shell_signed_volumes": [
+          5.60842e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Lower_Inner": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.0854555,
+        -0.2748888,
+        0.3455706
+      ],
+      "origin_world": [
+        0.0728555,
+        -0.4441193,
+        0.9197705
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0473054,
+          -0.4679468,
+          0.8891084
+        ],
+        [
+          0.0984056,
+          -0.4202919,
+          0.9504327
+        ]
+      ],
+      "dimensions": [
+        0.0511002,
+        0.047655,
+        0.0613244
+      ],
+      "vertices": 54,
+      "polygons": 78,
+      "triangles": 78,
+      "smooth_faces": 78,
+      "sharp_edges": 27,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Lower_Inner_Finish"
+      ],
+      "slot_faces": {
+        "0": 78
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          27
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          41
+        ],
+        "closed_shell_signed_volumes": [
+          6.74213e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Upper_Outer": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.1891156,
+        -0.2979207,
+        0.3941503
+      ],
+      "origin_world": [
+        0.1765155,
+        -0.4671513,
+        0.9683503
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.1518075,
+          -0.4825416,
+          0.940651
+        ],
+        [
+          0.2012236,
+          -0.451761,
+          0.9960496
+        ]
+      ],
+      "dimensions": [
+        0.0494162,
+        0.0307806,
+        0.0553986
+      ],
+      "vertices": 44,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 28,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Upper_Outer_Finish"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 8,
+      "raw": {
+        "island_vertex_counts": [
+          24,
+          20
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 16,
+        "non_manifold": 16,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          4.43343e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Left_Upper_Outer": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.2035585,
+        -0.2944314,
+        0.3954177
+      ],
+      "origin_world": [
+        -0.2161585,
+        -0.463662,
+        0.9696177
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.2399688,
+          -0.4927912,
+          0.9422334
+        ],
+        [
+          -0.1923482,
+          -0.4345328,
+          0.9970019
+        ]
+      ],
+      "dimensions": [
+        0.0476206,
+        0.0582584,
+        0.0547686
+      ],
+      "vertices": 49,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 37,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Upper_Outer_Finish"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          23
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          6.17913e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Bearing_Socket": {
+      "type": "MESH",
+      "parent": "Hull",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.2326811,
+          -0.3908382,
+          0.2999353
+        ],
+        [
+          0.2052201,
+          0.0572941,
+          0.6249384
+        ]
+      ],
+      "dimensions": [
+        0.4379013,
+        0.4481323,
+        0.325003
+      ],
+      "vertices": 150,
+      "polygons": 194,
+      "triangles": 194,
+      "smooth_faces": 194,
+      "sharp_edges": 100,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Bearing_Socket_Finish"
+      ],
+      "slot_faces": {
+        "0": 194
+      },
+      "exact_coincident": 49,
+      "raw": {
+        "island_vertex_counts": [
+          51,
+          28,
+          22,
+          14,
+          13,
+          11,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 88,
+        "non_manifold": 88,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          78,
+          23
+        ],
+        "closed_shell_signed_volumes": [
+          -0.0013753731,
+          0.0323218127
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Bearing_Collar": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        -0.0126,
+        -0.1692306,
+        0.5742
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.2692871,
+          -0.425296,
+          0.5147702
+        ],
+        [
+          0.2438568,
+          0.0868866,
+          0.5885708
+        ]
+      ],
+      "dimensions": [
+        0.5131439,
+        0.5121827,
+        0.0738006
+      ],
+      "vertices": 348,
+      "polygons": 520,
+      "triangles": 520,
+      "smooth_faces": 520,
+      "sharp_edges": 157,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Bearing_Collar_Finish"
+      ],
+      "slot_faces": {
+        "0": 520
+      },
+      "exact_coincident": 86,
+      "raw": {
+        "island_vertex_counts": [
+          113,
+          104,
+          59,
+          23,
+          21,
+          17,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 158,
+        "non_manifold": 158,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          262
+        ],
+        "closed_shell_signed_volumes": [
+          0.0104832249
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Left_Lower_Outer": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.2060751,
+        -0.2767441,
+        0.3458858
+      ],
+      "origin_world": [
+        -0.2186751,
+        -0.4459747,
+        0.9200857
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.2444706,
+          -0.4731804,
+          0.8898811
+        ],
+        [
+          -0.1928795,
+          -0.4187689,
+          0.9502904
+        ]
+      ],
+      "dimensions": [
+        0.0515911,
+        0.0544115,
+        0.0604094
+      ],
+      "vertices": 51,
+      "polygons": 74,
+      "triangles": 74,
+      "smooth_faces": 74,
+      "sharp_edges": 33,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Lower_Outer_Finish"
+      ],
+      "slot_faces": {
+        "0": 74
+      },
+      "exact_coincident": 12,
+      "raw": {
+        "island_vertex_counts": [
+          28,
+          23
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 24,
+        "non_manifold": 24,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39
+        ],
+        "closed_shell_signed_volumes": [
+          7.50109e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Chassis_and_Hover_Pods": {
+      "type": "MESH",
+      "parent": "Hull",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.8524017,
+          -0.8826692,
+          0.0
+        ],
+        [
+          0.8524017,
+          0.8827788,
+          0.5912018
+        ]
+      ],
+      "dimensions": [
+        1.7048035,
+        1.765448,
+        0.5912018
+      ],
+      "vertices": 16195,
+      "polygons": 23917,
+      "triangles": 23917,
+      "smooth_faces": 23917,
+      "sharp_edges": 5795,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Chassis_and_Hover_Pods_Finish"
+      ],
+      "slot_faces": {
+        "0": 23917
+      },
+      "exact_coincident": 4250,
+      "raw": {
+        "island_vertex_counts": [
+          309,
+          300,
+          241,
+          238,
+          232,
+          230,
+          218,
+          204,
+          195,
+          191,
+          191,
+          177,
+          158,
+          151,
+          148,
+          141,
+          139,
+          137,
+          136,
+          136,
+          135,
+          133,
+          133,
+          132,
+          131,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          122,
+          120,
+          116,
+          104,
+          102,
+          102,
+          100,
+          99,
+          97,
+          97,
+          96,
+          92,
+          92,
+          88,
+          86,
+          86,
+          85,
+          85,
+          84,
+          83,
+          82,
+          82,
+          81,
+          81,
+          81,
+          80,
+          80,
+          78,
+          77,
+          77,
+          77,
+          77,
+          77,
+          76,
+          75,
+          74,
+          73,
+          73,
+          72,
+          72,
+          70,
+          70,
+          70,
+          70,
+          69,
+          68,
+          67,
+          67,
+          67,
+          66,
+          65,
+          65,
+          64,
+          64,
+          64,
+          63,
+          62,
+          61,
+          60,
+          60,
+          60,
+          59,
+          59,
+          58,
+          57,
+          57,
+          57,
+          57,
+          56,
+          55,
+          55,
+          54,
+          52,
+          52,
+          51,
+          51,
+          51,
+          51,
+          50,
+          50,
+          50,
+          49,
+          49,
+          49,
+          49,
+          49,
+          48,
+          48,
+          48,
+          47,
+          47,
+          47,
+          47,
+          47,
+          47,
+          46,
+          46,
+          46,
+          46,
+          46,
+          45,
+          45,
+          45,
+          43,
+          41,
+          41,
+          41,
+          41,
+          41,
+          40,
+          40,
+          40,
+          39,
+          39,
+          39,
+          39,
+          38,
+          38,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          36,
+          35,
+          34,
+          34,
+          34,
+          34,
+          33,
+          32,
+          32,
+          32,
+          32,
+          31,
+          30,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          28,
+          28,
+          28,
+          28,
+          28,
+          28,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          24,
+          24,
+          24,
+          24,
+          23,
+          23,
+          23,
+          22,
+          22,
+          22,
+          22,
+          22,
+          21,
+          21,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          19,
+          19,
+          19,
+          19,
+          19,
+          18,
+          18,
+          18,
+          18,
+          18,
+          17,
+          17,
+          17,
+          17,
+          16,
+          16,
+          16,
+          15,
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          10,
+          10,
+          10,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 7743,
+        "non_manifold": 7743,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          11945
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 3,
+        "non_manifold": 3,
+        "inconsistent_winding": 2,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Left_Lower_Middle": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.1499972,
+        -0.2882766,
+        0.3408486
+      ],
+      "origin_world": [
+        -0.1625972,
+        -0.4575072,
+        0.9150485
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1889696,
+          -0.5006748,
+          0.8788658
+        ],
+        [
+          -0.1362249,
+          -0.4143395,
+          0.9512314
+        ]
+      ],
+      "dimensions": [
+        0.0527447,
+        0.0863353,
+        0.0723656
+      ],
+      "vertices": 59,
+      "polygons": 74,
+      "triangles": 74,
+      "smooth_faces": 74,
+      "sharp_edges": 24,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Lower_Middle_Finish"
+      ],
+      "slot_faces": {
+        "0": 74
+      },
+      "exact_coincident": 20,
+      "raw": {
+        "island_vertex_counts": [
+          21,
+          20,
+          18
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 38,
+        "non_manifold": 38,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39
+        ],
+        "closed_shell_signed_volumes": [
+          0.0001466963
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Lower_Middle": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.1368758,
+        -0.2803869,
+        0.3447952
+      ],
+      "origin_world": [
+        0.1242758,
+        -0.4496174,
+        0.9189951
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0994184,
+          -0.4721746,
+          0.8898127
+        ],
+        [
+          0.1491332,
+          -0.4270603,
+          0.9481776
+        ]
+      ],
+      "dimensions": [
+        0.0497148,
+        0.0451143,
+        0.0583649
+      ],
+      "vertices": 47,
+      "polygons": 72,
+      "triangles": 72,
+      "smooth_faces": 72,
+      "sharp_edges": 30,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Lower_Middle_Finish"
+      ],
+      "slot_faces": {
+        "0": 72
+      },
+      "exact_coincident": 9,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 18,
+        "non_manifold": 18,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          38
+        ],
+        "closed_shell_signed_volumes": [
+          5.93477e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Upper_Inner": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.0846739,
+        -0.3045005,
+        0.3985736
+      ],
+      "origin_world": [
+        0.0720739,
+        -0.473731,
+        0.9727736
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0473864,
+          -0.4935759,
+          0.9453515
+        ],
+        [
+          0.0967613,
+          -0.4538861,
+          1.0001956
+        ]
+      ],
+      "dimensions": [
+        0.049375,
+        0.0396898,
+        0.0548441
+      ],
+      "vertices": 47,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 24,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Upper_Inner_Finish"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 11,
+      "raw": {
+        "island_vertex_counts": [
+          25,
+          22
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 22,
+        "non_manifold": 22,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          4.84308e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Turret_and_Main_Cannon": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        -0.0126,
+        -0.1692306,
+        0.5742
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.3160681,
+          -0.71953,
+          0.5742713
+        ],
+        [
+          0.2850488,
+          0.889088,
+          0.9284569
+        ]
+      ],
+      "dimensions": [
+        0.6011169,
+        1.608618,
+        0.3541856
+      ],
+      "vertices": 4353,
+      "polygons": 6508,
+      "triangles": 6508,
+      "smooth_faces": 6508,
+      "sharp_edges": 2784,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Turret_and_Main_Cannon_Finish"
+      ],
+      "slot_faces": {
+        "0": 6508
+      },
+      "exact_coincident": 1097,
+      "raw": {
+        "island_vertex_counts": [
+          295,
+          220,
+          202,
+          177,
+          152,
+          138,
+          130,
+          107,
+          106,
+          101,
+          96,
+          91,
+          91,
+          89,
+          83,
+          80,
+          73,
+          71,
+          68,
+          64,
+          64,
+          60,
+          59,
+          58,
+          54,
+          53,
+          52,
+          49,
+          49,
+          47,
+          43,
+          43,
+          41,
+          39,
+          38,
+          38,
+          38,
+          37,
+          36,
+          36,
+          36,
+          32,
+          31,
+          30,
+          30,
+          30,
+          30,
+          30,
+          28,
+          28,
+          27,
+          26,
+          26,
+          26,
+          26,
+          25,
+          25,
+          25,
+          23,
+          23,
+          23,
+          23,
+          22,
+          21,
+          20,
+          20,
+          19,
+          18,
+          18,
+          18,
+          17,
+          16,
+          16,
+          15,
+          15,
+          15,
+          13,
+          13,
+          9,
+          9,
+          9,
+          8,
+          7,
+          7,
+          7,
+          6,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 2004,
+        "non_manifold": 2004,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          3117,
+          139
+        ],
+        "closed_shell_signed_volumes": [
+          -0.0005095143,
+          0.1054911287
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Twin_Launcher": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.0088978,
+        -0.4316559,
+        0.3148857
+      ],
+      "origin_world": [
+        -0.0214978,
+        -0.6008865,
+        0.8890857
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.2834393,
+          -0.8104095,
+          0.7380099
+        ],
+        [
+          0.2404437,
+          -0.3913634,
+          1.0401613
+        ]
+      ],
+      "dimensions": [
+        0.523883,
+        0.4190461,
+        0.3021514
+      ],
+      "vertices": 1096,
+      "polygons": 1394,
+      "triangles": 1394,
+      "smooth_faces": 1394,
+      "sharp_edges": 919,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Twin_Launcher_Finish"
+      ],
+      "slot_faces": {
+        "0": 1394
+      },
+      "exact_coincident": 397,
+      "raw": {
+        "island_vertex_counts": [
+          64,
+          54,
+          49,
+          45,
+          44,
+          40,
+          37,
+          34,
+          34,
+          34,
+          34,
+          33,
+          32,
+          32,
+          31,
+          30,
+          28,
+          28,
+          27,
+          26,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          19,
+          18,
+          17,
+          15,
+          14,
+          13,
+          12,
+          12,
+          12,
+          11,
+          9,
+          8,
+          5,
+          5,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 708,
+        "non_manifold": 708,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          699
+        ],
+        "closed_shell_signed_volumes": [
+          0.0302140363
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Left_Lower_Inner": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.0953113,
+        -0.2787955,
+        0.350818
+      ],
+      "origin_world": [
+        -0.1079113,
+        -0.4480261,
+        0.925018
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1339704,
+          -0.4830399,
+          0.8911579
+        ],
+        [
+          -0.0818523,
+          -0.4130123,
+          0.9588783
+        ]
+      ],
+      "dimensions": [
+        0.0521181,
+        0.0700276,
+        0.0677204
+      ],
+      "vertices": 54,
+      "polygons": 74,
+      "triangles": 74,
+      "smooth_faces": 74,
+      "sharp_edges": 42,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Lower_Inner_Finish"
+      ],
+      "slot_faces": {
+        "0": 74
+      },
+      "exact_coincident": 15,
+      "raw": {
+        "island_vertex_counts": [
+          30,
+          24
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 30,
+        "non_manifold": 30,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39
+        ],
+        "closed_shell_signed_volumes": [
+          0.0001084722
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Right_Upper_Middle": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        0.1368772,
+        -0.2983703,
+        0.3971674
+      ],
+      "origin_world": [
+        0.1242772,
+        -0.4676009,
+        0.9713674
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0988687,
+          -0.4859266,
+          0.9423514
+        ],
+        [
+          0.1496856,
+          -0.4492752,
+          1.0003833
+        ]
+      ],
+      "dimensions": [
+        0.0508169,
+        0.0366514,
+        0.0580319
+      ],
+      "vertices": 50,
+      "polygons": 72,
+      "triangles": 72,
+      "smooth_faces": 72,
+      "sharp_edges": 34,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Right_Upper_Middle_Finish"
+      ],
+      "slot_faces": {
+        "0": 72
+      },
+      "exact_coincident": 12,
+      "raw": {
+        "island_vertex_counts": [
+          29,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 24,
+        "non_manifold": 24,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          38
+        ],
+        "closed_shell_signed_volumes": [
+          5.37523e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "Missile_Left_Upper_Inner": {
+      "type": "MESH",
+      "parent": "Turret_Pivot",
+      "local_position": [
+        -0.097502,
+        -0.2943836,
+        0.3996703
+      ],
+      "origin_world": [
+        -0.110102,
+        -0.4636142,
+        0.9738703
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1339887,
+          -0.4934077,
+          0.9464645
+        ],
+        [
+          -0.0862153,
+          -0.4338206,
+          1.001276
+        ]
+      ],
+      "dimensions": [
+        0.0477734,
+        0.0595871,
+        0.0548115
+      ],
+      "vertices": 52,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 41,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "Missile_Left_Upper_Inner_Finish"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 16,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          15,
+          10
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 30,
+        "non_manifold": 30,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          6.23244e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    }
+  },
+  "materials": {
+    "Bearing_Collar_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_9_basecolor.jpg"
+      ]
+    },
+    "Bearing_Socket_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_7_basecolor.jpg"
+      ]
+    },
+    "Chassis_and_Hover_Pods_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.6200000047683716,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_10_basecolor.jpg",
+        "Chassis_and_Hover_Pods_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Lower_Inner_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_88_basecolor.jpg",
+        "Missile_Left_Lower_Inner_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Lower_Middle_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_225_basecolor.jpg",
+        "Missile_Left_Lower_Middle_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Lower_Outer_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_90_basecolor.jpg",
+        "Missile_Left_Lower_Outer_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Upper_Inner_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_101_basecolor.jpg",
+        "Missile_Left_Upper_Inner_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Upper_Middle_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_102_basecolor.jpg",
+        "Missile_Left_Upper_Middle_Finish_Emission"
+      ]
+    },
+    "Missile_Left_Upper_Outer_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_103_basecolor.jpg",
+        "Missile_Left_Upper_Outer_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Lower_Inner_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_78_basecolor.jpg",
+        "Missile_Right_Lower_Inner_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Lower_Middle_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_94_basecolor.jpg",
+        "Missile_Right_Lower_Middle_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Lower_Outer_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_77_basecolor.jpg",
+        "Missile_Right_Lower_Outer_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Upper_Inner_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_99_basecolor.jpg",
+        "Missile_Right_Upper_Inner_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Upper_Middle_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_95_basecolor.jpg",
+        "Missile_Right_Upper_Middle_Finish_Emission"
+      ]
+    },
+    "Missile_Right_Upper_Outer_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.699999988079071,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_98_basecolor.jpg",
+        "Missile_Right_Upper_Outer_Finish_Emission"
+      ]
+    },
+    "Turret_and_Main_Cannon_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.6200000047683716,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.800000011920929
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Emission Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_33_basecolor.jpg",
+        "Turret_and_Main_Cannon_Finish_Emission"
+      ]
+    },
+    "Twin_Launcher_Finish": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.6200000047683716,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_8_basecolor.jpg"
+      ]
+    }
+  },
+  "images": {
+    "Chassis_and_Hover_Pods_Finish_Emission": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "//Chassis_and_Hover_Pods_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Lower_Inner_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Lower_Inner_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Lower_Middle_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Lower_Middle_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Lower_Outer_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Lower_Outer_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Upper_Inner_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Upper_Inner_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Upper_Middle_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Upper_Middle_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Left_Upper_Outer_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Left_Upper_Outer_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Lower_Inner_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Lower_Inner_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Lower_Middle_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Lower_Middle_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Lower_Outer_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Lower_Outer_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Upper_Inner_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Upper_Inner_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Upper_Middle_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Upper_Middle_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Missile_Right_Upper_Outer_Finish_Emission": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//Missile_Right_Upper_Outer_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_101_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_101_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_102_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_102_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_103_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_103_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_10_basecolor.jpg": {
+      "size": [
+        4096,
+        4096
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_10_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_225_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_225_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_33_basecolor.jpg": {
+      "size": [
+        2048,
+        2048
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_33_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_77_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_77_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_78_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_78_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_7_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_7_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_88_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_88_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_8_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_8_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_90_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_90_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_94_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_94_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_95_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_95_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_98_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_98_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_99_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_99_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_9_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "//sci-fi_tank_3d_model_tripo_part_9_basecolor.jpg",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "Turret_and_Main_Cannon_Finish_Emission": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "//Turret_and_Main_Cannon_Finish_Emission.png",
+      "packed": true,
+      "colour_space": "sRGB"
+    }
+  },
+  "libraries": []
+}

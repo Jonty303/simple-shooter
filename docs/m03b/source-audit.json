@@ -1,0 +1,2786 @@
+{
+  "objects": {
+    "Light": {
+      "type": "LIGHT",
+      "parent": null,
+      "local_position": [
+        4.0762453,
+        1.0054539,
+        5.903862
+      ],
+      "origin_world": [
+        4.0762453,
+        1.0054539,
+        5.903862
+      ],
+      "rotation_euler": [
+        0.650328,
+        0.0552171,
+        1.8663908
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "Camera": {
+      "type": "CAMERA",
+      "parent": null,
+      "local_position": [
+        7.3588915,
+        -6.9257908,
+        4.9583092
+      ],
+      "origin_world": [
+        7.3588915,
+        -6.9257908,
+        4.9583092
+      ],
+      "rotation_euler": [
+        1.109319,
+        0.0,
+        0.8149282
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "ROOT": {
+      "type": "EMPTY",
+      "parent": null,
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": []
+    },
+    "tripo_part_102": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0763557,
+          0.2444297,
+          0.5233266
+        ],
+        [
+          0.104471,
+          0.2762452,
+          0.5557163
+        ]
+      ],
+      "dimensions": [
+        0.0281153,
+        0.0318155,
+        0.0323896
+      ],
+      "vertices": 47,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_102_material"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 11,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 22,
+        "non_manifold": 22,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          1.25118e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_77": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1120101,
+          0.235261,
+          0.4946106
+        ],
+        [
+          -0.0848656,
+          0.262456,
+          0.5231026
+        ]
+      ],
+      "dimensions": [
+        0.0271444,
+        0.027195,
+        0.028492
+      ],
+      "vertices": 54,
+      "polygons": 78,
+      "triangles": 78,
+      "smooth_faces": 78,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_77_material"
+      ],
+      "slot_faces": {
+        "0": 78
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          27
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          41
+        ],
+        "closed_shell_signed_volumes": [
+          9.6162e-06
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_78": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.0546698,
+          0.2352785,
+          0.4939491
+        ],
+        [
+          -0.0262808,
+          0.2617535,
+          0.5280182
+        ]
+      ],
+      "dimensions": [
+        0.028389,
+        0.026475,
+        0.0340691
+      ],
+      "vertices": 54,
+      "polygons": 78,
+      "triangles": 78,
+      "smooth_faces": 78,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_78_material"
+      ],
+      "slot_faces": {
+        "0": 78
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          27
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          41
+        ],
+        "closed_shell_signed_volumes": [
+          1.15607e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_98": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1117909,
+          0.2527613,
+          0.5225839
+        ],
+        [
+          -0.0843375,
+          0.2698617,
+          0.5533609
+        ]
+      ],
+      "dimensions": [
+        0.0274534,
+        0.0171003,
+        0.030777
+      ],
+      "vertices": 44,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_98_material"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 8,
+      "raw": {
+        "island_vertex_counts": [
+          24,
+          20
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 16,
+        "non_manifold": 16,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          7.6019e-06
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_103": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.1068601,
+          0.2431901,
+          0.523463
+        ],
+        [
+          0.133316,
+          0.2755559,
+          0.55389
+        ]
+      ],
+      "dimensions": [
+        0.0264559,
+        0.0323658,
+        0.030427
+      ],
+      "vertices": 49,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_103_material"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 13,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          23
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 26,
+        "non_manifold": 26,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          1.05949e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_7": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1140112,
+          -0.0300471,
+          0.1666307
+        ],
+        [
+          0.1292673,
+          0.2189153,
+          0.347188
+        ]
+      ],
+      "dimensions": [
+        0.2432785,
+        0.2489624,
+        0.1805573
+      ],
+      "vertices": 150,
+      "polygons": 194,
+      "triangles": 194,
+      "smooth_faces": 194,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_7_material"
+      ],
+      "slot_faces": {
+        "0": 194
+      },
+      "exact_coincident": 49,
+      "raw": {
+        "island_vertex_counts": [
+          51,
+          28,
+          22,
+          14,
+          13,
+          11,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 88,
+        "non_manifold": 88,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          78,
+          23
+        ],
+        "closed_shell_signed_volumes": [
+          -0.0002358319,
+          0.00554215
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_9": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.135476,
+          -0.0464873,
+          0.2859834
+        ],
+        [
+          0.1496039,
+          0.2380586,
+          0.3269838
+        ]
+      ],
+      "dimensions": [
+        0.28508,
+        0.2845459,
+        0.0410004
+      ],
+      "vertices": 348,
+      "polygons": 520,
+      "triangles": 520,
+      "smooth_faces": 520,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_9_material"
+      ],
+      "slot_faces": {
+        "0": 520
+      },
+      "exact_coincident": 86,
+      "raw": {
+        "island_vertex_counts": [
+          113,
+          104,
+          59,
+          23,
+          21,
+          17,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 158,
+        "non_manifold": 158,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          262
+        ],
+        "closed_shell_signed_volumes": [
+          0.0017975366
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_90": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.1071553,
+          0.2344324,
+          0.4943784
+        ],
+        [
+          0.135817,
+          0.264661,
+          0.5279391
+        ]
+      ],
+      "dimensions": [
+        0.0286617,
+        0.0302286,
+        0.0335608
+      ],
+      "vertices": 51,
+      "polygons": 74,
+      "triangles": 74,
+      "smooth_faces": 74,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_90_material"
+      ],
+      "slot_faces": {
+        "0": 74
+      },
+      "exact_coincident": 12,
+      "raw": {
+        "island_vertex_counts": [
+          28,
+          23
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 24,
+        "non_manifold": 24,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39
+        ],
+        "closed_shell_signed_volumes": [
+          1.28614e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_10": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.4735565,
+          -0.4886497,
+          0.0
+        ],
+        [
+          0.4735565,
+          0.4921548,
+          0.3284454
+        ]
+      ],
+      "dimensions": [
+        0.947113,
+        0.9808044,
+        0.3284454
+      ],
+      "vertices": 16205,
+      "polygons": 23925,
+      "triangles": 23925,
+      "smooth_faces": 23925,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_10_material"
+      ],
+      "slot_faces": {
+        "0": 23925
+      },
+      "exact_coincident": 4254,
+      "raw": {
+        "island_vertex_counts": [
+          309,
+          300,
+          241,
+          238,
+          232,
+          230,
+          218,
+          204,
+          195,
+          191,
+          191,
+          177,
+          158,
+          151,
+          148,
+          141,
+          139,
+          137,
+          136,
+          136,
+          135,
+          133,
+          133,
+          132,
+          131,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          122,
+          120,
+          116,
+          104,
+          102,
+          102,
+          100,
+          99,
+          97,
+          97,
+          96,
+          92,
+          92,
+          88,
+          86,
+          86,
+          85,
+          85,
+          84,
+          83,
+          82,
+          82,
+          81,
+          81,
+          81,
+          80,
+          80,
+          78,
+          77,
+          77,
+          77,
+          77,
+          77,
+          76,
+          75,
+          74,
+          73,
+          73,
+          72,
+          72,
+          70,
+          70,
+          70,
+          70,
+          69,
+          68,
+          67,
+          67,
+          67,
+          66,
+          65,
+          65,
+          64,
+          64,
+          64,
+          63,
+          62,
+          61,
+          60,
+          60,
+          60,
+          59,
+          59,
+          58,
+          57,
+          57,
+          57,
+          57,
+          56,
+          55,
+          55,
+          54,
+          52,
+          52,
+          51,
+          51,
+          51,
+          51,
+          50,
+          50,
+          50,
+          49,
+          49,
+          49,
+          49,
+          49,
+          48,
+          48,
+          48,
+          47,
+          47,
+          47,
+          47,
+          47,
+          47,
+          46,
+          46,
+          46,
+          46,
+          46,
+          45,
+          45,
+          45,
+          43,
+          41,
+          41,
+          41,
+          41,
+          41,
+          40,
+          40,
+          40,
+          39,
+          39,
+          39,
+          39,
+          38,
+          38,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          36,
+          35,
+          34,
+          34,
+          34,
+          34,
+          33,
+          32,
+          32,
+          32,
+          32,
+          31,
+          30,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          28,
+          28,
+          28,
+          28,
+          28,
+          28,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          25,
+          25,
+          25,
+          25,
+          25,
+          25,
+          24,
+          24,
+          24,
+          24,
+          23,
+          23,
+          23,
+          22,
+          22,
+          22,
+          22,
+          22,
+          21,
+          21,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          19,
+          19,
+          19,
+          19,
+          19,
+          18,
+          18,
+          18,
+          18,
+          18,
+          17,
+          17,
+          17,
+          17,
+          16,
+          16,
+          16,
+          15,
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11,
+          10,
+          10,
+          10,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 7751,
+        "non_manifold": 7751,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          11945,
+          6
+        ],
+        "closed_shell_signed_volumes": [
+          4.09e-08
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 3,
+        "non_manifold": 3,
+        "inconsistent_winding": 2,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_225": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0756805,
+          0.2319716,
+          0.4882588
+        ],
+        [
+          0.1049831,
+          0.2799357,
+          0.5284619
+        ]
+      ],
+      "dimensions": [
+        0.0293026,
+        0.0479641,
+        0.0402031
+      ],
+      "vertices": 62,
+      "polygons": 75,
+      "triangles": 75,
+      "smooth_faces": 75,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_225_material"
+      ],
+      "slot_faces": {
+        "0": 75
+      },
+      "exact_coincident": 20,
+      "raw": {
+        "island_vertex_counts": [
+          21,
+          20,
+          18,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 41,
+        "non_manifold": 41,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39,
+          3
+        ],
+        "closed_shell_signed_volumes": [
+          2.5151e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 3,
+        "non_manifold": 3,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_94": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.0828518,
+          0.2390387,
+          0.4943404
+        ],
+        [
+          -0.0552324,
+          0.2641023,
+          0.5267653
+        ]
+      ],
+      "dimensions": [
+        0.0276194,
+        0.0250635,
+        0.032425
+      ],
+      "vertices": 47,
+      "polygons": 72,
+      "triangles": 72,
+      "smooth_faces": 72,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_94_material"
+      ],
+      "slot_faces": {
+        "0": 72
+      },
+      "exact_coincident": 9,
+      "raw": {
+        "island_vertex_counts": [
+          26,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 18,
+        "non_manifold": 18,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          38
+        ],
+        "closed_shell_signed_volumes": [
+          1.01746e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_99": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.0537563,
+          0.253942,
+          0.5251953
+        ],
+        [
+          -0.0263258,
+          0.2759919,
+          0.5556642
+        ]
+      ],
+      "dimensions": [
+        0.0274305,
+        0.0220499,
+        0.0304689
+      ],
+      "vertices": 47,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_99_material"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 11,
+      "raw": {
+        "island_vertex_counts": [
+          25,
+          22
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 22,
+        "non_manifold": 22,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          8.3048e-06
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_33": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1583605,
+          -0.4921548,
+          0.3190396
+        ],
+        [
+          0.1755934,
+          0.4015219,
+          0.5158094
+        ]
+      ],
+      "dimensions": [
+        0.3339539,
+        0.8936767,
+        0.1967698
+      ],
+      "vertices": 4353,
+      "polygons": 6508,
+      "triangles": 6508,
+      "smooth_faces": 6508,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_33_material"
+      ],
+      "slot_faces": {
+        "0": 6508
+      },
+      "exact_coincident": 1097,
+      "raw": {
+        "island_vertex_counts": [
+          295,
+          220,
+          202,
+          177,
+          152,
+          138,
+          130,
+          107,
+          106,
+          101,
+          96,
+          91,
+          91,
+          89,
+          83,
+          80,
+          73,
+          71,
+          68,
+          64,
+          64,
+          60,
+          59,
+          58,
+          54,
+          53,
+          52,
+          49,
+          49,
+          47,
+          43,
+          43,
+          41,
+          39,
+          38,
+          38,
+          38,
+          37,
+          36,
+          36,
+          36,
+          32,
+          31,
+          30,
+          30,
+          30,
+          30,
+          30,
+          28,
+          28,
+          27,
+          26,
+          26,
+          26,
+          26,
+          25,
+          25,
+          25,
+          23,
+          23,
+          23,
+          23,
+          22,
+          21,
+          20,
+          20,
+          19,
+          18,
+          18,
+          18,
+          17,
+          16,
+          16,
+          15,
+          15,
+          15,
+          13,
+          13,
+          9,
+          9,
+          9,
+          8,
+          7,
+          7,
+          7,
+          6,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 2004,
+        "non_manifold": 2004,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          3117,
+          139
+        ],
+        "closed_shell_signed_volumes": [
+          -8.73655e-05,
+          0.0180883209
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_8": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.1335798,
+          0.2192071,
+          0.4100055
+        ],
+        [
+          0.1574663,
+          0.4520105,
+          0.5778674
+        ]
+      ],
+      "dimensions": [
+        0.2910461,
+        0.2328034,
+        0.1678619
+      ],
+      "vertices": 1096,
+      "polygons": 1394,
+      "triangles": 1394,
+      "smooth_faces": 1394,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_8_material"
+      ],
+      "slot_faces": {
+        "0": 1394
+      },
+      "exact_coincident": 397,
+      "raw": {
+        "island_vertex_counts": [
+          64,
+          54,
+          49,
+          45,
+          44,
+          40,
+          37,
+          34,
+          34,
+          34,
+          34,
+          33,
+          32,
+          32,
+          31,
+          30,
+          28,
+          28,
+          27,
+          26,
+          25,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          19,
+          18,
+          17,
+          15,
+          14,
+          13,
+          12,
+          12,
+          12,
+          11,
+          9,
+          8,
+          5,
+          5,
+          4,
+          4,
+          3
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 708,
+        "non_manifold": 708,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          699
+        ],
+        "closed_shell_signed_volumes": [
+          0.0051807385
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_88": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0454735,
+          0.2312343,
+          0.4950877
+        ],
+        [
+          0.074428,
+          0.2701385,
+          0.5327102
+        ]
+      ],
+      "dimensions": [
+        0.0289545,
+        0.0389042,
+        0.0376225
+      ],
+      "vertices": 54,
+      "polygons": 74,
+      "triangles": 74,
+      "smooth_faces": 74,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_88_material"
+      ],
+      "slot_faces": {
+        "0": 74
+      },
+      "exact_coincident": 15,
+      "raw": {
+        "island_vertex_counts": [
+          30,
+          24
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 30,
+        "non_manifold": 30,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          39
+        ],
+        "closed_shell_signed_volumes": [
+          1.85991e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_95": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          -0.0831587,
+          0.2513804,
+          0.5235286
+        ],
+        [
+          -0.0549271,
+          0.2717423,
+          0.5557685
+        ]
+      ],
+      "dimensions": [
+        0.0282316,
+        0.0203619,
+        0.0322399
+      ],
+      "vertices": 50,
+      "polygons": 72,
+      "triangles": 72,
+      "smooth_faces": 72,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_95_material"
+      ],
+      "slot_faces": {
+        "0": 72
+      },
+      "exact_coincident": 12,
+      "raw": {
+        "island_vertex_counts": [
+          29,
+          21
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 24,
+        "non_manifold": 24,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          38
+        ],
+        "closed_shell_signed_volumes": [
+          9.218e-06
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    },
+    "tripo_part_101": {
+      "type": "MESH",
+      "parent": "ROOT",
+      "local_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_world": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "hidden": [
+        false,
+        false,
+        false
+      ],
+      "modifiers": [],
+      "bounds": [
+        [
+          0.0478974,
+          0.2427945,
+          0.5258136
+        ],
+        [
+          0.0744382,
+          0.2758984,
+          0.5562645
+        ]
+      ],
+      "dimensions": [
+        0.0265408,
+        0.0331039,
+        0.0304508
+      ],
+      "vertices": 52,
+      "polygons": 68,
+      "triangles": 68,
+      "smooth_faces": 68,
+      "sharp_edges": 0,
+      "custom_normals": true,
+      "uv": [
+        "UVMap"
+      ],
+      "materials": [
+        "tripo_part_101_material"
+      ],
+      "slot_faces": {
+        "0": 68
+      },
+      "exact_coincident": 16,
+      "raw": {
+        "island_vertex_counts": [
+          27,
+          15,
+          10
+        ],
+        "closed_shell_signed_volumes": [],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 30,
+        "non_manifold": 30,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      },
+      "weld_probe": {
+        "island_vertex_counts": [
+          36
+        ],
+        "closed_shell_signed_volumes": [
+          1.06862e-05
+        ],
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "inconsistent_winding": 0,
+        "degenerate_faces": 0
+      }
+    }
+  },
+  "materials": {
+    "Material": {
+      "users": 0,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.5,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ],
+      "images": []
+    },
+    "tripo_part_101_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_101_basecolor.jpg"
+      ]
+    },
+    "tripo_part_102_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_102_basecolor.jpg"
+      ]
+    },
+    "tripo_part_103_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_103_basecolor.jpg"
+      ]
+    },
+    "tripo_part_10_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_10_basecolor.jpg"
+      ]
+    },
+    "tripo_part_225_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_225_basecolor.jpg"
+      ]
+    },
+    "tripo_part_33_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_33_basecolor.jpg"
+      ]
+    },
+    "tripo_part_77_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_77_basecolor.jpg"
+      ]
+    },
+    "tripo_part_78_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_78_basecolor.jpg"
+      ]
+    },
+    "tripo_part_7_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_7_basecolor.jpg"
+      ]
+    },
+    "tripo_part_88_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_88_basecolor.jpg"
+      ]
+    },
+    "tripo_part_8_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_8_basecolor.jpg"
+      ]
+    },
+    "tripo_part_90_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_90_basecolor.jpg"
+      ]
+    },
+    "tripo_part_94_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_94_basecolor.jpg"
+      ]
+    },
+    "tripo_part_95_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_95_basecolor.jpg"
+      ]
+    },
+    "tripo_part_98_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_98_basecolor.jpg"
+      ]
+    },
+    "tripo_part_99_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_99_basecolor.jpg"
+      ]
+    },
+    "tripo_part_9_material": {
+      "users": 1,
+      "surface_method": "DITHERED",
+      "parameters": {
+        "Roughness": 0.8999999761581421,
+        "Metallic": 0.0,
+        "Alpha": 1.0,
+        "Emission Strength": 0.0
+      },
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ],
+      "images": [
+        "sci-fi_tank_3d_model_tripo_part_9_basecolor.jpg"
+      ]
+    }
+  },
+  "images": {
+    "sci-fi_tank_3d_model_tripo_part_101_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_102_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_103_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_10_basecolor.jpg": {
+      "size": [
+        4096,
+        4096
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_225_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_33_basecolor.jpg": {
+      "size": [
+        2048,
+        2048
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_77_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_78_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_7_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_88_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_8_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_90_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_94_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_95_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_98_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_99_basecolor.jpg": {
+      "size": [
+        128,
+        128
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    },
+    "sci-fi_tank_3d_model_tripo_part_9_basecolor.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "filepath": "",
+      "packed": true,
+      "colour_space": "sRGB"
+    }
+  },
+  "libraries": []
+}

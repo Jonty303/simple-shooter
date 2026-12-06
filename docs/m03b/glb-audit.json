@@ -1,0 +1,273 @@
+{
+  "hull": {
+    "bytes": 1493936,
+    "roots": [
+      "Hull"
+    ],
+    "meshes": 2,
+    "vertices": 20877,
+    "triangles": 24111,
+    "materials": {
+      "Bearing_Socket_Finish": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": false
+      },
+      "Chassis_and_Hover_Pods_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": true
+      }
+    },
+    "images": {
+      "sci-fi_tank_3d_model_tripo_part_7_basecolor": [
+        1024,
+        1024
+      ],
+      "Chassis_and_Hover_Pods_Finish_Emission": [
+        1024,
+        1024
+      ],
+      "sci-fi_tank_3d_model_tripo_part_10_basecolor": [
+        2048,
+        2048
+      ]
+    },
+    "bounds": [
+      [
+        -0.852402,
+        0.0,
+        -0.882779
+      ],
+      [
+        0.852402,
+        0.624938,
+        0.882669
+      ]
+    ],
+    "chassis_max_horizontal_radius_m": 1.1399512848478874,
+    "chassis_radius_when_bearing_over_actor_m": 1.2647503404423488
+  },
+  "turret": {
+    "bytes": 2044608,
+    "roots": [
+      "Turret_Pivot"
+    ],
+    "meshes": 15,
+    "vertices": 10080,
+    "triangles": 9284,
+    "materials": {
+      "Bearing_Collar_Finish": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": false
+      },
+      "Missile_Salvo": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": true
+      },
+      "Turret_and_Main_Cannon_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": true
+      },
+      "Twin_Launcher_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": false
+      }
+    },
+    "images": {
+      "sci-fi_tank_3d_model_tripo_part_9_basecolor": [
+        1024,
+        1024
+      ],
+      "Salvo_EmissionColor": [
+        640,
+        640
+      ],
+      "Salvo_BaseColor": [
+        640,
+        640
+      ],
+      "Turret_and_Main_Cannon_Finish_Emission": [
+        1024,
+        1024
+      ],
+      "sci-fi_tank_3d_model_tripo_part_33_basecolor": [
+        2048,
+        2048
+      ],
+      "sci-fi_tank_3d_model_tripo_part_8_basecolor": [
+        1024,
+        1024
+      ]
+    },
+    "bounds": [
+      [
+        -0.303468,
+        -0.05943,
+        -1.058319
+      ],
+      [
+        0.297649,
+        0.465961,
+        0.641179
+      ]
+    ]
+  },
+  "assembled": {
+    "bytes": 3538428,
+    "roots": [
+      "Player_Tank"
+    ],
+    "meshes": 17,
+    "vertices": 30957,
+    "triangles": 33395,
+    "materials": {
+      "Bearing_Socket_Finish": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": false
+      },
+      "Chassis_and_Hover_Pods_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": true
+      },
+      "Bearing_Collar_Finish": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": false
+      },
+      "Missile_Salvo": {
+        "factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "emission": true
+      },
+      "Turret_and_Main_Cannon_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": true
+      },
+      "Twin_Launcher_Finish": {
+        "factor": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574,
+          1
+        ],
+        "roughness": 0.6200000047683716,
+        "emission": false
+      }
+    },
+    "images": {
+      "sci-fi_tank_3d_model_tripo_part_7_basecolor": [
+        1024,
+        1024
+      ],
+      "Chassis_and_Hover_Pods_Finish_Emission": [
+        1024,
+        1024
+      ],
+      "sci-fi_tank_3d_model_tripo_part_10_basecolor": [
+        2048,
+        2048
+      ],
+      "sci-fi_tank_3d_model_tripo_part_9_basecolor": [
+        1024,
+        1024
+      ],
+      "Salvo_EmissionColor": [
+        640,
+        640
+      ],
+      "Salvo_BaseColor": [
+        640,
+        640
+      ],
+      "Turret_and_Main_Cannon_Finish_Emission": [
+        1024,
+        1024
+      ],
+      "sci-fi_tank_3d_model_tripo_part_33_basecolor": [
+        2048,
+        2048
+      ],
+      "sci-fi_tank_3d_model_tripo_part_8_basecolor": [
+        1024,
+        1024
+      ]
+    },
+    "bounds": [
+      [
+        -0.852402,
+        0.0,
+        -0.889088
+      ],
+      [
+        0.852402,
+        1.040161,
+        0.882669
+      ]
+    ],
+    "chassis_max_horizontal_radius_m": 1.1399512848478874,
+    "chassis_radius_when_bearing_over_actor_m": 1.2647503404423488
+  }
+}
